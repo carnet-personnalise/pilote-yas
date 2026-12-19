@@ -432,13 +432,26 @@ div.trail{cursor:default}
 details.howto{margin-top:6px}
 details.howto>summary{font-size:1rem}
 .skdoc .bar{margin-top:8px}
+/* V34 : grille des repas */
+.rp-col{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.btn.rp-big{padding:16px;font-size:1.05rem;text-align:center;width:100%}
+.rp-lab{margin:14px 0 4px}
+.rp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rp-case{min-height:72px;padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;overflow-wrap:anywhere}
+.rp-case small{font-weight:400;font-size:.75rem;color:var(--muted)}
+.rp-case.empty{border-style:dashed;color:var(--muted);font-weight:400}
+.rp-case.on{border-color:var(--accent);background:var(--accent-soft)}
+.rp-meal{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);font-size:1.05rem;text-align:center}
+.rp-pimp{margin-top:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px}
+.rp-idea{font-size:1.05rem;font-weight:700;margin-top:6px}
+.rp-prev{margin-top:6px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:12px}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
     <div class="logo"><img src="data:image/png;base64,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" alt="Logo du Carnet Pilote"></div>
-    <div><h1>Carnet Pilote <button type="button" class="vpill noread" id="verPill" data-act="verPill" title="Voir l’historique des versions">V33</button></h1><span class="today" id="today"></span></div>
+    <div><h1>Carnet Pilote <button type="button" class="vpill noread" id="verPill" data-act="verPill" title="Voir l’historique des versions">V34</button></h1><span class="today" id="today"></span></div>
     <button class="asstBtn" id="asstBtn" data-act="asstOpen" aria-label="Mon assistant" title="Mon assistant"></button>
     <button class="btn ghost" id="syncBtn" data-act="syncGo" aria-label="Synchroniser" hidden>☁️</button>
     <button class="btn ghost" id="lockNowBtn" data-act="lockNow" aria-label="Verrouiller" hidden>🔒<span class="lbl"> Verrouiller</span></button>
@@ -488,7 +501,7 @@ details.howto>summary{font-size:1rem}
 
 <script>
 "use strict";
-const VERSION="V33",VERSION_DATE="06/12/2026",FILE_NAME="V33Carnet_Pilote.html";
+const VERSION="V34",VERSION_DATE="18/12/2026",FILE_NAME="carnet_pilote_v34.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -651,7 +664,18 @@ const TIPS=[
   {e:"⏰",t:"Un RDV daté ? Touche ⏰ : Claude programme l’alarme sur ton téléphone, avec une étiquette courte."},
   {e:"📖",t:"Un texte long t’attend ? Déplie l’accordéon seulement quand tu en as besoin, ou touche 🔊 pour l’écouter au lieu de le lire."}
 ];
-const TESTS={V33:[
+const TESTS={V34:[
+  {k:"Nouveautés",t:"À la première ouverture, l’historique de la V34 s’affiche une fois. Lis-le, puis ferme-le."},
+  {k:"Déjeuner › deux choix",go:{tab:"accueil",fn:"mangeGo",arg:"Déjeuner"},t:"Touche « ➜ Y aller ». Tu vois deux gros boutons : « Une proposition toute faite » (tes aliments d’avant, au même endroit) et « La grille à composer ». Essaie les deux. Fais la même chose avec Dîner."},
+  {k:"Grille › une case",go:{tab:"accueil",fn:"mangeGo",arg:"Déjeuner"},t:"Ouvre la grille du déjeuner. Touche une case : choisis un autre aliment, essaie « 🎲 Au hasard », « ➕ Autre… » avec un nouvel aliment, puis « 🗑️ Vider la case ». Essaie aussi « ✏️ Renommer »."},
+  {k:"Grille › mes listes",t:"Dans la grille, touche « 🍗 Protéines » (sous « Mes listes »). Ajoute, modifie ✏️ et supprime 🗑️ un aliment. Marque le saumon ⭐ rare. Puis tire plusieurs fois au hasard : le saumon doit sortir moins souvent."},
+  {k:"Tirer mon repas",t:"Touche « 🎲 Tirer mon repas » plusieurs fois. Une protéine, un légume et un féculent s’affichent, et leurs cases s’entourent."},
+  {k:"Nouvelle semaine",t:"Touche « 🗓️ Nouvelle semaine » et confirme. La grille reste la même. Change une case, puis touche « 👀 Voir la semaine d’avant » : l’ancienne grille doit être là."},
+  {k:"Pour pimper",t:"Touche « 🎲 Une idée » plusieurs fois : une idée différente s’affiche. Touche « ✏️ Ma liste » : modifie, ajoute, supprime."},
+  {k:"Sauvegarde des repas",t:"Touche « ⬇️ Exporter » : un fichier .json est téléchargé. Change une case, puis « ⬆️ Restaurer » et choisis ce fichier : ta grille d’avant le changement revient. Ferme et rouvre le carnet : tout est encore là."},
+  {k:"Les autres envies",go:{tab:"accueil",fn:"mangeGo",arg:"Petite faim"},t:"Touche « ➜ Y aller » : « Petite faim » s’ouvre comme avant, avec sa fiche mémo et tes aliments. Vérifie aussi Collation et Apéro."},
+  {k:"Fiche de test",t:"Pour finir : touche « Résumé ». Vérifie que toutes tes remarques y sont, puis « 📋 Copier mes remarques », et colle-les à Claude pour la V35."}
+],V33:[
   {k:"Nouveautés",t:"À la première ouverture, l’historique de la V33 s’affiche une fois. Lis-le, puis ferme-le."},
   {k:"Pastille de version",t:"Touche la pastille orange V33, en haut. Le carnet ouvre ⚙️ Paramètres : le titre « 📜 Historique des versions » doit être en haut de l’écran, juste sous l’en-tête, et pas plus bas."},
   {k:"Y aller › Compétences",go:{tab:"competences",el:"skillsBlock"},t:"Touche « ➜ Y aller » : le haut de « Ma liste » (son titre et les filtres) doit s’afficher juste sous l’en-tête. Tu n’as pas besoin de remonter."},
@@ -810,6 +834,13 @@ const TESTS={V33:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V34",d:"18/12/2026",n:[
+    "🧩 <b>Grille 3 par 3 pour les repas</b> : dans « Qu’est-ce que je mange ? », touche Déjeuner ou Dîner. Tu choisis une proposition toute faite, ou la grille à composer : 3 protéines, 3 légumes, 3 féculents (27 repas possibles).",
+    "🎲 <b>Chaque case</b> : tu choisis dans la liste, ou le carnet tire au hasard. Tu peux modifier, ajouter (« ➕ Autre… ») et supprimer. Un aliment marqué « ⭐ rare » sort moins souvent (ex. saumon).",
+    "🗓️ <b>Nouvelle semaine</b> : le carnet garde la grille de la semaine d’avant, et tu changes seulement une ou deux cases.",
+    "✨ <b>Pour pimper</b> : une petite liste modifiable (graines de chia, pousses germées, ail, tomates séchées). Le carnet propose une idée au hasard, si tu veux.",
+    "💾 <b>Sauvegarde des repas</b> : enregistrement automatique, avec un espace de stockage et un export .json à part (⬇️ Exporter, ⬆️ Restaurer), séparés du reste du carnet.",
+    "✅ Le reste du carnet est inchangé, et tes aliments déjà saisis sont toujours là (dans « Une proposition toute faite »)."]},
   {v:"V33",d:"06/12/2026",n:[
     "🎯 <b>Ouvrir au bon endroit</b> : quand le carnet t’emmène quelque part (pastille de version, « ➜ Y aller » des tests, recherche, sommaires, Aide-mémoire), le <b>haut</b> de la partie s’affiche juste sous l’en-tête. Plus besoin de remonter pour comprendre où tu es.",
     "🧠 Règles pour tout nouveau carnet : 1 règle ajoutée (ouvrir au bon endroit) et 1 complétée (mode d’emploi en accordéon, avec 🔊 pour écouter chaque partie, dès qu’un texte est long ou un peu compliqué)."]},
@@ -4258,7 +4289,7 @@ const ACT={
   delEss:id=>{const x=state.sante.ess.find(e=>e.id===id);if(!x||!confirm("Supprimer « "+x.name+" » ?"))return;state.sante.ess=state.sante.ess.filter(e=>e.id!==id);save();render();},
   noteClose:()=>hideNote(),
   mange:()=>{const m=$("#mangeMemo");if(m&&mangeCur){state.q.memoMange[mangeCur]=m.value.trim();save();}mange();},
-  mangeGo:s=>mangeView(s),
+  mangeGo:s=>rpMealOf(s)?repasChoix(s):mangeView(s),
   mangeOther:()=>{const w=$("#mangeOWrap");if(w){w.hidden=false;$("#mangeO").focus();}},
   mangeAdd:()=>{const v=val("mangeO");if(!v)return;addToList("repas",v);save();mangeView(v);},
   mangeWhere:id=>{const el=document.getElementById("mw-"+id);if(el)el.hidden=!el.hidden;},
@@ -4727,6 +4758,156 @@ const ACT={
 };
 
 /* ---------- écouteurs ---------- */
+/* ---------- V34 : repas, grille 3 par 3 (stockage et export à part) ---------- */
+const REPAS_KEY="carnetPilote_repas";
+const RP_KINDS=[{k:"prot",ico:"🍗",lab:"Protéines"},{k:"leg",ico:"🥦",lab:"Légumes"},{k:"fec",ico:"🍚",lab:"Féculents"}];
+const RP_MEALS={dej:"Déjeuner",din:"Dîner"};
+const rpMealOf=s=>{const n=norm(s);return n==="dejeuner"?"dej":n==="diner"?"din":"";};
+let REPAS=null,rpMeal="dej",rpCase=null,rpList="prot";
+const rpId=()=>"r"+uid();
+function rpDefault(){
+  const mk=a=>a.map(x=>Array.isArray(x)?{id:rpId(),n:x[0],rare:true}:{id:rpId(),n:x,rare:false});
+  const L={
+    prot:mk(["maquereau","sardines","morue","thon",["saumon"],"poulet","poulet fermier","œufs","foie"]),
+    leg:mk(["carottes","poivron","brocoli","betterave","chou rouge","chou blanc"]),
+    fec:mk(["nouilles","pâtes","riz","graines de blé","lasagne"]),
+    pimp:mk(["graines de chia","pousses germées","ail","tomates séchées"])};
+  const cases=st=>{const c={};RP_KINDS.forEach(K=>{const ok=L[K.k].filter(x=>!x.rare);c[K.k]=[0,1,2].map(i=>ok.length?ok[(st+i)%ok.length].id:"");});return c;};
+  return {v:1,lists:L,pimp:"",meals:{dej:{cases:cases(0),prev:null,week:today(),sel:null},din:{cases:cases(3),prev:null,week:today(),sel:null}}};
+}
+function rpFix(o){
+  const d=rpDefault();if(!o||typeof o!=="object")return d;
+  const R={v:1,lists:{},meals:{},pimp:typeof o.pimp==="string"?o.pimp:""};
+  ["prot","leg","fec","pimp"].forEach(k=>{const a=o.lists&&Array.isArray(o.lists[k])?o.lists[k]:null;
+    R.lists[k]=a?a.filter(x=>x&&typeof x.n==="string"&&x.n.trim()).map(x=>({id:String(x.id||rpId()),n:x.n.trim(),rare:!!x.rare})):d.lists[k];});
+  ["dej","din"].forEach(m=>{
+    const s=(o.meals&&o.meals[m])||{},cs={};
+    RP_KINDS.forEach(K=>{const a=s.cases&&Array.isArray(s.cases[K.k])?s.cases[K.k]:[];cs[K.k]=[0,1,2].map(i=>R.lists[K.k].some(x=>x.id===a[i])?a[i]:"");});
+    let prev=null;
+    if(s.prev&&s.prev.cases){const c={};RP_KINDS.forEach(K=>{const a=Array.isArray(s.prev.cases[K.k])?s.prev.cases[K.k]:[];c[K.k]=[0,1,2].map(i=>typeof a[i]==="string"?a[i]:"");});prev={date:typeof s.prev.date==="string"?s.prev.date:"",cases:c};}
+    const sel=s.sel&&RP_KINDS.every(K=>[-1,0,1,2].includes(s.sel[K.k]))?{prot:s.sel.prot,leg:s.sel.leg,fec:s.sel.fec}:null;
+    R.meals[m]={cases:cs,prev,week:typeof s.week==="string"&&s.week?s.week:today(),sel};});
+  return R;
+}
+function rpGet(){if(REPAS)return REPAS;let o=null;try{o=JSON.parse(localStorage.getItem(REPAS_KEY)||"null");}catch(e){}REPAS=rpFix(o);if(!o)rpSave();return REPAS;}
+function rpSave(){try{localStorage.setItem(REPAS_KEY,JSON.stringify(REPAS));}catch(e){toast("⚠️ Impossible d’enregistrer les repas. Fais un export .json pour ne rien perdre.",5000);}}
+const rpItem=(k,id)=>rpGet().lists[k].find(x=>x.id===id);
+function rpPick(items){const w=items.map(x=>x.rare?0.25:1),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<items.length;i++){r-=w[i];if(r<=0)return items[i];}return items[items.length-1];}
+function rpScreen(html,keep){const sh=$("#sheet"),sc=keep&&sh?sh.scrollTop:0;openModal(html,"sors");if(keep&&sh)sh.scrollTop=sc;}
+
+/* Choix : proposition toute faite, ou grille */
+function repasChoix(s){
+  rpMeal=rpMealOf(s)||"dej";mangeCur=s;
+  rpScreen(`<h2>🥗 ${esc(s)}</h2><p>Comment veux-tu choisir ?</p>
+  <div class="rp-col"><button class="btn rp-big" data-act="mangeView" data-id="${esc(s)}">🍽️ Une proposition toute faite</button>
+  <button class="btn rp-big" data-act="repasGrille" data-id="${rpMeal}">🧩 La grille à composer (3 par 3)</button></div>
+  <div class="actions"><button class="btn ghost" data-act="mange">↩ Autre envie</button><button class="btn" data-act="closeModal">Fermer</button></div>`);
+}
+/* La grille */
+function repasGrille(m,keep){
+  if(m==="dej"||m==="din")rpMeal=m;m=rpMeal;
+  const R=rpGet(),M=R.meals[m],nm=RP_MEALS[m];
+  const rows=RP_KINDS.map(K=>`<p class="meta rp-lab"><b>${K.ico} ${K.lab}</b></p><div class="rp-row">${[0,1,2].map(i=>{
+    const it=rpItem(K.k,M.cases[K.k][i]),on=M.sel&&M.sel[K.k]===i;
+    return `<button class="rp-case${it?"":" empty"}${on?" on":""}" data-act="repasCase" data-id="${K.k}:${i}" aria-label="${K.lab}, case ${i+1}">${it?esc(it.n)+(it.rare?`<small>⭐ rare</small>`:""):"＋ choisir"}</button>`;}).join("")}</div>`).join("");
+  const meal=M.sel?RP_KINDS.map(K=>{const it=rpItem(K.k,M.cases[K.k][M.sel[K.k]]);return it?esc(it.n):"—";}).join(" + "):"";
+  const prev=M.prev?`<div class="bar" style="margin-top:6px"><button class="btn ghost" data-act="repasPrev">👀 Voir la semaine d’avant</button></div>
+    <div id="rpPrev" class="rp-prev" hidden><p class="meta"><b>Semaine d’avant</b>${M.prev.date?" (commencée le "+fmt(M.prev.date)+")":""}</p>${RP_KINDS.map(K=>`<div class="meta"><b>${K.ico} ${K.lab} :</b> ${M.prev.cases[K.k].map(n=>n?esc(n):"—").join(", ")}</div>`).join("")}</div>`:"";
+  rpScreen(`<h2>🧩 ${esc(nm)} : ma grille</h2>
+  <p class="meta">Semaine commencée le ${fmt(M.week)}. Touche une case pour la changer.</p>
+  ${rows}
+  <div class="bar" style="margin-top:16px"><button class="btn rp-big" data-act="repasTirer">🎲 Tirer mon repas</button></div>
+  ${meal?`<div class="rp-meal">🍽️ <b>${meal}</b></div>`:""}
+  <div class="rp-pimp"><p class="meta" style="margin:0"><b>✨ Pour pimper</b> (facultatif)</p>
+    <div class="rp-idea" id="rpIdea">${R.pimp?esc(R.pimp):"Touche 🎲 pour une idée."}</div>
+    <div class="bar" style="margin:8px 0 0"><button class="btn ghost" data-act="repasPimp">🎲 Une idée</button><button class="btn ghost" data-act="repasListe" data-id="pimp">✏️ Ma liste</button></div></div>
+  <p class="meta" style="margin:16px 0 4px"><b>✏️ Mes listes</b> (modifier, ajouter, supprimer, marquer « rare »)</p>
+  <div class="bar">${RP_KINDS.map(K=>`<button class="btn ghost" data-act="repasListe" data-id="${K.k}">${K.ico} ${K.lab}</button>`).join("")}</div>
+  <div class="bar"><button class="btn ghost" data-act="repasNew">🗓️ Nouvelle semaine</button></div>${prev}
+  <p class="meta" style="margin:16px 0 4px"><b>💾 Sauvegarde des repas</b></p>
+  <p class="hint">Tout s’enregistre tout seul. L’export garde une copie de tes repas dans un fichier .json, à part du reste du carnet.</p>
+  <div class="bar"><button class="btn ghost" data-act="repasExport">⬇️ Exporter</button><button class="btn ghost" data-act="repasRestore">⬆️ Restaurer</button></div>
+  <input type="file" id="repasFile" accept=".json,application/json" hidden>
+  <div class="actions"><button class="btn ghost" data-act="repasChoixBack">↩ Retour</button><button class="btn" data-act="closeModal">Fermer</button></div>`,keep);
+}
+/* Une case */
+function repasCase(id){
+  const p=String(id||"").split(":"),k=p[0],n=+p[1],K=RP_KINDS.find(x=>x.k===k);if(!K||!(n>=0&&n<3))return;
+  const R=rpGet(),M=R.meals[rpMeal],curId=M.cases[k][n],cur=rpItem(k,curId);rpCase={k,n};
+  const chips=R.lists[k].map(x=>`<button class="chip" style="${x.id===curId?"background:var(--ink);color:var(--bg);border-color:var(--ink)":""}" data-act="repasSet" data-id="${x.id}">${esc(x.n)}${x.rare?" ⭐":""}</button>`).join("");
+  rpScreen(`<h2>${K.ico} ${K.lab} : case ${n+1}</h2>
+  <p class="meta">${esc(RP_MEALS[rpMeal])}. Actuellement : <b>${cur?esc(cur.n):"vide"}</b></p>
+  <p class="meta"><b>Choisis dans la liste :</b></p>
+  <div class="chips wrap qparts">${chips}<button class="chip" data-act="repasOther">➕ Autre…</button></div>
+  <div id="rpOWrap" hidden><label for="rpO">Nouvel aliment (ajouté à la liste)</label><div class="inline"><input id="rpO" placeholder="Ex. : lentilles"><button class="btn" data-act="repasAdd">OK</button></div></div>
+  <div class="bar" style="margin-top:14px"><button class="btn" data-act="repasRand">🎲 Au hasard</button><button class="btn danger" data-act="repasClear">🗑️ Vider la case</button></div>
+  ${cur?`<div class="bar"><button class="btn ghost" data-act="repasRen">✏️ Renommer « ${esc(cur.n)} »</button><button class="btn ghost" data-act="repasRare">${cur.rare?"☆ Plus rare":"⭐ Marquer rare"}</button></div>`:""}
+  <div class="actions"><button class="btn" data-act="repasGrille">↩ Retour à la grille</button></div>`);
+}
+/* Une liste (protéines, légumes, féculents, pour pimper) */
+function repasListe(k,keep){
+  k=k||rpList;rpList=k;const R=rpGet(),K=RP_KINDS.find(x=>x.k===k),title=K?K.ico+" "+K.lab:"✨ Pour pimper";
+  const rows=R.lists[k].map(x=>`<div class="row"><div class="grow"><b>${esc(x.n)}</b>${x.rare?`<span class="badge">⭐ rare</span>`:""}</div>
+    ${K?`<button class="btn ghost" data-act="repasLRare" data-id="${x.id}" aria-label="Marquer rare">${x.rare?"☆":"⭐"}</button>`:""}<button class="btn ghost" data-act="repasLRen" data-id="${x.id}" aria-label="Modifier">✏️</button><button class="btn danger" data-act="repasLDel" data-id="${x.id}" aria-label="Supprimer">🗑️</button></div>`).join("");
+  rpScreen(`<h2>${title} : ma liste</h2>${K?`<p class="hint">⭐ rare : l’aliment sort moins souvent quand le carnet tire au hasard.</p>`:""}
+  ${rows||`<p class="meta">La liste est vide. Ajoute un premier élément.</p>`}
+  <label for="rpNew">Ajouter</label><div class="inline"><input id="rpNew" placeholder="Ex. : lentilles"><button class="btn" data-act="repasLAdd">Ajouter</button></div>
+  <div class="actions"><button class="btn" data-act="repasGrille">↩ Retour à la grille</button></div>`,keep);
+}
+Object.assign(ACT,{
+  mangeView:s=>mangeView(s),
+  repasChoixBack:()=>repasChoix(RP_MEALS[rpMeal]),
+  repasGrille:m=>repasGrille(m),
+  repasCase:id=>repasCase(id),
+  repasSet:id=>{const R=rpGet();if(!rpCase||!R.lists[rpCase.k].some(x=>x.id===id))return;R.meals[rpMeal].cases[rpCase.k][rpCase.n]=id;rpSave();repasGrille();},
+  repasOther:()=>{const w=$("#rpOWrap");if(w){w.hidden=false;$("#rpO").focus();}},
+  repasAdd:()=>{const v=val("rpO");if(!v||!rpCase)return;const R=rpGet(),L=R.lists[rpCase.k];let it=L.find(x=>norm(x.n)===norm(v));
+    if(!it){it={id:rpId(),n:v,rare:false};L.push(it);}R.meals[rpMeal].cases[rpCase.k][rpCase.n]=it.id;rpSave();repasGrille();},
+  repasRand:()=>{if(!rpCase)return;const R=rpGet(),L=R.lists[rpCase.k],row=R.meals[rpMeal].cases[rpCase.k],curId=row[rpCase.n];
+    let pool=L.filter(x=>x.id!==curId&&!row.includes(x.id));if(!pool.length)pool=L.filter(x=>x.id!==curId);
+    if(!pool.length){toast("Ajoute d’abord des aliments à la liste");return;}
+    row[rpCase.n]=rpPick(pool).id;rpSave();repasGrille();},
+  repasClear:()=>{if(!rpCase)return;rpGet().meals[rpMeal].cases[rpCase.k][rpCase.n]="";rpSave();repasGrille();},
+  repasRen:()=>{if(!rpCase)return;const it=rpItem(rpCase.k,rpGet().meals[rpMeal].cases[rpCase.k][rpCase.n]);if(!it)return;
+    const n=prompt("Nouveau nom",it.n);if(!n||!n.trim())return;it.n=n.trim();rpSave();repasCase(rpCase.k+":"+rpCase.n);},
+  repasRare:()=>{if(!rpCase)return;const it=rpItem(rpCase.k,rpGet().meals[rpMeal].cases[rpCase.k][rpCase.n]);if(!it)return;it.rare=!it.rare;rpSave();repasCase(rpCase.k+":"+rpCase.n);},
+  repasListe:k=>repasListe(k),
+  repasLAdd:()=>{const v=val("rpNew");if(!v)return;const L=rpGet().lists[rpList];
+    if(L.some(x=>norm(x.n)===norm(v))){toast("Il est déjà dans la liste");return;}
+    L.push({id:rpId(),n:v,rare:false});rpSave();repasListe(rpList,true);},
+  repasLRen:id=>{const it=rpGet().lists[rpList].find(x=>x.id===id);if(!it)return;const n=prompt("Nouveau nom",it.n);if(!n||!n.trim())return;it.n=n.trim();rpSave();repasListe(rpList,true);},
+  repasLRare:id=>{const it=rpGet().lists[rpList].find(x=>x.id===id);if(!it)return;it.rare=!it.rare;rpSave();repasListe(rpList,true);},
+  repasLDel:id=>{const R=rpGet(),it=R.lists[rpList].find(x=>x.id===id);if(!it||!confirm("Supprimer « "+it.n+" » de la liste ?"))return;
+    R.lists[rpList]=R.lists[rpList].filter(x=>x.id!==id);
+    ["dej","din"].forEach(m=>{const c=R.meals[m].cases[rpList];if(c)for(let i=0;i<3;i++)if(c[i]===id)c[i]="";});
+    rpSave();repasListe(rpList,true);},
+  repasTirer:()=>{const R=rpGet(),M=R.meals[rpMeal],sel={};let any=false;
+    RP_KINDS.forEach(K=>{const c=[];M.cases[K.k].forEach((id,i)=>{const it=rpItem(K.k,id);if(it)c.push({i,rare:it.rare});});
+      if(c.length){sel[K.k]=rpPick(c).i;any=true;}else sel[K.k]=-1;});
+    if(!any){toast("Remplis d’abord quelques cases");return;}
+    M.sel=sel;rpSave();repasGrille(null,true);},
+  repasPimp:()=>{const R=rpGet(),L=R.lists.pimp;if(!L.length){toast("Ta liste « Pour pimper » est vide");return;}
+    let pool=L.filter(x=>x.n!==R.pimp);if(!pool.length)pool=L;R.pimp=rpPick(pool).n;rpSave();const e=document.getElementById("rpIdea");if(e)e.textContent=R.pimp;},
+  repasNew:()=>{const R=rpGet(),M=R.meals[rpMeal];
+    if(!confirm("Commencer une nouvelle semaine pour le "+RP_MEALS[rpMeal].toLowerCase()+" ? La grille actuelle est gardée comme « semaine d’avant ». Tu changes seulement une ou deux cases."))return;
+    const c={};RP_KINDS.forEach(K=>{c[K.k]=M.cases[K.k].map(id=>{const it=rpItem(K.k,id);return it?it.n:"";});});
+    M.prev={date:M.week,cases:c};M.week=today();M.sel=null;rpSave();repasGrille(null,true);
+    toast("Grille gardée. Change seulement une ou deux cases.",4500);},
+  repasPrev:()=>{const e=document.getElementById("rpPrev");if(e)e.hidden=!e.hidden;},
+  repasExport:()=>{downloadFile("repas_carnet_pilote_"+today()+".json",JSON.stringify({carnetPilote:"repas",version:1,date:today(),data:rpGet()},null,2),"application/json");
+    toast("Repas exportés ✓ (fichier .json)",4000);},
+  repasRestore:()=>{const f=document.getElementById("repasFile");if(f)f.click();}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;if(!t||t.id!=="repasFile"||!t.files||!t.files[0])return;
+  const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.carnetPilote!=="repas"||!o.data||typeof o.data!=="object")throw new Error("format");
+    if(!confirm("Remplacer tes repas actuels par ceux de ce fichier ?"))return;
+    REPAS=rpFix(o.data);rpSave();repasGrille(null,true);toast("Repas restaurés ✓",4000);}
+    catch(err){toast("Ce fichier n’est pas une sauvegarde des repas",4500);}};
+  r.readAsText(t.files[0]);try{t.value="";}catch(_){}
+});
+
 document.addEventListener("click",e=>{
   if(e.target.id==="modal"){tryClose();return;}
   if(e.target.id==="photoBox"||(e.target.tagName==="IMG"&&e.target.closest("#photoBox"))){$("#photoBox").classList.remove("show");return;}
