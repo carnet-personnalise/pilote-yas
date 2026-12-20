@@ -448,6 +448,14 @@ details.howto>summary{font-size:1rem}
 .rp-case small{font-weight:400;font-size:.75rem;color:var(--muted)}
 .rp-case.empty{border-style:dashed;color:var(--muted);font-weight:400}
 .rp-case.on{border-color:var(--accent);background:var(--accent-soft)}
+/* V37 : grille des vêtements, enseignes */
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.vg .rp-case{min-height:84px}
+.vg .rp-case img,.shopline img{height:20px;max-width:56px;object-fit:contain;border-radius:4px;background:#fff}
+.shopline{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vgbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.vgbar .btn{padding:8px 10px;font-size:.9rem}
+.vgbar .btn[disabled]{opacity:.4}
 .rp-meal{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);font-size:1.05rem;text-align:center}
 .rp-pimp{margin-top:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px}
 .rp-idea{font-size:1.05rem;font-weight:700;margin-top:6px}
@@ -458,7 +466,7 @@ details.howto>summary{font-size:1rem}
 <header>
   <div class="top">
     <div class="logo"><img src="data:image/png;base64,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" alt="Logo du Carnet Pilote"></div>
-    <div><h1>Carnet Pilote <button type="button" class="vpill noread" id="verPill" data-act="verPill" title="Voir l’historique des versions">V36</button></h1><span class="today" id="today"></span></div>
+    <div><h1>Carnet Pilote <button type="button" class="vpill noread" id="verPill" data-act="verPill" title="Voir l’historique des versions">V37</button></h1><span class="today" id="today"></span></div>
     <button class="asstBtn" id="asstBtn" data-act="asstOpen" aria-label="Mon assistant" title="Mon assistant"></button>
     <button class="btn ghost" id="syncBtn" data-act="syncGo" aria-label="Synchroniser" hidden>☁️</button>
     <button class="btn ghost" id="lockNowBtn" data-act="lockNow" aria-label="Verrouiller" hidden>🔒<span class="lbl"> Verrouiller</span></button>
@@ -491,6 +499,7 @@ details.howto>summary{font-size:1rem}
 <div id="askBar" role="alertdialog"></div>
 <div id="alertPop" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle"></div>
 
+<input type="file" id="shopLogoFile" accept="image/*" hidden>
 <div id="avatarBox" role="dialog" aria-modal="true" aria-label="Avatar de bienvenue">
   <video id="avatarVid" playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"></video>
   <div class="avbar noread"><button type="button" class="btn" id="avatarPlay" data-act="avatarPlay" hidden>▶ Lire l’avatar</button><button type="button" class="btn ghost" id="avatarSkip" data-act="avatarSkip">Passer</button></div>
@@ -513,7 +522,7 @@ details.howto>summary{font-size:1rem}
 
 <script>
 "use strict";
-const VERSION="V36",VERSION_DATE="19/12/2026",FILE_NAME="carnet_pilote_v36.html";
+const VERSION="V37",VERSION_DATE="19/12/2026",FILE_NAME="carnet_pilote_v37.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -555,6 +564,29 @@ const TABS={
   aide:{label:"🧠 Aide-mémoire",kw:"favori favoris installer installation fichiers téléchargements mode d’emploi comment aide procédure mise à jour version sauvegarde json restaurer drive lien mémoire claude maison porte pensées vrac routine raccourci pomodoro règles nouveau carnet prompt base modèle application appli pwa github pages en ligne héberger hébergement dépôt icône écran d’accueil manifest service worker"},
   params:{label:"⚙️ Paramètres",kw:"synchronisation synchro synchroniser google drive ordinateur téléphone appareils identifiant client id cloud historique versions vitesse lecture réglages mot de passe verrou verrouiller verrouillage automatique inactivité quitter indice code sauvegarde restauration export import prénom pomodoro pause cycles thème sombre clair ordre onglets version listes catégories outils barre adaptée phase plus utilisés mots cachés musique musiques assistant robot nom visage test tester fiche avatar vidéo lecture automatique ouverture"}
 };
+const KW_PLUS={
+  accueil:"page d’accueil home début demarrer démarrer aujourd’hui humeur énergie energie coup de mou panique aide",
+  projets:"chantier dossier en cours avancement avancer idée à développer en pause terminé",
+  loisirs:"passe-temps passe temps créer creer dessin musique détente detente plaisir jeu",
+  sante:"médecin medecin ordonnance médicament medicament fatigue sommeil symptôme symptome mal étirements etirements",
+  quotidien:"maison vie de tous les jours rangement organisation",
+  q_ast:"conseil truc bon plan méthode methode idée utile idee utile",
+  q_alim:"menu menus repas cuisine cuisiner manger déjeuner dejeuner dîner diner petit-déjeuner petit dejeuner recette courses frigo faim collation apéro apero protéines proteines légumes legumes féculents feculents grille repas",
+  q_vet:"grille tenue tenues vêtements vetements habits habiller s’habiller garde-robe garderobe dressing penderie armoire placard haut bas robe pantalon chaussures valise accessoires",
+  q_beaute:"maquillage coiffure peau parfum vernis",
+  q_apa:"sport gym marche mouvement séance seance entraînement entrainement bouger",
+  q_pret:"prêt pret emprunt rendre qui a quoi",
+  q_abo:"abo facture prélèvement prelevement forfait mensuel résilier resilier",
+  taches:"to-do todo rdv échéance echeance deadline démarche demarche courrier relancer alarme programmer",
+  fichiers:"lien document pdf cloud retrouver un fichier",
+  carnets:"applis application site en ligne github kay numérique kay numerique mémoire de vie memoire de vie",
+  victoires:"bravo fierté fierte trophée trophee accompli réussi reussi",
+  journal:"temps de travail heures chrono bilan semaine",
+  competences:"cv emploi métier metier portfolio savoir-faire",
+  aide:"mode d’emploi mode d'emploi tuto notice comment faire procédure procedure",
+  params:"réglage reglage reglages options"
+};
+Object.keys(KW_PLUS).forEach(k=>{if(TABS[k])TABS[k].kw=(TABS[k].kw||"")+" "+KW_PLUS[k];});
 const STOP=new Set(["projet","avec","dans","pour","atelier","ateliers","faire","sur","mon","mes","une","des"]);
 const WORK_MSG=[
   {e:"💪",t:"C’est parti, tu en es capable."},
@@ -589,6 +621,7 @@ const DEF_Q={
   jobStatus:["En cours","Plus d’actualité","Abandonné","Incompatible"],
   sorties:["Plage","Randonnée","Rendez-vous médical","Courses","Démarches","Soirée","Voyage","Sport"],
   vetKind:["Vêtement","Chaussures","Sac","Accessoire"],
+  shops:["Carrefour","Leclerc","Super U","Leader Price","Match","Marché","Pharmacie","En ligne"],
   projKind:["Projet","Objectif","Carnet"],
   carnetStage:["Idée","En conception","À alimenter","En test","Terminé"],
   repas:["Petite faim","Collation","Encas santé","Petit-déjeuner","Déjeuner","Dîner","Repas léger","Repas anti-inflammatoire"],
@@ -676,7 +709,18 @@ const TIPS=[
   {e:"⏰",t:"Un RDV daté ? Touche ⏰ : Claude programme l’alarme sur ton téléphone, avec une étiquette courte."},
   {e:"📖",t:"Un texte long t’attend ? Déplie l’accordéon seulement quand tu en as besoin, ou touche 🔊 pour l’écouter au lieu de le lire."}
 ];
-const TESTS={V36:[
+const TESTS={V37:[
+  {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"À la première ouverture, l’historique de la V37 s’affiche une fois. Lis-le, puis ferme-le."},
+  {k:"Recherche › onglets",go:{tab:"accueil"},t:"Dans la loupe, écris « tenue » : tu dois arriver sur 👗 Vêtements & sacs. Essaie « menu », « repas », « cuisine » (Alimentation), « vetement » sans accent, « tenues » au pluriel, et « sport » (APA perso)."},
+  {k:"Recherche › réglages",go:{tab:"params"},t:"Écris « avatar », « sauvegarde », « mot de passe », « voix », « renommer ». Chaque résultat doit t’emmener en haut de la bonne partie des Paramètres, sans partie plus basse."},
+  {k:"Vêtements › grille",go:{fn:"vgOpen"},t:"Dans Vêtements, la grille « Mon Dressing » a 9 cases. Touche une case vide, choisis une pièce ou « ➕ Autre… » pour en créer une."},
+  {k:"Vêtements › cases et lignes",go:{fn:"vgOpen"},t:"Essaie ➕ Case, ➖ Case, ➕ Ligne, ➖ Ligne. Le maximum est 12 cases. Vérifie que « Toute ma liste » est toujours là, juste dessous."},
+  {k:"Fiche d’une pièce",go:{fn:"vgOpen"},t:"Touche une case remplie : la fiche s’ouvre. Touche « ✏️ Modifier la fiche » : choisis une enseigne (ou « Autre… »), ajoute un logo avec « 📷 Logo de l’enseigne », un prix, un lieu. Enregistre et vérifie la fiche."},
+  {k:"Repas › fiche aliment",go:{fn:"mange"},t:"Ouvre ta grille des repas (Déjeuner ou Dîner), touche une case, puis « 📇 Fiche de l’aliment » : renseigne où le trouver, l’enseigne, le logo, le prix. Le titre de la grille doit être « Mon Menu Magique »."},
+  {k:"Noms des grilles",go:{tab:"params",el:"pGrids"},t:"Dans Paramètres › Noms des grilles, change « Mon Dressing » puis vérifie le nouveau nom dans Vêtements. Vide la case : le nom de départ revient."},
+  {k:"Fiche de test",go:{tab:"accueil",fn:"testSum"},t:"Pour finir : touche « Résumé ». Vérifie que toutes tes remarques y sont, puis « 📋 Copier mes remarques », et colle-les à Claude pour la V38."}
+],V36:[
+
   {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"À la première ouverture, l’historique de la V36 s’affiche une fois. Lis-le, puis ferme-le. « ➜ Y aller » le rouvre dans ⚙️ Paramètres."},
   {k:"Avatar › ouverture",go:{tab:"params",el:"avatarSec"},t:"Ferme complètement le carnet (ou l’application), puis rouvre-le et tape le mot de passe. La vidéo doit se lancer toute seule, au centre, sans prendre tout l’écran et sans commandes. Si elle ne se lance pas, un bouton « ▶ Lire l’avatar » doit apparaître : touche-le."},
   {k:"Avatar › fin",go:{tab:"params",el:"avatarSec"},t:"Rouvre le carnet et laisse la vidéo aller jusqu’au bout : elle disparaît toute seule et le carnet normal s’affiche."},
@@ -861,6 +905,13 @@ const TESTS={V36:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V37",d:"19/12/2026",n:[
+    "🔎 <b>Recherche plus intelligente</b> : chaque onglet et chaque réglage a ses mots-clés et ses synonymes. Écris « tenue », « menu », « cuisine » ou « avatar » : tu arrives directement au bon endroit. Les accents et les majuscules sont ignorés, les mots coupés et les pluriels marchent, et tu peux écrire plusieurs mots.",
+    "⚙️ <b>Les réglages sont trouvables</b> : « sauvegarde », « mot de passe », « voix », « renommer »… ouvrent le haut de la bonne partie des Paramètres.",
+    "👗 <b>Vêtements : une grille</b> qui démarre à 3 par 3 (9 cases). Chaque case reçoit une pièce de ta liste. Tu peux ajouter ou retirer une case ou une ligne, jusqu’à 12 cases (4 lignes). Ta liste complète reste juste dessous, dans « Toute ma liste ».",
+    "📇 <b>Une fiche complète</b> pour chaque pièce, chaque aliment de la liste Alimentation et chaque aliment de la grille des repas : où le trouver, enseigne (menu avec « Autre… »), logo de l’enseigne, prix, où exactement. Le logo se choisit une fois par enseigne.",
+    "🏷️ <b>Noms modifiables</b> : « Mon Dressing » et « Mon Menu Magique » au départ. Tu les changes dans Paramètres › Noms des grilles.",
+    "✅ Le reste du carnet est inchangé."]},
   {v:"V36",d:"19/12/2026",n:[
     "🎬 <b>Avatar d’accueil</b> : juste après le mot de passe, ta vidéo se lance au centre de l’écran, en petit, avec les coins arrondis et sans commandes. À la fin, elle disparaît toute seule et le carnet s’affiche.",
     "▶ <b>Si le téléphone bloque le son</b> : un bouton « ▶ Lire l’avatar » apparaît sous la vidéo. Touche-le pour la lancer.",
@@ -1150,6 +1201,7 @@ function fixState(s){
   Object.keys(DEF_SANTE).forEach(k=>{if(!Array.isArray(s.lists[k]))s.lists[k]=DEF_SANTE[k].slice();});
   Object.keys(DEF_Q).forEach(k=>{if(!Array.isArray(s.lists[k]))s.lists[k]=DEF_Q[k].slice();});
   Object.keys(DEF_T).forEach(k=>{if(!Array.isArray(s.lists[k]))s.lists[k]=DEF_T[k].slice();});
+  if(!s.shopLogos||typeof s.shopLogos!=="object")s.shopLogos={};
   if(!Array.isArray(s.lists.carnetEmo))s.lists.carnetEmo=["📘","💞","🧘","📒","🏠","🌿","💼"];
   s.kine=Object.assign({ex:[],groups:{},done:{}},s.kine||{});if(!Array.isArray(s.kine.ex))s.kine.ex=[];if(!s.kine.groups||typeof s.kine.groups!=="object")s.kine.groups={};if(!s.kine.done||typeof s.kine.done!=="object")s.kine.done={};
   if(!Array.isArray(s.carnets))s.carnets=[];if(!Array.isArray(s.cleanKeep))s.cleanKeep=[];if(!Array.isArray(s.outbox))s.outbox=[];if(!Array.isArray(s.lists.syncDev))s.lists.syncDev=["Téléphone","Ordinateur","Tablette"];
@@ -2002,9 +2054,9 @@ let qView="ast";
 function astRow(x){return `<div class="row" id="qa-${x.id}"><div class="grow"><b>${esc(x.title)}</b>${x.detail?`<div class="meta">${esc(x.detail).replace(/\n/g,"<br>")}</div>`:""}${x.url?`<div class="noread" style="margin-top:6px"><a href="${esc(x.url)}" target="_blank" rel="noopener">🔗 Ouvrir le site</a></div>`:""}</div>
   ${spkBtn("qa-"+x.id,1)}<button class="icon" data-act="editAst" data-id="${x.id}" aria-label="Modifier">✎</button><button class="icon" data-act="delAst" data-id="${x.id}" aria-label="Supprimer">🗑</button></div>`;}
 function alimRow(x){return `<div class="row" id="ql-${x.id}"><div class="grow"><b>${esc(x.name)}</b>${x.ali?`<span class="badge ali">🌿 Alicament</span>`:""}${todoBadge(x)}${(x.tags||[]).length?`<div class="outs">${x.tags.map(o=>`<span class="badge goal">${esc(o)}</span>`).join("")}</div>`:""}
-  ${x.use?`<div class="meta">${esc(x.use)}</div>`:""}${x.ali&&x.forWhat?`<div class="meta">🌿 Pour : ${esc(x.forWhat)}</div>`:""}${x.where?`<div class="meta">📍 ${esc(x.where)}</div>`:""}</div>
+  ${x.use?`<div class="meta">${esc(x.use)}</div>`:""}${x.ali&&x.forWhat?`<div class="meta">🌿 Pour : ${esc(x.forWhat)}</div>`:""}${x.where?`<div class="meta">📍 ${esc(x.where)}</div>`:""}${shopInfo(x)}</div>
   ${spkBtn("ql-"+x.id,1)}<button class="icon" data-act="editAlim" data-id="${x.id}" aria-label="Modifier">✎</button><button class="icon" data-act="delAlim" data-id="${x.id}" aria-label="Supprimer">🗑</button></div>`;}
-function vetRow(x){return `<div class="row" id="qv-${x.id}"><div class="grow"><b>${esc(x.name)}</b>${x.kind&&x.kind!=="Vêtement"?`<span class="badge">${esc(x.kind)}</span>`:""}${todoBadge(x)}${(x.outs||[]).length?`<div class="outs">${x.outs.map(o=>`<span class="badge goal">${esc(o)}</span>`).join("")}</div>`:""}${x.use?`<div class="meta">${esc(x.use)}</div>`:""}${x.note?`<div class="meta">${esc(x.note)}</div>`:""}${x.where?`<div class="meta">📍 Rangé : ${esc(x.where)}</div>`:""}</div>
+function vetRow(x){return `<div class="row" id="qv-${x.id}"><div class="grow"><b>${esc(x.name)}</b>${x.kind&&x.kind!=="Vêtement"?`<span class="badge">${esc(x.kind)}</span>`:""}${todoBadge(x)}${(x.outs||[]).length?`<div class="outs">${x.outs.map(o=>`<span class="badge goal">${esc(o)}</span>`).join("")}</div>`:""}${x.use?`<div class="meta">${esc(x.use)}</div>`:""}${x.note?`<div class="meta">${esc(x.note)}</div>`:""}${x.where?`<div class="meta">📍 Rangé : ${esc(x.where)}</div>`:""}${shopInfo(x)}</div>
   ${spkBtn("qv-"+x.id,1)}<button class="icon" data-act="editVet" data-id="${x.id}" aria-label="Modifier">✎</button><button class="icon" data-act="delVet" data-id="${x.id}" aria-label="Supprimer">🗑</button></div>`;}
 function grouped(list,cats,field,rowFn,pref){
   const cs=cats.slice();list.forEach(x=>{if(x[field]&&!cs.includes(x[field]))cs.push(x[field]);});
@@ -2036,7 +2088,8 @@ function vQuot(fixed){
     <div class="bar"><button class="btn sorsbtn" data-act="jeSors">👗 Je sors : quoi prendre ?</button></div>
     <section class="block" id="qvBlock"><div class="phead"><h3>Vêtements, chaussures, accessoires <span class="badge">${Q.vet.length}</span></h3>${Q.vet.length?spkBtn("qvBlock"):""}</div>
     ${td?`<div class="warn">✏️ ${td} à compléter (où c’est rangé).</div>`:""}
-    <div class="bar"><button class="btn" data-act="newVet">Ajouter un élément</button></div>${Q.vet.map(vetRow).join("")||exBox("Chapeau de paille (accessoire), sorties : plage, randonnée. Rangé : patère de l’entrée.")}</section>
+    <div class="bar"><button class="btn" data-act="newVet">Ajouter un élément</button></div>${vgHtml()}
+    <details id="vgAll" style="margin-top:10px"><summary>📋 Toute ma liste (${Q.vet.length})</summary>${Q.vet.map(vetRow).join("")||exBox("Chapeau de paille (accessoire), sorties : plage, randonnée. Rangé : patère de l’entrée.")}</details></section>
     <h3 style="margin:22px 0 8px">🎒 Mes sacs prêts</h3><p class="meta">Avant de partir, coche ce qui est dans le sac. « Tout décocher » pour le prochain départ.</p>
     ${Q.bags.map(b=>{const ok=b.items.filter(i=>i.done).length;return `<section class="block" id="qb-${b.id}"><div class="bagh"><h3 style="margin:0">${esc(b.name)} <span class="badge">${ok} / ${b.items.length}</span>${(b.outs||[]).length?`<div class="outs">${b.outs.map(o=>`<span class="badge goal">${esc(o)}</span>`).join("")}</div>`:""}</h3>${b.items.length?spkBtn("qb-"+b.id,1):""}</div>
       ${b.items.length?"":exBox("Gourde, chapeau, crème solaire, mouchoirs.")}${b.items.map(i=>`<div class="row rep ${i.done?"done":""}"><input type="checkbox" data-act="bagTick" data-id="${b.id}|${i.id}" ${i.done?"checked":""} aria-label="Dans le sac"><div class="grow ttl">${esc(i.text)}</div><button class="icon noread" data-act="bagDel" data-id="${b.id}|${i.id}" aria-label="Retirer">✕</button></div>`).join("")}
@@ -2061,6 +2114,7 @@ function alimForm(x){x=Object.assign({id:"",cat:"",name:"",use:"",where:"",ali:f
   <label for="lName2">L’aliment</label><input id="lName2" value="${esc(x.name)}" placeholder="Ex. : gingembre">
   <label for="lUse">Pourquoi je l’aime / à quoi il sert</label><input id="lUse" value="${esc(x.use)}">
   <label for="lWhere">Rangé ailleurs que d’habitude, ou où l’acheter ? <span class="hint">(facultatif)</span></label><input id="lWhere" value="${esc(x.where)}" placeholder="Laisse vide si c’est à sa place habituelle">
+  ${shopFields("l",x)}
   ${multiChecks("lTags","Pour quelle envie ou quel repas ?","repas",x.tags)}
   <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="lAli" ${x.ali?"checked":""} style="margin:0"> 🌿 Alicament : utile pour ma santé</label>
   <label for="lFor">Pour quoi ? (santé)</label><input id="lFor" value="${esc(x.forWhat)}" placeholder="Ex. : digestion, fatigue"><p class="hint">Un alicament apparaît aussi dans ✚ Santé, Mes essentiels, et dans « Ce qui soulage ».</p>
@@ -2072,6 +2126,7 @@ function vetForm(x){x=Object.assign({id:"",name:"",use:"",where:"",note:"",kind:
   ${selField("vUse","Usage","vetUse",x.use)}
   <label for="vWhere">Rangé ailleurs que d’habitude ? <span class="hint">(facultatif)</span></label><input id="vWhere" value="${esc(x.where)}" placeholder="Ex. : armoire, étagère du haut">
   <label for="vNote">Note</label><input id="vNote" value="${esc(x.note)}" placeholder="Ex. : se porte aussi en jupe">
+  ${shopFields("v",x)}
   ${multiChecks("vOuts","Pour quelles sorties ?","sorties",x.outs)}
   <div class="actions"><button class="btn ghost" data-act="closeModal">Annuler</button><button class="btn" data-act="saveVet" data-id="${x.id}">Enregistrer</button></div>`;}
 function choixForm(x){x=x||{id:"",topic:"",choice:"",why:""};
@@ -2660,7 +2715,7 @@ function coupleSel(){const c=state.settings.couple,d=c.days||[];
 
 /* ---------- V25 : nettoyage des éléments « à effacer » ---------- */
 const CLEAN_RX="a effacer",CLEAN_BAK="carnetPilote_avantNettoyage";
-const CLEAN_SKIP=new Set(["settings","tests","ui","taskOrd","snooze","subjLearn","seenVersion","cleanKeep","aidePins","reprendre"]);
+const CLEAN_SKIP=new Set(["shopLogos","settings","tests","ui","taskOrd","snooze","subjLearn","seenVersion","cleanKeep","aidePins","reprendre"]);
 const CLEAN_WHERE={tasks:"Tâches & RDV",projects:"Projets",rep:"Reprendre ici",ideas:"Idées",skills:"Compétences",targets:"Métier visé",contacts:"Contacts",calls:"Appels",wins:"Mes victoires",music:"Musique",asstQ:"Assistant",claudeReq:"Demandes à Claude",journal:"Journal de bord",work:"Journal de bord",urgent:"Urgences",alerts:"Rappels",lists:"Menus (choix des listes)",sante:"Santé",q:"Mon quotidien",kine:"Santé › Kiné",carnets:"Mes carnets",outbox:"Courrier pour mes carnets"};
 let cleanList=[],cleanBak=null;
 const nrmC=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[’'\s]+/g," ");
@@ -3775,7 +3830,7 @@ function vParams(){return withToc(vParams0(),"params");}
 function vParams0(){
   const s=state.settings;
   return `<h2>⚙️ Paramètres</h2><p class="lead">Les réglages et la sauvegarde du carnet.</p>
-  <section class="block"><h3>Version</h3>
+  <section class="block" id="pVer"><h3>Version</h3>
   <p><b>Carnet Pilote ${VERSION}</b>, du ${VERSION_DATE}</p>
   <p class="meta">Nom du fichier : ${FILE_NAME}</p>
   <p class="meta">Aujourd’hui : ${longDate()}</p></section>
@@ -3783,17 +3838,21 @@ function vParams0(){
   <div class="bar"><button class="btn" data-act="cleanOpen">Chercher les éléments « à effacer »</button>${cleanBakGet()?`<button class="btn ghost" data-act="cleanUndoBtn">↩️ Annuler le dernier nettoyage</button>`:""}${(state.cleanKeep||[]).length?`<button class="btn ghost spk" data-act="cleanKeepReset">Reproposer ceux gardés (${state.cleanKeep.length})</button>`:""}</div></section>
   <section class="block" id="pCouple"><h3>💞 Rappel du bilan du couple</h3><p class="meta">Le jour choisi, un rappel s’affiche à l’ouverture du carnet et dans l’Accueil. Ton fichier n’étant pas en ligne, ouvre-le ensuite dans Chrome.</p>${coupleSel()}</section>
   ${syncSec()}
-  <section class="block"><h3>Sauvegarde et restauration</h3>
+  <section class="block" id="pSave"><h3>Sauvegarde et restauration</h3>
   <p><b>Dernière sauvegarde :</b> ${stampText(state.lastExport)}</p>
   <p><b>Dernière restauration :</b> ${stampText(state.lastRestore)}</p>
   <div class="bar" style="margin:12px 0 0"><button class="btn" data-act="exportJson">Sauvegarder (.json)</button>
   <label class="btn ghost" style="margin:0;display:inline-block">Restaurer<input type="file" id="importFile" accept=".json,application/json" hidden></label></div></section>
-  <section class="block"><h3>Mon carnet</h3>
+  <section class="block" id="pMine"><h3>Mon carnet</h3>
   <label for="sName" style="margin-top:0">Prénom affiché</label><input id="sName" data-set="name" value="${esc(state.name)}">
   <label for="sTheme">Affichage</label><select id="sTheme" data-set="theme"><option value="auto" ${s.theme==="auto"?"selected":""}>Comme le téléphone</option><option value="light" ${s.theme==="light"?"selected":""}>Clair</option><option value="dark" ${s.theme==="dark"?"selected":""}>Sombre</option></select></section>
   <section class="block" id="avatarSec"><h3>🎬 Avatar</h3>
   <p class="meta">Une courte vidéo de ton avatar peut se lancer à l’ouverture du carnet, juste après le mot de passe. Tu peux toujours la passer.</p>
   <label>Lecture automatique de l’avatar à l’ouverture</label><div class="seg" role="group" aria-label="Lecture automatique de l’avatar à l’ouverture">${[["1","Oui"],["0","Non"]].map(([k,l])=>`<button class="${(avatarAutoOn()?"1":"0")===k?"on":""}" data-act="setAvatarAuto" data-id="${k}">${l}</button>`).join("")}</div></section>
+  <section class="block" id="pGrids"><h3>🏷️ Noms des grilles</h3>
+  <p class="meta">Donne le nom que tu veux à tes grilles. Laisse vide pour remettre le nom de départ.</p>
+  <label for="sGridVet" style="margin-top:0">Grille des vêtements</label><input id="sGridVet" data-set="gridVet" value="${esc(gridName("vet"))}" placeholder="Mon Dressing">
+  <label for="sGridRepas">Grille des repas</label><input id="sGridRepas" data-set="gridRepas" value="${esc(gridName("repas"))}" placeholder="Mon Menu Magique"></section>
   <section class="block" id="histSec"><h3>📜 Historique des versions</h3>
   <p class="meta">Ce qui a changé à chaque version. La liste des nouveautés s’affiche une fois, à la première ouverture d’une nouvelle version.</p>
   ${histParams()}
@@ -3810,44 +3869,44 @@ function vParams0(){
   <label for="kwT" style="margin-top:0">Où doit-il t’emmener ?</label><select id="kwT">${kwTargets().map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("")}</select>
   <label for="kwW">Mot(s) caché(s) <span class="hint">(sépare-les par une virgule)</span></label><div class="inline"><input id="kwW" placeholder="Ex. : SOS, secours"><button class="btn ghost" data-act="kwAdd">Ajouter</button></div>
   ${Object.entries(s.kwExtra||{}).filter(([k,L])=>L&&L.length).map(([k,L])=>`<p class="subh">${esc(kwLabel(k))}</p><div class="chips wrap">${L.map((w,i)=>`<span class="chip tag">${esc(w)}<button data-act="kwDel" data-id="${k}|${i}" aria-label="Retirer ${esc(w)}">✕</button></span>`).join("")}</div>`).join("")||`<p class="meta">Aucun mot caché à toi pour l’instant.</p>`}</section>
-  <section class="block"><h3>🔊 Lecture à voix haute</h3>
+  <section class="block" id="pVoice"><h3>🔊 Lecture à voix haute</h3>
   <p class="meta">Le bouton « 🔊 Écouter » lit seulement le contenu de la partie, sans les émoticônes ni les boutons.</p>
   <label style="margin-top:0">Vitesse</label><div class="seg" role="group" aria-label="Vitesse de lecture">${Object.entries(RATES).map(([k,[l]])=>`<button class="${s.rate===k?"on":""}" data-act="setRate" data-id="${k}" aria-pressed="${s.rate===k}">${l}</button>`).join("")}</div>
   <label>Lire le Pense-bête tout seul</label><div class="seg" role="group" aria-label="Lire le Pense-bête tout seul">${[["1","Oui"],["0","Non"]].map(([k,l])=>`<button class="${(s.noteRead?"1":"0")===k?"on":""}" data-act="setNoteRead" data-id="${k}">${l}</button>`).join("")}</div>
   <p class="hint">Tu peux aussi changer la vitesse pendant la lecture, dans la barre noire en bas : 🐢 Lente, Normale, 🐇 Rapide.</p>
   <div class="bar" style="margin:10px 0 0"><button class="btn ghost" data-act="speakTest">🔊 Essayer</button></div></section>
-  <section class="block"><h3>🏠 Mon quotidien : onglets à part</h3>
+  <section class="block" id="pSplit"><h3>🏠 Mon quotidien : onglets à part</h3>
   <p class="meta">Chaque partie peut rester dans Mon quotidien, ou devenir un onglet à part dans la barre. Rien n’est perdu quand tu changes.</p>
   ${Object.keys(QPARTS).map(k=>[k,esc(partLabel(k))]).map(([k,l])=>`<label>${l}</label><div class="seg" role="group" aria-label="${l}">${[["0","Dans Mon quotidien"],["1","Onglet à part"]].map(([v,t])=>`<button class="${(s.split[k]?"1":"0")===v?"on":""}" data-act="setSplit" data-id="${k}|${v}">${t}</button>`).join("")}</div>`).join("")}</section>
   <section class="block"><h3>➕ Ajouter des éléments</h3>
   <p class="meta">Dicte à Claude ce que tu veux ajouter (essentiels, aliments, astuces, vêtements, choix validés, tâches, Reprendre ici). Il te prépare un petit fichier .json : choisis-le ici. Les éléments <b>s’ajoutent</b>, rien n’est effacé. Les doublons sont ignorés.</p>
   <label class="btn" style="margin:0;display:inline-block">Choisir le fichier d’ajout<input type="file" id="addFile" accept=".json,application/json" hidden></label>
   <p class="meta">⚠️ Ce fichier reste privé : ne le dépose jamais sur GitHub.</p></section>
-  <section class="block"><h3>🟨 Pense-bête</h3>
+  <section class="block" id="pPense"><h3>🟨 Pense-bête</h3>
   <p class="meta">À l’ouverture du carnet, de temps en temps, un de tes essentiels ou une astuce de ta méthode.</p>
   <div class="seg" role="group" aria-label="Fréquence du pense-bête">${Object.entries(NOTE_FREQ).map(([k,[l]])=>`<button class="${s.noteFreq===k?"on":""}" data-act="setNoteFreq" data-id="${k}" aria-pressed="${s.noteFreq===k}">${l}</button>`).join("")}</div>
   <div class="bar" style="margin:10px 0 0"><button class="btn ghost" data-act="noteTest">Voir un pense-bête maintenant</button></div></section>
-  <section class="block"><h3>🆘 Mes contacts d’urgence</h3>
+  <section class="block" id="pContacts"><h3>🆘 Mes contacts d’urgence</h3>
   <p class="meta">Tu en as ${state.contacts.length}. Ils sont sur l’Accueil (bouton 🆘) et dans la punaise 📌, avec un bouton pour appeler.</p>
   <div class="bar" style="margin:10px 0 0"><button class="btn ghost" data-act="contactsOpen">🆘 Gérer mes contacts</button></div></section>
-  <section class="block"><h3>🔴 Rappels importants</h3>
+  <section class="block" id="pAlerts"><h3>🔴 Rappels importants</h3>
   <p class="meta">Tu en as ${state.alerts.length}. Ils s’ajoutent et se modifient dans la punaise 📌. Ils s’affichent en grand, sur fond rouge, à l’ouverture du carnet, selon la fréquence choisie.</p>
   <div class="bar" style="margin:10px 0 0"><button class="btn ghost" data-act="pinOpen">📌 Gérer mes rappels</button><button class="btn ghost" data-act="alertTest">Voir un rappel maintenant</button></div></section>
-  <section class="block"><h3>⏱ Chronomètre</h3>
+  <section class="block" id="pChrono"><h3>⏱ Chronomètre</h3>
   <label for="sMerge" style="margin-top:0">Regrouper en une seule séance si je rouvre le carnet dans les (minutes)</label><input id="sMerge" type="number" min="0" max="120" data-set="mergeGap" value="${s.mergeGap}">
   <p class="meta">Ex. : ouvert à 9 h 15, refermé à 9 h 20, rouvert à 9 h 25 : une seule séance. Le temps où le carnet était fermé n’est pas compté. 0 = ne jamais regrouper.</p></section>
-  <section class="block"><h3>Minuteur Pomodoro 🍅</h3>
+  <section class="block" id="pPomo"><h3>Minuteur Pomodoro 🍅</h3>
   <label for="sNudge" style="margin-top:0">Me proposer de lancer le minuteur après (minutes de travail sans lui)</label><input id="sNudge" type="number" min="0" max="180" data-set="pomoNudge" value="${s.pomoNudge}"><p class="meta">0 = ne jamais proposer.</p>
   <div class="inline"><div><label for="sPomo">Travail (min)</label><input id="sPomo" type="number" min="5" max="90" data-set="pomo" value="${s.pomo}"></div>
   <div><label for="sPause">Petite pause (min)</label><input id="sPause" type="number" min="1" max="30" data-set="pause" value="${s.pause}"></div></div>
   <div class="inline"><div><label for="sLong">Grande pause (min)</label><input id="sLong" type="number" min="5" max="60" data-set="longPause" value="${s.longPause}"></div>
   <div><label for="sCycles">Cycles avant la grande pause</label><input id="sCycles" type="number" min="2" max="8" data-set="cycles" value="${s.cycles}"></div></div>
   <div class="bar" style="margin:12px 0 0"><button class="btn ghost" data-act="musicOpen">🎵 Mes musiques (${state.music.length})</button></div></section>
-  <section class="block"><h3>🌿 Rappels doux</h3>
+  <section class="block" id="pSoft"><h3>🌿 Rappels doux</h3>
   <p class="meta">Ils apparaissent dans la punaise 📌, sans rouge.</p>
   <div class="inline"><div><label for="sRemSave">Sauvegarde : tous les (jours)</label><input id="sRemSave" type="number" min="1" max="60" data-set="remSave" value="${s.remSave}"></div>
   <div><label for="sRemSkills">Point compétences : tous les (jours)</label><input id="sRemSkills" type="number" min="1" max="60" data-set="remSkills" value="${s.remSkills}"></div></div></section>
-  <section class="block"><h3>🔒 Mot de passe</h3>
+  <section class="block" id="pLock"><h3>🔒 Mot de passe</h3>
   <p class="meta"><b>👆 Empreinte :</b> ${s.bioId?"activée. Sur l’écran du mot de passe, touche « Ouvrir avec mon empreinte ».":"pas activée. Elle marche dans l’application installée sur ton téléphone. Le mot de passe reste en secours."}</p>
   <div class="bar" style="margin:6px 0 12px">${s.bioId?`<button class="btn ghost" data-act="bioOff">Désactiver l’empreinte</button>`:`<button class="btn" data-act="bioOn">👆 Activer l’empreinte</button>`}</div>
   <p class="meta">Un rideau qui cache le carnet à l’ouverture. Ce n’est pas une protection forte : le code de ton téléphone reste le plus sûr.</p>
@@ -3858,22 +3917,22 @@ function vParams0(){
   <label for="sLockAway">Quand je quitte Chrome, verrouiller à mon retour si je suis partie depuis</label><select id="sLockAway" data-set="lockAway">${[[0,"Tout de suite"],[1,"1 min"],[2,"2 min"],[5,"5 min"],[15,"15 min"],[-1,"Jamais"]].map(([v,l])=>`<option value="${v}" ${s.lockAway===v?"selected":""}>${l}</option>`).join("")}</select>
   <p class="meta">Astuce : garde au moins 2 min, pour aller coller un texte à Claude sans que le carnet se verrouille. Le bouton « 🔒 Verrouiller », en haut, verrouille tout de suite.</p>
   <p class="meta">Mot de passe oublié ? Ouvre ta dernière sauvegarde .json avec un éditeur de texte : il y est écrit après « lockPass ».</p></section>
-  <section class="block"><h3>Mes listes</h3>
+  <section class="block" id="pLists"><h3>Mes listes</h3>
   <p class="meta">Pour en ajouter : écris dans la case puis « Ajouter ». Pour en retirer : ✕. Pour changer l’ordre : ‹ avance d’une place.</p>
   <label>Catégories</label>${listChips("cats")}
   <label>Outils</label>${listChips("tools")}
   <label>Domaines (Tâches & RDV, Fichiers Drive)</label>${listChips("domains")}
   <p class="meta" style="margin-top:14px">Les autres listes (Santé, Quotidien, Projets, types de tâches, Métier visé…) se complètent avec « ➕ Autre… » dans les formulaires. Si le mot existe déjà, écrit autrement, le carnet choisit celui qui existe.</p></section>
-  <section class="block"><h3>☰ Barre des onglets</h3>
+  <section class="block" id="pBar"><h3>☰ Barre des onglets</h3>
   <p class="meta">« Adaptée » : la barre montre l’Accueil, les Paramètres et tes onglets les plus utilisés, en nombre selon ta phase du jour. « ☰ +… » au bout de la barre pour tout voir. La recherche, en haut, trouve aussi tous les onglets.</p>
   <div class="seg" role="group" aria-label="Barre des onglets">${[["adapt","Adaptée à ma phase"],["all","Tous les onglets"]].map(([k,l])=>`<button class="${s.tabMode===k?"on":""}" data-act="setTabMode" data-id="${k}" aria-pressed="${s.tabMode===k}">${l}</button>`).join("")}</div>
   ${s.tabMode==="adapt"?[["haute","Phase haute"],["neutre","Neutre"],["basse","Phase basse"]].map(([ph,l])=>`<label>${l} : nombre d’onglets dans la barre</label><div class="seg" role="group" aria-label="${l}">${[[4,"4"],[5,"5"],[6,"6"],[8,"8"],[10,"10"],[99,"Tous"]].map(([v,t])=>`<button class="${(s.tabCount[ph]||8)===v?"on":""}" data-act="setTabCount" data-id="${ph}|${v}">${t}</button>`).join("")}</div>`).join(""):""}
   <div class="bar" style="margin:12px 0 0"><button class="btn ghost" data-act="tabUseReset">Remettre à zéro mes onglets les plus utilisés</button></div></section>
-  <section class="block"><h3>Ordre et nom des onglets</h3>
+  <section class="block" id="pOrder"><h3>Ordre et nom des onglets</h3>
   <p class="meta">✎ pour renommer un onglet (laisse vide pour revenir au nom d’origine). ↑ ↓ pour changer l’ordre.</p>
   ${s.tabOrder.map((k,i)=>`<div class="row"><div class="grow">${esc(tabLabel(k))}${s.tabNames[k]?`<div class="meta">Nom d’origine : ${TABS[k].label}</div>`:""}${tabVisible(k)?"":`<div class="meta">Caché : ${k==="quotidien"?"toutes ses parties sont en onglets à part":"rangé dans Mon quotidien"}</div>`}</div><button class="icon" data-act="tabRename" data-id="${k}" aria-label="Renommer l’onglet">✎</button><button class="icon" data-act="tabUp" data-id="${i}" aria-label="Monter" ${i===0?"disabled":""}>↑</button><button class="icon" data-act="tabDown" data-id="${i}" aria-label="Descendre" ${i===s.tabOrder.length-1?"disabled":""}>↓</button></div>`).join("")}
   <div class="bar" style="margin:10px 0 0"><button class="btn ghost" data-act="resetFabs">Replacer les boutons flottants</button></div></section>
-  <section class="block"><h3>Tout effacer</h3><p class="meta">Sauvegarde d’abord. Cette action remet le carnet à zéro.</p>
+  <section class="block" id="pWipe"><h3>Tout effacer</h3><p class="meta">Sauvegarde d’abord. Cette action remet le carnet à zéro.</p>
   <button class="btn danger" data-act="resetAll">Réinitialiser le carnet</button></section>`;
 }
 
@@ -4100,12 +4159,15 @@ function doSearch(q){
 }
 function searchHits(q){
   const n=norm(String(q||"").trim());if(n.length<2)return [];
-  const has=(...xs)=>xs.some(x=>norm(x).includes(n));
+  const toks=n.split(/\s+/).filter(w=>w.length>1);if(!toks.length)toks.push(n);
+  const has=(...xs)=>{const tx=norm(xs.join(" "));return toks.every(w=>tx.includes(w)||(w.length>3&&/[sx]$/.test(w)&&tx.includes(w.slice(0,-1))));};
   const hits=[];
-  const partHit=Object.keys(QPARTS).map(p=>"q_"+p).some(k=>has(TABS[k].label,TABS[k].kw,tabLabel(k),kwx(k)));
-  state.settings.tabOrder.forEach(k=>{const t=TABS[k];if(!has(t.label,t.kw,tabLabel(k),kwx(k)))return;if(k==="quotidien"&&partHit)return;
+  const partHit=Object.keys(QPARTS).map(p=>"q_"+p).some(k=>has(TABS[k].label,TABS[k].kw,tabLabel(k),kwx(k),tabGridName(k)));
+  state.settings.tabOrder.forEach(k=>{const t=TABS[k];if(!has(t.label,t.kw,tabLabel(k),kwx(k),tabGridName(k)))return;if(k==="quotidien"&&partHit)return;
     if(k.startsWith("q_")){const p=k.slice(2);hits.push({tab:qTab(p),qv:p,title:"Partie "+tabLabel(k),sub:tabVisible(k)?"Aller à l’onglet":"Dans l’onglet Quotidien"});}
     else if(tabVisible(k))hits.push({tab:k,title:"Onglet "+tabLabel(k),sub:"Aller à l’onglet"});});
+  const topHits=[];
+  SET_DEST.forEach(d=>{if(has(d.t,d.kw)){const h={tab:"params",id:d.id,title:"⚙️ Paramètres › "+d.t,sub:"Aller à ce réglage"};(toks.every(w=>norm(d.t).includes(w))?topHits:hits).push(h);}});
   if(has("je sors sortie sortir m’habiller m'habiller habiller tenue quoi mettre quoi prendre "+kwx("jeSors")))hits.push({fn:"jeSors",title:"👗 Je sors : quoi prendre ?",sub:"Tenue, chaussures, sac et fiche mémo"});
   if(has("manger mange faim quoi manger repas collation encas en-cas grignoter "+kwx("mange")))hits.push({fn:"mange",title:"🥗 Qu’est-ce que je mange ?",sub:"Selon ton envie ou ton repas"});
   if(has("urgence urgences sos secours contact contacts appeler téléphone numéro samu pompiers appel appels "+kwx("contacts")))hits.push({fn:"contactsOpen",title:"🆘 Mes contacts d’urgence",sub:"Appeler une personne de confiance ou les secours"});
@@ -4135,15 +4197,15 @@ function searchHits(q){
   state.ideas.forEach(i=>{if(has(i.text))hits.push({tab:"accueil",id:"i-"+i.id,title:i.text,sub:i.later?"Idée, plus tard":"Boîte à idées",later:i.later});});
   state.urgent.forEach(u=>{if(has(u.text))hits.push({pin:true,title:u.text,sub:"Note urgente"});});
   state.q.ast.forEach(x=>{if(has(x.title,x.detail,x.kw,x.cat)){const p=x.cat==="Vêtements"?"vet":"ast";hits.push({tab:qTab(p),qv:p,id:"qa-"+x.id,title:x.title,sub:"Astuce"+(x.cat?", "+x.cat:"")});}});
-  state.q.alim.forEach(x=>{if(has(x.name,x.use,x.where,x.cat,x.forWhat))hits.push({tab:qTab("alim"),qv:"alim",id:"ql-"+x.id,title:x.name,sub:"Alimentation"+(x.ali?", alicament":"")+(x.where?", "+x.where:"")});});
-  state.q.vet.forEach(x=>{if(has(x.name,x.use,x.where,x.note))hits.push({tab:qTab("vet"),qv:"vet",id:"qv-"+x.id,title:x.name,sub:"Vêtement"+(x.where?", rangé : "+x.where:"")});});
+  state.q.alim.forEach(x=>{if(has(x.name,x.use,x.where,x.cat,x.forWhat,x.shop,x.buyAt))hits.push({tab:qTab("alim"),qv:"alim",id:"ql-"+x.id,title:x.name,sub:"Alimentation"+(x.ali?", alicament":"")+(x.where?", "+x.where:"")});});
+  state.q.vet.forEach(x=>{if(has(x.name,x.use,x.where,x.note,x.shop,x.buyAt))hits.push({tab:qTab("vet"),qv:"vet",id:"qv-"+x.id,title:x.name,sub:"Vêtement"+(x.where?", rangé : "+x.where:"")});});
   state.q.bags.forEach(b=>{if(has(b.name,...b.items.map(i=>i.text)))hits.push({tab:qTab("vet"),qv:"vet",id:"qb-"+b.id,title:b.name,sub:"Sac prêt"});});
   state.sante.choix.forEach(x=>{if(has(x.topic,x.choice,x.why))hits.push({tab:"sante",view:"choix",id:"c-"+x.id,title:x.topic||x.choice.slice(0,60),sub:"Mes choix validés"});});
   state.rep.forEach(r=>{if(has(r.text))hits.push({tab:"accueil",id:"r-"+r.id,title:r.text,sub:"Reprendre ici"});});
   state.sante.ess.forEach(x=>{if(has(x.name,x.use,x.where,x.cat))hits.push({tab:"sante",view:"ess",id:"e-"+x.id,title:x.name,sub:"Mes essentiels"+(x.where?", rangé : "+x.where:"")});});
   state.sante.suivi.forEach(x=>{if(has(x.loc,x.type,x.trig,x.relief,x.note))hits.push({tab:"sante",view:"suivi",id:"s-h-"+x.id,title:x.loc+" ("+(+x.int||0)+"/10)",sub:"Suivi santé, "+fmt(x.date)});});
   state.skills.forEach(k=>{if(has(k.name,k.proof))hits.push({tab:"competences",id:"s-"+k.id,title:k.name,sub:"Compétence, "+skD(k.date)+(k.auto?", autodidacte":"")});});
-  return hits;
+  return topHits.concat(hits);
 }
 function clearSearch(){$("#q").value="";$("#results").hidden=true;$("#results").innerHTML="";}
 
@@ -4391,17 +4453,17 @@ const ACT={
   editAlim:id=>openModal(alimForm(state.q.alim.find(x=>x.id===id)),"form"),
   saveAlim:id=>{const name=val("lName2");if(!name){toast("Écris l’aliment");return;}
     const d=!id&&dupOf(state.q.alim,name,id);if(d&&dupWarn("saveAlim",`Tu as déjà « ${esc(d.name)} »${d.where?", "+esc(d.where):""}.`,{tab:qTab("alim"),qv:"alim",el:"ql-"+d.id,name:d.name}))return;
-    const data={cat:selVal("lCat",true),name,use:val("lUse"),where:val("lWhere"),ali:$("#lAli").checked,forWhat:val("lFor"),tags:multiVal("lTags","repas")};let xid=id;
+    const data={cat:selVal("lCat",true),name,use:val("lUse"),where:val("lWhere"),ali:$("#lAli").checked,forWhat:val("lFor"),tags:multiVal("lTags","repas"),...shopVals("l")};let xid=id;
     if(id)Object.assign(state.q.alim.find(x=>x.id===id),data);else{xid=uid();state.q.alim.push(Object.assign({id:xid,date:today()},data));}
     if(data.ali)addToList("relief",name);const back=cur==="sante";save();closeModal();if(mangeBack){const s=mangeBack;mangeBack=null;mangeView(s);toast("Enregistré");return;}if(!back){qView="alim";cur=qTab("alim");}render();flash("ql-"+xid);toast(data.ali?"Enregistré, aussi dans Santé 🌿":"Aliment enregistré");if(!id)offerRep(name);},
   delAlim:id=>{const x=state.q.alim.find(e=>e.id===id);if(!x||!confirm("Supprimer « "+x.name+" » ?"))return;state.q.alim=state.q.alim.filter(e=>e.id!==id);save();render();},
-  newVet:()=>openModal(vetForm(),"form"),
-  editVet:id=>openModal(vetForm(state.q.vet.find(x=>x.id===id)),"form"),
+  newVet:()=>{vgBack=null;openModal(vetForm(),"form");},
+  editVet:id=>{vgBack=null;openModal(vetForm(state.q.vet.find(x=>x.id===id)),"form");},
   saveVet:id=>{const name=val("vName");if(!name){toast("Écris le vêtement");return;}
     const d=!id&&dupOf(state.q.vet,name,id);if(d&&dupWarn("saveVet",`Tu as déjà « ${esc(d.name)} »${d.where?", rangé : "+esc(d.where):""}.`,{tab:qTab("vet"),qv:"vet",el:"qv-"+d.id,name:d.name}))return;
-    const data={name,use:selVal("vUse",true),where:val("vWhere"),note:val("vNote"),kind:selVal("vKind",true)||"Vêtement",outs:multiVal("vOuts","sorties")};let xid=id;
+    const data={name,use:selVal("vUse",true),where:val("vWhere"),note:val("vNote"),kind:selVal("vKind",true)||"Vêtement",outs:multiVal("vOuts","sorties"),...shopVals("v")};let xid=id;
     if(id)Object.assign(state.q.vet.find(x=>x.id===id),data);else{xid=uid();state.q.vet.push(Object.assign({id:xid,date:today()},data));}
-    save();closeModal();if(sorsBack){const s=sorsBack;sorsBack=null;sorsView(s);toast("Enregistré");return;}qView="vet";cur=qTab("vet");render();flash("qv-"+xid);toast("Enregistré");if(!id)offerRep(name);},
+    save();closeModal();if(vgBack!==null){const gi=vgBack;vgBack=null;if(!id){vgGet().cells[gi]=xid;save();}vgRender();vgCase(gi);toast("Enregistré");return;}if(sorsBack){const s=sorsBack;sorsBack=null;sorsView(s);toast("Enregistré");return;}qView="vet";cur=qTab("vet");render();flash("qv-"+xid);toast("Enregistré");if(!id)offerRep(name);},
   delVet:id=>{const x=state.q.vet.find(e=>e.id===id);if(!x||!confirm("Supprimer « "+x.name+" » ?"))return;state.q.vet=state.q.vet.filter(e=>e.id!==id);save();render();},
   bagAdd:id=>{const b=state.q.bags.find(x=>x.id===id);const v=val("bagIn-"+id);if(!b||!v)return;
     if(b.items.some(i=>dupKey(i.text)===dupKey(v))){toast("« "+v+" » est déjà dans ce sac");return;}
@@ -4824,7 +4886,7 @@ function rpFix(o){
   const d=rpDefault();if(!o||typeof o!=="object")return d;
   const R={v:1,lists:{},meals:{},pimp:typeof o.pimp==="string"?o.pimp:""};
   ["prot","leg","fec","pimp"].forEach(k=>{const a=o.lists&&Array.isArray(o.lists[k])?o.lists[k]:null;
-    R.lists[k]=a?a.filter(x=>x&&typeof x.n==="string"&&x.n.trim()).map(x=>({id:String(x.id||rpId()),n:x.n.trim(),rare:!!x.rare})):d.lists[k];});
+    R.lists[k]=a?a.filter(x=>x&&typeof x.n==="string"&&x.n.trim()).map(x=>Object.assign({id:String(x.id||rpId()),n:x.n.trim(),rare:!!x.rare},rpExtra(x))):d.lists[k];});
   ["dej","din"].forEach(m=>{
     const s=(o.meals&&o.meals[m])||{},cs={};
     RP_KINDS.forEach(K=>{const a=s.cases&&Array.isArray(s.cases[K.k])?s.cases[K.k]:[];cs[K.k]=[0,1,2].map(i=>R.lists[K.k].some(x=>x.id===a[i])?a[i]:"");});
@@ -4845,7 +4907,7 @@ function repasChoix(s){
   rpMeal=rpMealOf(s)||"dej";mangeCur=s;
   rpScreen(`<h2>🥗 ${esc(s)}</h2><p>Comment veux-tu choisir ?</p>
   <div class="rp-col"><button class="btn rp-big" data-act="mangeView" data-id="${esc(s)}">🍽️ Une proposition toute faite</button>
-  <button class="btn rp-big" data-act="repasGrille" data-id="${rpMeal}">🧩 La grille à composer (3 par 3)</button></div>
+  <button class="btn rp-big" data-act="repasGrille" data-id="${rpMeal}">🧩 ${esc(gridName("repas"))} (grille 3 par 3)</button></div>
   <div class="actions"><button class="btn ghost" data-act="mange">↩ Autre envie</button><button class="btn" data-act="closeModal">Fermer</button></div>`);
 }
 /* La grille */
@@ -4858,7 +4920,7 @@ function repasGrille(m,keep){
   const meal=M.sel?RP_KINDS.map(K=>{const it=rpItem(K.k,M.cases[K.k][M.sel[K.k]]);return it?esc(it.n):"—";}).join(" + "):"";
   const prev=M.prev?`<div class="bar" style="margin-top:6px"><button class="btn ghost" data-act="repasPrev">👀 Voir la semaine d’avant</button></div>
     <div id="rpPrev" class="rp-prev" hidden><p class="meta"><b>Semaine d’avant</b>${M.prev.date?" (commencée le "+fmt(M.prev.date)+")":""}</p>${RP_KINDS.map(K=>`<div class="meta"><b>${K.ico} ${K.lab} :</b> ${M.prev.cases[K.k].map(n=>n?esc(n):"—").join(", ")}</div>`).join("")}</div>`:"";
-  rpScreen(`<h2>🧩 ${esc(nm)} : ma grille</h2>
+  rpScreen(`<h2>🧩 ${esc(gridName("repas"))} : ${esc(nm)}</h2>
   <p class="meta">Semaine commencée le ${fmt(M.week)}. Touche une case pour la changer.</p>
   ${rows}
   <div class="bar" style="margin-top:16px"><button class="btn rp-big" data-act="repasTirer">🎲 Tirer mon repas</button></div>
@@ -4886,7 +4948,7 @@ function repasCase(id){
   <div class="chips wrap qparts">${chips}<button class="chip" data-act="repasOther">➕ Autre…</button></div>
   <div id="rpOWrap" hidden><label for="rpO">Nouvel aliment (ajouté à la liste)</label><div class="inline"><input id="rpO" placeholder="Ex. : lentilles"><button class="btn" data-act="repasAdd">OK</button></div></div>
   <div class="bar" style="margin-top:14px"><button class="btn" data-act="repasRand">🎲 Au hasard</button><button class="btn danger" data-act="repasClear">🗑️ Vider la case</button></div>
-  ${cur?`<div class="bar"><button class="btn ghost" data-act="repasRen">✏️ Renommer « ${esc(cur.n)} »</button><button class="btn ghost" data-act="repasRare">${cur.rare?"☆ Plus rare":"⭐ Marquer rare"}</button></div>`:""}
+  ${cur?`<div class="bar"><button class="btn" data-act="repasFiche">📇 Fiche de l’aliment</button></div><div class="bar"><button class="btn ghost" data-act="repasRen">✏️ Renommer « ${esc(cur.n)} »</button><button class="btn ghost" data-act="repasRare">${cur.rare?"☆ Plus rare":"⭐ Marquer rare"}</button></div>`:""}
   <div class="actions"><button class="btn" data-act="repasGrille">↩ Retour à la grille</button></div>`);
 }
 /* Une liste (protéines, légumes, féculents, pour pimper) */
@@ -5032,6 +5094,7 @@ document.addEventListener("change",e=>{
   if(t.id==="mNm"){const v=$("#mVol");if(v){v.disabled=t.checked;if(t.checked)v.value="";}}
   if(t.id==="tProj"){const w=$("#tProjNewWrap");if(w){w.hidden=t.value!=="__new";if(!w.hidden)$("#tProjNew").focus();}}
   if(t.id==="fStatus"){const end=t.value==="termine";$("#fWhyWrap").hidden=end;$("#fBilanWrap").hidden=!end;}
+  if(k==="gridVet"||k==="gridRepas"){const key=k==="gridVet"?"vet":"repas";state.settings.gridNames=state.settings.gridNames||{};state.settings.gridNames[key]=t.value.trim();save();if(!t.value.trim())t.value=GRID_DEF[key];toast("Nom enregistré : "+gridName(key));return;}
   if(k==="name"){state.name=t.value.trim()||"Yas";save();renderHeader();}
   else if(k==="theme"){state.settings.theme=t.value;save();applyTheme();}
   else if(k==="lockIdle"||k==="lockAway"){state.settings[k]=parseInt(t.value,10);save();lastAct=Date.now();toast("Réglage enregistré");}
@@ -5106,6 +5169,144 @@ function setupLock(){
     else{msg.textContent="Mot de passe incorrect";inp.value="";inp.focus();}};
   if(!s.bioId)setTimeout(()=>inp.focus(),50);
 }
+
+/* ---------- V37 : noms des grilles, grille des vêtements, fiches avec enseigne ---------- */
+const GRID_DEF={vet:"Mon Dressing",repas:"Mon Menu Magique"};
+function gridName(k){const g=(state.settings&&state.settings.gridNames)||{};return String(g[k]||"").trim()||GRID_DEF[k];}
+function tabGridName(k){return k==="q_vet"?gridName("vet"):k==="q_alim"?gridName("repas"):"";}
+const SET_DEST=[
+ {id:"avatarSec",t:"🎬 Avatar",kw:"avatar vidéo video intro bienvenue accueil lecture automatique son ouverture"},
+ {id:"pGrids",t:"🏷️ Noms des grilles",kw:"nom noms grille grilles renommer dressing menu magique vêtements vetements repas titre"},
+ {id:"histSec",t:"📜 Historique des versions",kw:"nouveautés nouveautes quoi de neuf changements version versions historique"},
+ {id:"asstSet",t:"🤖 Mon assistant",kw:"robot assistant nom icône icone"},
+ {id:"kwSet",t:"🔎 Mes mots cachés",kw:"mot caché mots cachés synonyme synonymes étiquette etiquette retrouver recherche"},
+ {id:"pVoice",t:"🔊 Lecture à voix haute",kw:"voix écouter ecouter vitesse lire haut-parleur lecture"},
+ {id:"pLock",t:"🔒 Mot de passe",kw:"code verrou verrouiller verrouillage empreinte indice sécurité securite"},
+ {id:"pSave",t:"Sauvegarde et restauration",kw:"sauvegarde backup export exporter import importer json restaurer synchro synchronisation google drive téléphone telephone ordinateur"},
+ {id:"pMine",t:"Mon carnet",kw:"prénom prenom thème theme mode nuit sombre clair affichage"},
+ {id:"pSplit",t:"🏠 Mon quotidien : onglets à part",kw:"quotidien onglet à part separer séparer"},
+ {id:"pChrono",t:"⏱ Chronomètre",kw:"chrono chronomètre chronometre temps heures"},
+ {id:"pPomo",t:"Minuteur Pomodoro 🍅",kw:"pomodoro minuteur pause travail cycles tomate"},
+ {id:"pSoft",t:"🌿 Rappels doux",kw:"rappel rappels doux notification"},
+ {id:"pAlerts",t:"🔴 Rappels importants",kw:"rappel important alerte urgent"},
+ {id:"pPense",t:"🟨 Pense-bête",kw:"pense bête pense-bête note rappel"},
+ {id:"pContacts",t:"🆘 Mes contacts d’urgence",kw:"contact contacts urgence secours appeler samu"},
+ {id:"pBar",t:"☰ Barre des onglets",kw:"barre onglets tabs"},
+ {id:"pOrder",t:"Ordre et nom des onglets",kw:"onglet onglets ordre renommer cacher déplacer deplacer nom"},
+ {id:"pLists",t:"Mes listes",kw:"listes catégories categories outils domaines"},
+ {id:"pVer",t:"Version",kw:"version numéro numero mise à jour"},
+ {id:"pWipe",t:"Tout effacer",kw:"effacer supprimer vider réinitialiser reinitialiser zéro zero"}];
+
+/* enseigne, prix, logo */
+const shopKey=s=>norm(String(s||"").trim());
+function shopLogo(name){const k=shopKey(name);if(!k)return "";return ((state.shopLogos||{})[k])||"";}
+function shopInfo(x){
+  if(!x||(!x.shop&&!x.price&&!x.buyAt))return "";
+  const lg=shopLogo(x.shop);
+  return `<div class="meta shopline">🛒 ${lg?`<img src="${lg}" alt="">`:""}${x.shop?esc(x.shop):""}${x.price?` · 💶 ${esc(x.price)}`:""}${x.buyAt?` · 📍 ${esc(x.buyAt)}`:""}</div>`;
+}
+function shopCurName(sid){const s=document.getElementById(sid);if(!s)return "";return String(s.value==="__autre"?val(sid+"O"):s.value).trim();}
+function shopLogoPrev(name,sid){const lg=shopLogo(name);return lg?`<img src="${lg}" alt="Logo de ${esc(name)}"><button type="button" class="icon noread" data-act="shopLogoDel" data-id="${sid}" aria-label="Retirer le logo">✕</button>`:"";}
+function shopFields(p,x){x=x||{};
+  return `<div class="shopbox">${selField(p+"Shop","🛒 Où l’acheter : enseigne (facultatif)","shops",x.shop||"")}
+  <div class="bar noread" style="margin:4px 0"><button type="button" class="btn ghost" data-act="shopLogoPick" data-id="${p}Shop">📷 Logo de l’enseigne</button><span id="${p}ShopLg" class="shopline">${shopLogoPrev(x.shop,p+"Shop")}</span></div>
+  <label for="${p}Price">💶 Prix (facultatif)</label><input id="${p}Price" value="${esc(x.price||"")}" placeholder="Ex. : 3,50 € le kg">
+  <label for="${p}Buy">📍 Où exactement (magasin, ville, site)</label><input id="${p}Buy" value="${esc(x.buyAt||"")}" placeholder="Ex. : Carrefour Schœlcher, rayon frais"></div>`;
+}
+function shopVals(p){return {shop:selVal(p+"Shop",true),price:val(p+"Price"),buyAt:val(p+"Buy")};}
+function shrinkLogo(file){return new Promise((ok,ko)=>{const r=new FileReader();r.onerror=ko;r.onload=()=>{const im=new Image();im.onerror=ko;im.onload=()=>{const max=120,k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/png"));};im.src=r.result;};r.readAsDataURL(file);});}
+let shopTarget="";
+document.addEventListener("change",e=>{
+  const t=e.target;if(!t)return;
+  if(t.tagName==="SELECT"&&t.dataset&&t.dataset.kind==="shops"){const sp=document.getElementById(t.id+"Lg");if(sp)sp.innerHTML=shopLogoPrev(shopCurName(t.id),t.id);return;}
+  if(t.id!=="shopLogoFile"||!t.files||!t.files[0])return;
+  const f=t.files[0],sid=shopTarget,name=shopCurName(sid);try{t.value="";}catch(_){}
+  if(!name){toast("Choisis d’abord l’enseigne");return;}
+  shrinkLogo(f).then(u=>{(state.shopLogos=state.shopLogos||{})[shopKey(name)]=u;save();const sp=document.getElementById(sid+"Lg");if(sp)sp.innerHTML=shopLogoPrev(name,sid);toast("Logo enregistré ✓");}).catch(()=>toast("Image illisible"));
+});
+
+/* grille des vêtements : 3 colonnes, de 3 à 12 cases */
+const VG_MIN=3,VG_MAX=12;
+let vgBack=null,vgCur=0;
+function vgGet(){
+  const q=state.q;let g=q.vetGrid;
+  if(!g||typeof g!=="object")g=q.vetGrid={n:9,cells:[]};
+  let n=Math.round(+g.n);if(!(n>=VG_MIN))n=9;if(n>VG_MAX)n=VG_MAX;g.n=n;
+  const old=Array.isArray(g.cells)?g.cells:[];
+  g.cells=Array.from({length:n},(_,i)=>q.vet.some(x=>x.id===old[i])?old[i]:"");
+  return g;
+}
+function vgRender(){const y=window.scrollY;render();window.scrollTo(0,y);}
+function vgHtml(){
+  const g=vgGet(),Q=state.q,n=g.n;
+  const cells=g.cells.map((id,i)=>{const p=Q.vet.find(x=>x.id===id),lg=p&&p.shop?shopLogo(p.shop):"";
+    return `<button class="rp-case${p?"":" empty"}" data-act="vgCase" data-id="${i}" aria-label="Case ${i+1}">${p?esc(p.name)+(p.kind&&p.kind!=="Vêtement"?`<small>${esc(p.kind)}</small>`:"")+(lg?`<img src="${lg}" alt="">`:""):"＋ choisir"}</button>`;}).join("");
+  return `<h3 style="margin:14px 0 4px">🧩 ${esc(gridName("vet"))}</h3><p class="meta">${n} cases. Touche une case pour choisir une pièce ou voir sa fiche.</p>
+  <div class="vg" id="vgGrid">${cells}</div>
+  <div class="vgbar noread"><button class="btn ghost" data-act="vgAdd" data-id="1" ${n>=VG_MAX?"disabled":""}>➕ Case</button><button class="btn ghost" data-act="vgSub" data-id="1" ${n<=VG_MIN?"disabled":""}>➖ Case</button><button class="btn ghost" data-act="vgAdd" data-id="3" ${n+3>VG_MAX?"disabled":""}>➕ Ligne</button><button class="btn ghost" data-act="vgSub" data-id="3" ${n-3<VG_MIN?"disabled":""}>➖ Ligne</button></div>
+  <p class="hint">Jusqu’à ${VG_MAX} cases (${VG_MAX/3} lignes), pour rester lisible sur téléphone.</p>`;
+}
+function vgCase(i){
+  i=+i;const g=vgGet();if(!(i>=0&&i<g.n))return;vgCur=i;vgBack=null;
+  const p=state.q.vet.find(x=>x.id===g.cells[i]);
+  if(!p){vgPick(i);return;}
+  openModal(`<h2>${esc(p.name)}</h2>
+  <div class="meta">${esc(p.kind||"Vêtement")}${p.use?" · "+esc(p.use):""}</div>
+  ${(p.outs||[]).length?`<div class="outs">${p.outs.map(o=>`<span class="badge goal">${esc(o)}</span>`).join("")}</div>`:""}
+  ${p.where?`<div class="meta">📍 Rangé : ${esc(p.where)}</div>`:""}${p.note?`<div class="meta">📝 ${esc(p.note)}</div>`:""}${shopInfo(p)}
+  <div class="bar" style="margin-top:14px"><button class="btn" data-act="vgEdit">✏️ Modifier la fiche</button><button class="btn ghost" data-act="vgChange">🔁 Changer de pièce</button><button class="btn danger" data-act="vgClear">🗑️ Vider la case</button></div>
+  <div class="actions"><button class="btn" data-act="closeModal">Fermer</button></div>`,"sors");
+}
+function vgFree(i){const g=vgGet(),cur=g.cells[i];return state.q.vet.filter(x=>x.id===cur||!g.cells.includes(x.id));}
+function vgPick(i){
+  vgCur=i;const g=vgGet(),cur=g.cells[i],free=vgFree(i);
+  const chips=free.map(x=>`<button class="chip" style="${x.id===cur?"background:var(--ink);color:var(--bg);border-color:var(--ink)":""}" data-act="vgSet" data-id="${x.id}">${esc(x.name)}</button>`).join("");
+  openModal(`<h2>🧩 ${esc(gridName("vet"))} : case ${i+1}</h2>
+  <p class="meta">${free.length?"Choisis une pièce de ta liste, ou crée-en une nouvelle.":"Aucune pièce libre. Crée-en une nouvelle."}</p>
+  <div class="chips wrap qparts">${chips}<button class="chip" data-act="vgNew">➕ Autre…</button></div>
+  <div class="bar" style="margin-top:14px">${free.some(x=>x.id!==cur)?`<button class="btn" data-act="vgRand">🎲 Au hasard</button>`:""}</div>
+  <div class="actions"><button class="btn" data-act="closeModal">Fermer</button></div>`,"sors");
+}
+function rpExtra(x){const o={};["w","shop","price","buyAt","note"].forEach(k=>{if(typeof x[k]==="string"&&x[k].trim())o[k]=x[k].trim();});return o;}
+function repasFiche(edit){
+  const R=rpGet(),it=rpCase&&rpItem(rpCase.k,R.meals[rpMeal].cases[rpCase.k][rpCase.n]);if(!it)return;
+  if(edit){
+    rpScreen(`<h2>📇 ${esc(it.n)}</h2>
+    <label for="rfW">Où le trouver (chez moi, en rayon) (facultatif)</label><input id="rfW" value="${esc(it.w||"")}" placeholder="Ex. : placard du haut, rayon frais">
+    ${shopFields("rf",it)}
+    <label for="rfNote">Note</label><input id="rfNote" value="${esc(it.note||"")}">
+    <div class="actions"><button class="btn ghost" data-act="repasFiche">Annuler</button><button class="btn" data-act="repasFicheSave">Enregistrer</button></div>`);
+    return;
+  }
+  const any=it.w||it.shop||it.price||it.buyAt||it.note;
+  rpScreen(`<h2>📇 ${esc(it.n)}${it.rare?" ⭐":""}</h2>
+  ${it.w?`<div class="meta">📍 ${esc(it.w)}</div>`:""}${shopInfo(it)}${it.note?`<div class="meta">📝 ${esc(it.note)}</div>`:""}
+  ${any?"":`<p class="meta">Pas encore de détails : où le trouver, où l’acheter, le prix…</p>`}
+  <div class="bar" style="margin-top:14px"><button class="btn" data-act="repasFicheEdit">✏️ Modifier la fiche</button></div>
+  <div class="actions"><button class="btn" data-act="repasCaseBack">↩ Retour à la case</button></div>`);
+}
+Object.assign(ACT,{
+  vgCase:i=>vgCase(i),
+  vgAdd:d=>{const g=vgGet(),k=+d;if(g.n+k>VG_MAX){toast("Maximum "+VG_MAX+" cases");return;}g.n+=k;vgGet();save();keepPos("vgGrid",render);},
+  vgSub:d=>{const g=vgGet(),k=+d;if(g.n-k<VG_MIN){toast("Minimum "+VG_MIN+" cases");return;}
+    const gone=g.cells.slice(g.n-k).map(id=>state.q.vet.find(x=>x.id===id)).filter(Boolean);
+    if(gone.length&&!confirm("Retirer "+(k>1?"la dernière ligne":"la dernière case")+" de la grille ? "+gone.map(p=>"« "+p.name+" »").join(", ")+" reste"+(gone.length>1?"nt":"")+" dans ta liste."))return;
+    g.n-=k;vgGet();save();keepPos("vgGrid",render);},
+  vgSet:id=>{const g=vgGet();if(!state.q.vet.some(x=>x.id===id))return;g.cells[vgCur]=id;save();closeModal();vgRender();toast("Case remplie");},
+  vgClear:()=>{vgGet().cells[vgCur]="";save();closeModal();vgRender();},
+  vgChange:()=>vgPick(vgCur),
+  vgRand:()=>{const g=vgGet(),pool=vgFree(vgCur).filter(x=>x.id!==g.cells[vgCur]);if(!pool.length)return;g.cells[vgCur]=pool[Math.floor(Math.random()*pool.length)].id;save();closeModal();vgRender();},
+  vgNew:()=>{vgBack=vgCur;openModal(vetForm(),"form");},
+  vgEdit:()=>{const p=state.q.vet.find(x=>x.id===vgGet().cells[vgCur]);if(!p)return;vgBack=vgCur;openModal(vetForm(p),"form");},
+  vgOpen:()=>{cur=qTab("vet");qView="vet";useTab(cur);render();window.scrollTo(0,0);setTimeout(()=>flash("vgGrid"),60);},
+  shopLogoPick:id=>{shopTarget=id;if(!shopCurName(id)){toast("Choisis d’abord l’enseigne");return;}const f=document.getElementById("shopLogoFile");if(f)f.click();},
+  shopLogoDel:id=>{const n=shopCurName(id);if(!n)return;if(state.shopLogos)delete state.shopLogos[shopKey(n)];save();const sp=document.getElementById(id+"Lg");if(sp)sp.innerHTML="";toast("Logo retiré");},
+  repasFiche:()=>repasFiche(false),
+  repasFicheEdit:()=>repasFiche(true),
+  repasFicheSave:()=>{const R=rpGet(),it=rpCase&&rpItem(rpCase.k,R.meals[rpMeal].cases[rpCase.k][rpCase.n]);if(!it)return;
+    it.w=val("rfW");Object.assign(it,shopVals("rf"));it.note=val("rfNote");rpSave();save();repasFiche(false);toast("Fiche enregistrée");},
+  repasCaseBack:()=>{if(rpCase)repasCase(rpCase.k+":"+rpCase.n);}
+});
 
 /* ---------- V36 : avatar d’accueil (vidéo après le mot de passe) ---------- */
 /* Pour changer la vidéo : remplace le fichier sur GitHub, en gardant le même nom. */
