@@ -462,13 +462,31 @@ details.howto>summary{font-size:1rem}
 .rp-idea{font-size:1.05rem;font-weight:700;margin-top:6px}
 .rp-prev{margin-top:6px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:12px}
 .lm{margin:6px 0;padding:6px 8px;border:1px dashed var(--line,#bbb);border-radius:10px}.lmbtn{margin:4px 0}.qpic{width:44px;height:44px;object-fit:cover;border-radius:8px;display:block;margin:0 auto 4px}.qpic-e{font-size:28px;display:block;line-height:1.2;margin-bottom:2px}
+/* ---------- V41 : fiches lisibles, fiche détaillée ---------- */
+.row{flex-wrap:wrap}
+.row>.grow{flex:1 1 9em;min-width:9em}
+button[hidden]{display:none!important}
+.row.cp{align-items:center;flex-wrap:nowrap}
+.row.cp>.grow{flex:1 1 0;min-width:9em;cursor:pointer}
+.row.cp .cpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.05rem;line-height:1.35}
+.row.cp .cpt>div{display:inline}
+.row.cp .cpt .qpic{display:inline-block;width:30px;height:30px;margin:0 6px 0 0;vertical-align:middle}
+.row.cp .cpt .qpic-e{display:inline;font-size:1.3rem;margin:0 6px 0 0}
+.cp-head{font-size:1.15rem;font-weight:700;margin:6px 0 8px;overflow-wrap:anywhere}
+.cp-head>div{display:block}
+.cp-head .qpic{display:block;width:72px;height:72px;margin:0 0 8px}
+.cp-head .qpic-e{display:block;font-size:2.6rem;line-height:1.2;margin:0 0 4px}
+.cp-more{overflow-wrap:anywhere}
+.cp-more>*{margin-top:6px}
+.cp-acts{display:flex;flex-direction:column;gap:8px}
+.cp-acts .btn{text-align:left;width:100%}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
     <div class="logo"><img src="data:image/png;base64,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" alt="Logo du Carnet Pilote"></div>
-    <div><h1>Carnet Pilote <button type="button" class="vpill noread" id="verPill" data-act="verPill" title="Voir l’historique des versions">V40</button></h1><span class="today" id="today"></span></div>
+    <div><h1>Carnet Pilote <button type="button" class="vpill noread" id="verPill" data-act="verPill" title="Voir l’historique des versions">V41</button></h1><span class="today" id="today"></span></div>
     <button class="asstBtn" id="asstBtn" data-act="asstOpen" aria-label="Mon assistant" title="Mon assistant"></button>
     <button class="btn ghost" id="syncBtn" data-act="syncGo" aria-label="Synchroniser" hidden>☁️</button>
     <button class="btn ghost" id="lockNowBtn" data-act="lockNow" aria-label="Verrouiller" hidden>🔒<span class="lbl"> Verrouiller</span></button>
@@ -524,7 +542,7 @@ details.howto>summary{font-size:1rem}
 
 <script>
 "use strict";
-const VERSION="V40",VERSION_DATE="20/12/2026",FILE_NAME="carnet_pilote_v40.html";
+const VERSION="V41",VERSION_DATE="20/12/2026",FILE_NAME="carnet_pilote_v41.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -710,9 +728,21 @@ const TIPS=[
   {e:"📤",t:"Écris « KN » dans une note : le carnet te propose de l’envoyer dans Kay Numérique, dans la bonne partie."},
   {e:"🧵",t:"Une relance, un appel, une réponse ? Ajoute-le au fil 🧵 de la tâche, au lieu d’en créer une nouvelle."},
   {e:"⏰",t:"Un RDV daté ? Touche ⏰ : Claude programme l’alarme sur ton téléphone, avec une étiquette courte."},
-  {e:"📖",t:"Un texte long t’attend ? Déplie l’accordéon seulement quand tu en as besoin, ou touche 🔊 pour l’écouter au lieu de le lire."}
+  {e:"📖",t:"Un texte long t’attend ? Déplie l’accordéon seulement quand tu en as besoin, ou touche 🔊 pour l’écouter au lieu de le lire."},
+  {e:"📂",t:"Une fiche affiche seulement l’essentiel ? Touche 📂 ou son nom : la fiche détaillée montre tout, avec tous les boutons."},
+  {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."}
 ];
-const TESTS={V40:[
+const TESTS={V41:[
+  {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"À la première ouverture, l’historique de la V41 s’affiche une fois. Lis-le, puis ferme-le."},
+  {k:"Fiche aliment lisible",go:{fn:"alimOpen"},t:"Dans Alimentation, chaque aliment montre son nom sur toute la largeur, avec seulement 🔊 et 📂. Touche 📂 (ou le nom) : la fiche détaillée montre tout, avec tous les boutons."},
+  {k:"Boîte à idées lisible",go:{tab:"accueil"},t:"Dans la Boîte à idées, le nom de l’idée s’écrit à l’horizontale, sur toute la largeur. Touche 📂 : la fiche détaillée."},
+  {k:"Une image partout",go:{fn:"alimOpen"},t:"Mets un emoji sur un aliment depuis la grille des repas. Retrouve-le dans Alimentation, puis tape son nom dans la recherche du haut : il apparaît devant le résultat."},
+  {k:"Aliment déjà connu",go:{fn:"alimOpen"},t:"« Ajouter un aliment » : tape le nom d’un aliment qui existe déjà. Le carnet te le propose. Dans une case de la grille, « ➕ Autre… » propose aussi les aliments déjà dans la liste."},
+  {k:"Grilles magiques sur l’Accueil",go:{tab:"accueil"},t:"Touche « 🧩 Mes grilles magiques » en haut de l’Accueil. Vérifie le même bouton dans Vêtements et dans Alimentation."},
+  {k:"Grille dans mes choix",go:{fn:"mange"},t:"Dans « Qu’est-ce que je mange ? » et dans « Je sors : quoi prendre ? », le premier choix est maintenant la grille."},
+  {k:"Recherche des grilles",go:{tab:"accueil"},t:"Dans la recherche du haut, tape « grille », « tenue » ou « repas » : « 🧩 Mes grilles magiques » arrive en premier."},
+  {k:"Fiche de test",go:{tab:"accueil",fn:"testSum"},t:"Pour finir : touche « Résumé », vérifie tes remarques, puis « 📋 Copier mes remarques »."},
+],V40:[
   {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"À la première ouverture, l’historique de la V40 s’affiche une fois. Lis-le, puis ferme-le."},
   {k:"Image depuis la fiche aliment",go:{fn:"alimOpen"},t:"Dans Alimentation, touche 🖼️ sur un aliment : mets une image. Ouvre ensuite la grille des repas : la même image est sur la case."},
   {k:"Image depuis la grille",go:{tab:"accueil",fn:"mangeGo",arg:"Déjeuner"},t:"Dans la grille, touche un aliment puis « 🖼️ Image ». Retrouve-la dans la fiche de l’aliment (📇) et dans Alimentation."},
@@ -936,6 +966,13 @@ const TESTS={V40:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V41",d:"20/12/2026",n:[
+    "📂 <b>Fiches plus lisibles</b> : sur la fiche visible, le nom de l’aliment (ou de l’idée) prend toute la largeur, avec seulement 2 boutons. Touche 📂 ou le nom : la <b>fiche détaillée</b> montre tous les détails et tous les boutons (modifier, supprimer, lien, note, image). Fini le texte écrit à la verticale.",
+    "🖼️ <b>Une image, une seule fois</b> : un emoji ou une image mis depuis la grille, la fiche ou la liste Alimentation est le même partout, et il apparaît aussi devant le résultat de la recherche (« œuf » trouve « Oeufs »). Toutes les fiches détaillées peuvent avoir un emoji à la place d’une photo.",
+    "➕ <b>Aliment déjà connu</b> : quand tu tapes un aliment qui existe déjà, le carnet te le propose (fiche Alimentation et cases de la grille).",
+    "🧩 <b>Mes grilles magiques</b> : un bouton sur l’Accueil, dans Vêtements et dans Alimentation (Mon Dressing, Mon Menu Magique, Repas rapides). La grille est aussi le premier choix de « Qu’est-ce que je mange ? » et de « Je sors : quoi prendre ? », et la recherche (« grille », « tenue », « repas ») y mène.",
+    "🧠 Règles pour tout nouveau carnet : 2 règles ajoutées (fiche visible minimale, emoji à la place d’une photo).",
+  ]},
   {v:"V40",d:"20/12/2026",n:[
     "🖼️ <b>Image dans les deux sens</b> : tu mets l’image depuis la grille ou depuis la fiche de l’aliment (et dans la liste Alimentation, et pour les vêtements). C’est la même image partout.",
     "🧩 <b>Grille magique</b> : le choix « grille 3 par 3 » s’appelle maintenant « Grille magique ». Tu peux changer ce nom dans Paramètres › Noms des grilles.",
@@ -1195,7 +1232,7 @@ const isoOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const hm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
 const today=()=>isoOf(new Date());
 function fmt(iso){if(!iso)return "";const [y,m,d]=iso.split("-");return d+"/"+m+"/"+y;}
-const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae");
 const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"";
 function fmtDur(min){min=Math.max(0,Math.round(min||0));const h=Math.floor(min/60),m=min%60;return h?(h+" h "+pad(m)):(m+" min");}
 function fmtSec(s){s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return h?h+" h "+pad(m)+" min "+pad(ss)+" s":m?m+" min "+pad(ss)+" s":ss+" s";}
@@ -3610,6 +3647,10 @@ NOTE SUR CHAQUE FICHE : toutes les fiches descriptives (anciennes et nouvelles) 
 
 IMAGE OU PICTOGRAMME : sur les éléments des grilles et des fiches, possibilité d’ajouter un emoji ou une photo réduite, et de la modifier ou la retirer. Dans les deux sens : depuis la grille comme depuis la fiche détaillée, c’est la même image.
 
+FICHE VISIBLE MINIMALE : sur la fiche visible, seulement le nom sur toute la largeur (2 lignes au plus) et 2 ou 3 boutons parmi les plus utilisés. Tout le reste (détails, modifier, supprimer, lien, note, image) est dans la fiche détaillée, ouverte par 📂 ou en touchant le nom. Jamais de texte écrit à la verticale, même sur petit écran.
+
+EMOJI À LA PLACE D’UNE PHOTO : éviter les photos lourdes. Dans toute fiche détaillée de tous les carnets : pouvoir coller un emoji (clavier du téléphone) à la place d’une photo, et si possible insérer une image réduite. Une seule saisie, valable partout (grille, fiche, liste, recherche).
+
 EN LIGNE ET APPLICATION MOBILE : prévoir dès le départ que le carnet sera mis en ligne sur GitHub Pages et installé comme une application. Donc : un fichier index.html (en plus du fichier avec la version d’abord, à garder sur le Drive), les lignes du manifest.json et du Service Worker (sw.js) dans le fichier, et des icônes à partir du logo. Rien de personnel ni de médical écrit dans le fichier, car il est public : mes données restent dans le téléphone et dans le .json.`;
 const MAIL_PROMPT=`Ajoute à ce carnet la réception du courrier envoyé par mon Carnet Pilote. Les deux carnets sont en ligne sur le même site (carnet-personnalise.github.io).
 - Adresse de réception de ce carnet : « [ADRESSE] » (je la trouve dans le Carnet Pilote, onglet 🔗 Mes carnets).
@@ -5754,6 +5795,122 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||t.dat
   state.settings.ideaFreq=+t.value;save();toast("Rappel des idées : "+t.options[t.selectedIndex].text.toLowerCase());});
 document.addEventListener("change",e=>{const t=e.target;if(!t||t.id!=="sIdeaFreqO")return;const n=Math.max(1,Math.min(365,parseInt(t.value,10)||7));state.settings.ideaFreq=n;save();toast("Rappel des idées : tous les "+n+" jours");});
 setTimeout(()=>{try{ideaPop(false);}catch(e){}},3500);
+
+
+/* ---------- V41 : fiche visible minimale + fiche détaillée, image unique partout, grilles magiques faciles ---------- */
+const normFood=s=>norm(String(s||"")).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim().replace(/(s|x)$/,"");
+function foodName(key){
+  if(key.indexOf("rp:")===0){const id=key.slice(3),R=rpGet();for(const k of Object.keys(R.lists)){const it=R.lists[k].find(x=>x.id===id);if(it)return it.n;}return "";}
+  if(key.indexOf("al:")===0){const a=state.q.alim.find(x=>x.id===key.slice(3));return a?a.name:"";}
+  return "";}
+function foodKeys(key){
+  const nm=foodName(key);if(!nm)return [key];
+  const f=normFood(nm),ks=new Set([key]),R=rpGet();
+  state.q.alim.forEach(a=>{if(normFood(a.name)===f){ks.add("al:"+a.id);Object.keys(R.lists).forEach(k=>R.lists[k].forEach(it=>{if(it.aid===a.id)ks.add("rp:"+it.id);}));}});
+  Object.keys(R.lists).forEach(k=>R.lists[k].forEach(it=>{if(normFood(it.n)===f){ks.add("rp:"+it.id);if(it.aid)ks.add("al:"+it.aid);}}));
+  return Array.from(ks);}
+const _qPicHtml41=qPicHtml;
+qPicHtml=function(key){let h=_qPicHtml41(key);if(h||!key||!/^(rp|al):/.test(key))return h;
+  const P=qPics();const ks=foodKeys(key);for(let i=0;i<ks.length;i++){if(P[ks[i]]){h=_qPicHtml41(ks[i]);if(h)return h;}}return "";};
+function picOf(key){const P=qPics();if(P[key])return P[key];if(/^(rp|al):/.test(key)){const ks=foodKeys(key);for(let i=0;i<ks.length;i++)if(P[ks[i]])return P[ks[i]];}return null;}
+const _pkSave41=ACT.pkSave,_pkDel41=ACT.pkDel;
+ACT.pkSave=function(a,b,c){try{if(/^(rp|al):/.test(pkKey)){const e=val("pkE"),P=qPics();foodKeys(pkKey).forEach(k=>{if(e||pkImg)P[k]={ico:e,img:pkImg};else delete P[k];});}}catch(_){}return _pkSave41(a,b,c);};
+ACT.pkDel=function(a,b,c){try{if(/^(rp|al):/.test(pkKey)){const P=qPics();foodKeys(pkKey).forEach(k=>{delete P[k];});}}catch(_){}return _pkDel41(a,b,c);};
+
+/* l'image apparaît aussi dans la recherche */
+const _doSearch41=doSearch;
+doSearch=function(q){_doSearch41(q);try{document.querySelectorAll("#results .res[data-act=\"goto\"]").forEach(b=>{
+  const h=lastHits[+b.dataset.id];if(!h||!h.id)return;const m=String(h.id).match(/^(ql|qv)-(.+)$/);if(!m)return;
+  let key="";if(m[1]==="ql"){const a=state.q.alim.find(z=>z.id===m[2]);if(a)key=alimPicKey(a);}else key="vet:"+m[2];
+  const p=key&&picOf(key);if(!p)return;
+  const s=document.createElement("span");s.style.cssText="margin-right:6px";
+  if(p.img){s.innerHTML=`<img src="${p.img}" alt="" style="width:26px;height:26px;object-fit:cover;border-radius:6px;vertical-align:middle">`;}else if(p.ico){s.textContent=p.ico;}else return;
+  b.insertBefore(s,b.firstChild);});}catch(e){}};
+
+/* fiche visible minimale : le nom sur toute la largeur, 2 boutons ; tout le reste dans la fiche détaillée */
+const CP_ROWS=/^(qa|qbe|ql|qv|i)-/;
+const CP_LAB={editAst:"✏️ Modifier",editAlim:"✏️ Modifier",editVet:"✏️ Modifier",ideaEdit:"✏️ Modifier",delAst:"🗑️ Supprimer",delAlim:"🗑️ Supprimer",delVet:"🗑️ Supprimer",delIdea:"🗑️ Abandonner l’idée",driveLinkEditP:"🔗 Lien Drive",rowNote:"📝 Note",pkRow:"🖼️ Image ou emoji",speak:"🔊 Écouter",ideaToProject:"📁 En faire un projet ou un loisir",ideaToTask:"✅ En faire une tâche",ideaLater:"⏳ Plus tard",ideaBack:"↩ Remettre dans la boîte"};
+let cpCur=[];
+function cpLabel(b){const a=b.dataset.act;if(CP_LAB[a])return CP_LAB[a];return (b.textContent.trim()+" "+(b.getAttribute("aria-label")||b.title||"")).trim();}
+function cpRows(){
+  document.querySelectorAll("#main .row[id]").forEach(r=>{
+    if(r.dataset.cp||!CP_ROWS.test(r.id))return;
+    const g=r.querySelector(".grow");if(!g)return;
+    if([...r.querySelectorAll("button.icon")].filter(b=>!b.closest(".grow")).length<3)return;
+    r.dataset.cp="1";r.classList.add("cp");
+    if(!r.querySelector("[data-act=\"pkRow\"]")){
+      const key="pic:"+r.id,pb=document.createElement("button");pb.type="button";pb.className="icon noread";pb.dataset.act="pkRow";pb.dataset.id=key;pb.setAttribute("aria-label","Image ou emoji");pb.textContent="🖼️";r.appendChild(pb);
+      const ph=qPicHtml(key);if(ph){const d=document.createElement("div");d.className="noread";d.innerHTML=ph;g.insertBefore(d,g.firstChild);}}
+    const btns=[...r.querySelectorAll("button.icon")].filter(b=>!b.closest(".grow"));
+    const keep=r.id.indexOf("i-")===0?["ideaToTask","ideaBack"]:["speak"];
+    btns.forEach(b=>{if(keep.indexOf(b.dataset.act)<0)b.hidden=true;});
+    const title=document.createElement("div"),more=document.createElement("div");title.className="cpt";more.className="cpm";more.hidden=true;
+    let stop=false;
+    Array.from(g.childNodes).forEach(n=>{
+      if(!stop){
+        const isPic=n.nodeType===1&&n.tagName==="DIV"&&n.querySelector&&n.querySelector(".qpic,.qpic-e")&&!n.querySelector("a");
+        if(n.nodeType===3||n.tagName==="B"||n.tagName==="SPAN"||isPic){title.appendChild(n);return;}
+        stop=true;}
+      more.appendChild(n);});
+    g.appendChild(title);g.appendChild(document.createTextNode(" "));g.appendChild(more);
+    g.dataset.act="cpOpen";g.dataset.id=r.id;
+    const o=document.createElement("button");o.type="button";o.className="icon noread cpbtn";o.dataset.act="cpOpen";o.dataset.id=r.id;o.setAttribute("aria-label","Ouvrir la fiche détaillée");o.textContent="📂";r.appendChild(o);
+  });}
+
+/* grilles magiques : accès d'emblée */
+function gridBtns(){
+  const m=document.getElementById("main");if(!m||m.querySelector("#ghBtn"))return;
+  const mk=()=>{const b=document.createElement("button");b.type="button";b.id="ghBtn";b.className="btn ghost noread";b.dataset.act="gridHub";b.textContent="🧩 Mes grilles magiques";return b;};
+  if(cur==="accueil"){const d=document.createElement("div");d.className="bar noread";d.appendChild(mk());m.insertBefore(d,m.firstChild);return;}
+  if(!(cur==="quotidien"||cur==="q_alim"||cur==="q_vet"))return;
+  const a=m.querySelector("[data-act=\"mange\"]")||m.querySelector("[data-act=\"jeSors\"]"),bar=a&&a.closest(".bar");
+  if(bar)bar.appendChild(mk());}
+function gridHub(kind){
+  const food=`<button class="btn rp-big" data-act="ghDej">🍽️ ${esc(gridName("repas"))} : Déjeuner</button><button class="btn rp-big" data-act="ghDin">🌙 ${esc(gridName("repas"))} : Dîner</button><button class="btn rp-big" data-act="qkOpen">🥡 Repas rapides (sans préparation)</button>`;
+  const vet=`<button class="btn rp-big" data-act="ghVet">👗 ${esc(gridName("vet"))} (mes tenues)</button>`;
+  openModal(`<h2>🧩 ${kind==="food"?"Grilles des repas":"Mes grilles magiques"}</h2><p class="meta">Choisis une grille, puis touche une case ou tire au hasard.</p><div class="rp-col">${kind==="food"?"":vet}${food}</div><div class="actions"><button class="btn" data-act="closeModal">Fermer</button></div>`,"sors");}
+const _dd41=driveDecorate;
+driveDecorate=function(){_dd41();try{cpRows();}catch(e){}try{gridBtns();}catch(e){}};
+const _mange41=mange;
+mange=function(){_mange41();const c=document.querySelector("#sheet .chips.qparts");if(c)c.insertAdjacentHTML("afterbegin",`<button class="chip" style="border-color:var(--accent);color:var(--accent);font-weight:700" data-act="ghFood">🧩 ${esc(gridName("repas"))}</button>`);};
+const _jeSors41=jeSors;
+jeSors=function(){_jeSors41();const c=document.querySelector("#sheet .chips.qparts");if(c)c.insertAdjacentHTML("afterbegin",`<button class="chip" style="border-color:var(--accent);color:var(--accent);font-weight:700" data-act="ghVet">🧩 ${esc(gridName("vet"))}</button>`);};
+const _searchHits41=searchHits;
+searchHits=function(q){const H=_searchHits41(q),n=norm(q||"");
+  const words=norm("grille grilles magique magiques dressing menu tenue tenues repas rapides hasard tirage "+gridName("vet")+" "+gridName("repas")+" "+gridName("grille"));
+  if(n.split(/\s+/).some(w=>w.length>2&&words.indexOf(w)>=0)&&!H.some(h=>h.fn==="gridHub"))H.unshift({fn:"gridHub",title:"🧩 Mes grilles magiques",sub:gridName("vet")+", "+gridName("repas")+", repas rapides"});
+  return H;};
+
+/* un aliment qui existe déjà est proposé */
+function rpSuggest(){const inp=document.getElementById("rpO");if(!inp||!rpCase)return;
+  let box=document.getElementById("rpSug");if(!box){box=document.createElement("div");box.id="rpSug";box.className="chips wrap";box.style.marginTop="8px";inp.closest(".inline").after(box);}
+  const f=normFood(inp.value);if(f.length<2){box.innerHTML="";return;}
+  const L=rpGet().lists[rpCase.k].filter(x=>normFood(x.n).indexOf(f)>=0).slice(0,6);
+  box.innerHTML=L.length?`<span class="hint" style="flex:1 0 100%;margin:0">Déjà dans ta liste, touche pour le choisir :</span>`+L.map(x=>`<button class="chip" data-act="repasSet" data-id="${x.id}">${esc(x.n)}</button>`).join(""):"";}
+function alimSuggest(){const inp=document.getElementById("lName2");if(!inp)return;
+  const sv=document.querySelector("#sheet [data-act=\"saveAlim\"]"),selfId=sv?sv.dataset.id:"";
+  let box=document.getElementById("alExist");if(!box){box=document.createElement("div");box.id="alExist";box.className="hint";inp.after(box);}
+  const f=normFood(inp.value);if(f.length<2){box.innerHTML="";return;}
+  const L=state.q.alim.filter(x=>x.id!==selfId&&normFood(x.name)===f);
+  box.innerHTML=L.length?`⚠️ Cet aliment existe déjà : `+L.map(x=>`<button type="button" class="btn ghost" data-act="editAlim" data-id="${x.id}">✏️ Ouvrir « ${esc(x.name)} »</button>`).join(" "):"";}
+document.addEventListener("input",e=>{const t=e.target;if(!t)return;if(t.id==="rpO")rpSuggest();else if(t.id==="lName2")alimSuggest();});
+
+Object.assign(ACT,{
+  cpOpen:id=>{const r=document.getElementById(id);if(!r)return;const g=r.querySelector(".grow"),t=g&&g.querySelector(".cpt"),m=g&&g.querySelector(".cpm");if(!t)return;
+    cpCur=[...r.querySelectorAll("button.icon")].filter(b=>b.dataset.act!=="cpOpen"&&!b.closest(".grow"));
+    const acts=cpCur.map((b,i)=>`<button class="btn ghost cp-act" data-act="cpDo" data-id="${i}">${esc(cpLabel(b))}</button>`).join("");
+    openModal(`<h2>📂 Fiche détaillée</h2><div class="cp-head">${t.innerHTML}</div><div class="cp-more">${m?m.innerHTML:""}</div>
+    <p class="meta" style="margin:16px 0 6px"><b>Que veux-tu faire ?</b></p><div class="cp-acts">${acts}</div>
+    <div class="actions"><button class="btn" data-act="closeModal">Fermer</button></div>`,"sors");},
+  cpDo:i=>{const b=cpCur[+i];if(!b||!b.isConnected){closeModal();return;}closeModal();b.click();},
+  gridHub:()=>gridHub("all"),
+  ghFood:()=>gridHub("food"),
+  ghVet:()=>{closeModal();ACT.vgOpen();},
+  ghDej:()=>{rpMeal="dej";repasGrille("dej");},
+  ghDin:()=>{rpMeal="din";repasGrille("din");},
+  repasAdd:()=>{const v=val("rpO");if(!v||!rpCase)return;const R=rpGet(),L=R.lists[rpCase.k];let it=L.find(x=>normFood(x.n)===normFood(v));
+    if(!it){it={id:rpId(),n:v,rare:false};L.push(it);}R.meals[rpMeal].cases[rpCase.k][rpCase.n]=it.id;rpSave();repasGrille();}
+});
 
 /* ---------- démarrage ---------- */
 applyTheme();applyPhase();
