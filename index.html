@@ -554,7 +554,7 @@ button[hidden]{display:none!important}
 
 <script>
 "use strict";
-const VERSION="V45",VERSION_DATE="21/12/2026",FILE_NAME="carnet_pilote_v45.html";
+const VERSION="V46",VERSION_DATE="21/12/2026",FILE_NAME="carnet_pilote_v46.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -635,7 +635,7 @@ const PAUSE_MSG=[
 ];
 const SEED_WORK=[];
 const DEF_SANTE={
-  kineGrp:["Dos","Bruxisme (mâchoire)"],kineMoment:["Matin","Midi","Après-midi","Soir","Au coucher"],
+  kineGrp:["Dos","Bruxisme (mâchoire)"],apaSeance:["Réveil","Séance dos","Séance du soir"],kineMoment:["Matin","Midi","Après-midi","Soir","Au coucher"],
   loc:["Dos (haut)","Bas du dos","Nuque","Épaule droite","Épaule gauche","Tête","Bras / mains","Jambes / pieds"],
   painType:["Musculaire","Nerveuse","Je ne sais pas"],
   trig:["Stress","Fatigue","Posture","Effort physique","Longtemps assise","Météo","Je ne sais pas"],
@@ -745,7 +745,12 @@ const TIPS=[
   {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."},
   {e:"📍",t:"L’Accueil est long ? « 📍 Aller à… », en haut, t’emmène directement à la bonne partie. ▾ à droite d’un titre la replie."}
 ];
-const TESTS={V45:[
+const TESTS={V46:[
+  {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"L’historique de la V46 s’affiche une fois. Lis-le, puis ferme-le."},
+  {k:"Exercice APA",go:{tab:"q_apa",sel:"#apaEx"},t:"Ajoute un exercice : séance « Réveil », lundi, matin, 2 répétitions, tenir 5 s, pause 3 s. Puis modifie-le et touche « Enchaîner »."},
+  {k:"Unités",go:{tab:"q_apa",sel:"#apaEx"},t:"Dans un exercice, mets Pause = 1 et choisis « minutes » : la fiche affiche « pause 1 min 00 s »."},
+  {k:"Sons",go:{tab:"params",sel:"#sndbox"},t:"Écoute les 3 sons, change-en un, puis lance un exercice avec une pause."}
+],V45:[
   {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"L’historique de la V45 s’affiche une fois. Lis-le, puis ferme-le."},
   {k:"Pause corrigée",go:{tab:"params",sel:"#v44idle"},t:"Choisis 1 minute. Note le chrono, ne touche à rien 1 min 30, puis touche l’écran : les 30 dernières secondes ne sont pas comptées."},
   {k:"Export du bilan",go:{tab:"params",sel:"#v44box"},t:"Touche « Bilan en CSV » : un fichier arrive dans tes téléchargements."},
@@ -1004,6 +1009,11 @@ const TESTS={V45:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V46",d:"21/12/2026",n:[
+    "🏃‍♀️ <b>Exercices APA comme en kiné</b> : bouton en haut de l’onglet APA ; nature, séance, jours, moment, répétitions, séries, durée, tenue, pause ; modifier, supprimer, enchaîner une séance.",
+    "⏱ <b>Durées des fiches</b> : au choix en secondes, minutes ou heures.",
+    "🔔 <b>Trois sons</b> (début, pause, fin) au choix, pour les exercices et le Pomodoro : Paramètres › Sons.",
+    "🧠 Règles pour tout nouveau carnet : 2 règles ajoutées (unité des durées ; trois sons au choix)."]},
   {v:"V45",d:"21/12/2026",n:[
     "⏸️ <b>Pause automatique corrigée</b> : une absence plus longue que la durée choisie n’est plus comptée au retour.",
     "📊 <b>Export du bilan</b> en CSV ou JSON.",
@@ -1365,6 +1375,7 @@ function fixState(s){
   ["carCat","carType","carStep","carYN","carBrowser"].forEach(k=>{if(!Array.isArray(s.lists[k]))s.lists[k]=CAR_LISTS[k].slice();});
   if(!s.lists.carnetEmo.includes("🧭"))s.lists.carnetEmo.push("🧭");if(!s.lists.carnetEmo.includes("🧪"))s.lists.carnetEmo.push("🧪");
   if(typeof s.settings.carRules!=="string")s.settings.carRules=CAR_RULES_DEF;
+  if(!s.settings.rules46){s.settings.carRules+="\n• Durées : unité au choix (secondes, minutes, heures).\n• Sons différents au choix pour le début, la pause et la fin.";s.settings.rules46=true;}
   if(!s.settings.rules45){s.settings.carRules+="\n• Exercices guidés : tenue, pause, répétitions et séries enchaînées, avec Pause et Passer.\n• Paramètres : chaque partie trouvable par la recherche et « Aller à », les plus utilisées en premier.";s.settings.rules45=true;}
   if(!s.settings.rules44){s.settings.carRules+="\n• Export des données (suivi, historique des versions) en CSV ou JSON depuis les Paramètres.\n• Chronomètre : pause automatique en cas d’inactivité, durée réglable.";s.settings.rules44=true;}
   if(!s.seed30){CAR_SEED.forEach(d=>{let c=s.carnets.find(d.m);if(!c){c={id:uid(),name:d.name,emoji:d.emoji,url:"",note:"",kw:[],sec:[]};s.carnets.push(c);}
@@ -2502,6 +2513,7 @@ function apaForm(x){x=Object.assign({id:"",date:today(),act:"",min:"",feel:"",no
 function apaBody(){const L=state.q.apa.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   const sum=l=>l.reduce((s,x)=>s+(+x.min||0),0),m7=L.filter(x=>daysSince(x.date)<7),m30=L.filter(x=>daysSince(x.date)<30),top=topOf(m30.map(x=>x.act));
   return `<p class="lead">Ton activité physique adaptée : date, activité, durée, ressenti.</p><div class="bar"><button class="btn" data-act="qNew" data-id="apa">Ajouter une séance</button></div>
+  ${apaExSec()}
   ${L.length?`<div class="modebox neutre"><strong>Ton activité</strong><p>7 derniers jours : ${pl(m7.length,"séance")}, ${fmtDur(sum(m7))}. 30 derniers jours : ${pl(m30.length,"séance")}, ${fmtDur(sum(m30))}.${top?" Activité la plus fréquente : "+esc(top)+".":""}</p></div>
   <section class="block" id="apaBlock"><div class="phead"><h3>Mes séances <span class="badge">${L.length}</span></h3>${spkBtn("apaBlock")}</div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Activité</th><th>Durée</th><th>Ressenti</th><th>Note</th><th></th></tr></thead><tbody>
   ${L.map(x=>`<tr id="qap-${x.id}"><td class="nowrap">${fmt(x.date)}</td><td>${esc(x.act)}</td><td class="nowrap">${x.min?fmtDur(+x.min):""}</td><td>${esc(x.feel)}</td><td>${esc(x.note)}</td><td class="nowrap">${qIco("apa",x)}</td></tr>`).join("")}</tbody></table></div></section>`
@@ -2801,7 +2813,7 @@ function kineToday(){const d=new Date().getDay();return KIN().ex.filter(x=>x.act
 function kineDone(id,day){return ((KIN().done[day||today()])||[]).includes(id);}
 function kineCount(id,n){let c=0;for(let i=0;i<n;i++){const d=new Date();d.setDate(d.getDate()-i);if(kineDone(id,isoOf(d)))c++;}return c;}
 function kineDaysTxt(days){days=days||[];if(!days.length)return "";if(days.length===7)return "Tous les jours";return KDAYS.filter(([d])=>days.includes(d)).map(([,l])=>l).join(" ");}
-function kineDose(x){return [x.reps?x.reps+" répétition"+(+x.reps>1?"s":""):"",x.sets?x.sets+" série"+(+x.sets>1?"s":""):"",x.hold?"tenir "+x.hold+" s":""].filter(Boolean).join(", ");}
+function kineDose(x){return [x.reps?x.reps+" répétition"+(+x.reps>1?"s":""):"",x.sets?x.sets+" série"+(+x.sets>1?"s":""):"",x.dur?"durée "+fmtSec(+x.dur):"",x.hold?"tenir "+fmtSec(+x.hold):"",x.rest?"pause "+fmtSec(+x.rest):""].filter(Boolean).join(", ");}
 function kineGroups(){const g=state.lists.kineGrp.filter(x=>KIN().ex.some(e=>e.grp===x));KIN().ex.forEach(e=>{if(e.grp&&!g.includes(e.grp))g.push(e.grp);});return g;}
 function kineSumTxt(list){const c={};list.forEach(x=>{c[x.grp]=(c[x.grp]||0)+1;});return Object.keys(c).map(g=>pl(c[g],"exercice")+" "+g).join(", ");}
 function kineBody(){const K=KIN(),L=K.ex,groups=kineGroups(),td=kineToday(),left=td.filter(x=>!kineDone(x.id));
@@ -2817,7 +2829,7 @@ function kineBody(){const K=KIN(),L=K.ex,groups=kineGroups(),td=kineToday(),left
     <div class="meta">${[info.who?"👩‍⚕️ "+esc(info.who):"",info.start?"Séances depuis le "+fmt(info.start):""].filter(Boolean).join(" · ")} <button class="btn ghost spk noread" data-act="kineGrpInfo" data-id="${esc(g)}">✎ Kiné et date</button></div>
     ${l.map(kineRow).join("")}</section>`;}).join("")}
   ${L.length?"":empty("Aucun exercice pour l’instant. Après ta séance, touche « Ajouter un exercice » : nom, pour quoi, photo ou lien vidéo, consignes et jours.")+exBox("🦴 Dos : « le chat et la vache », à quatre pattes. 10 répétitions, 2 séries. Lun Mer Ven, le matin.<br>😬 Bruxisme (mâchoire) : ouvrir doucement la bouche, langue au palais. Tenir 5 s, 10 fois. Tous les jours, au coucher.")}`;}
-function kineRow(x){const u=safeUrl(x.url),dn=kineDone(x.id),c14=kineCount(x.id,14),ph=x.photos||[];
+function kineRow(x,apa){const u=safeUrl(x.url),dn=kineDone(x.id),c14=kineCount(x.id,14),ph=x.photos||[];
   return `<div class="row kine ${dn?"done":""}" id="k-${x.id}"><div class="grow">
   ${ph.length?`<div class="kph">${ph.map((p,i)=>`<img class="zoom" src="${p}" alt="Photo ${i+1} : ${esc(x.name)} (toucher pour agrandir)" data-act="photoZoom" data-id="${esc(x.name)}">`).join("")}</div>`:""}
   <b>${esc(x.name)}</b>${x.active===false?' <span class="badge">en pause</span>':""}
@@ -2825,31 +2837,32 @@ function kineRow(x){const u=safeUrl(x.url),dn=kineDone(x.id),c14=kineCount(x.id,
   ${x.steps?`<div class="meta">${esc(x.steps).replace(/\n/g,"<br>")}</div>`:""}
   <div class="meta noread">${c14?"✓ Fait "+c14+" fois ces 14 derniers jours":"Pas encore fait ces 14 derniers jours"}</div>
   <div class="bar noread" style="margin-top:6px"><button class="btn ${dn?"ghost":""} spk" data-act="kineDo" data-id="${x.id}" aria-pressed="${dn}">${dn?"✓ Fait aujourd’hui":"✓ Fait"}</button><button class="btn ghost spk" data-act="kineTimer" data-id="${x.id}">⏱ Démarrer</button>${u?`<a class="btn ghost spk" href="${esc(u)}" target="_blank" rel="noopener">▶️ Vidéo</a>`:""}<button class="btn ghost spk" data-act="kineIcs" data-id="${x.id}">🔔 Agenda</button></div></div>
-  ${spkBtn("k-"+x.id,1)}<button class="icon" data-act="kineEdit" data-id="${x.id}" aria-label="Modifier">✎</button><button class="icon" data-act="kineDel" data-id="${x.id}" aria-label="Supprimer">🗑</button></div>`;}
+  ${spkBtn("k-"+x.id,1)}<button class="icon" data-act="${apa?"apaExEdit":"kineEdit"}" data-id="${x.id}" aria-label="Modifier">✎</button><button class="icon" data-act="${apa?"apaExDel":"kineDel"}" data-id="${x.id}" aria-label="Supprimer">🗑</button></div>`;}
 function kinePrevHtml(){return kinePhotos.map((p,i)=>`<span class="kpv"><img class="zoom" src="${p}" alt="Photo ${i+1} (toucher pour agrandir)" data-act="photoZoom" data-id="Photo ${i+1}"><button type="button" class="btn ghost spk" data-act="kinePhDel" data-id="${i}">Retirer</button></span>`).join("");}
-function kineForm(x){x=Object.assign({id:"",name:"",grp:kineGrp!=="Tous"?kineGrp:(state.lists.kineGrp[0]||""),days:[],moment:"",reps:"",sets:"",hold:"",steps:"",url:"",photos:[],active:true},x||{});kinePhotos=(x.photos||[]).slice();
-  return `<h2>${x.id?"Modifier l’exercice":"🧘 Nouvel exercice kiné"}</h2>
+function kineForm(x,apa){x=Object.assign({id:"",name:"",grp:kineGrp!=="Tous"?kineGrp:(state.lists.kineGrp[0]||""),days:[],moment:"",reps:"",sets:"",hold:"",steps:"",url:"",photos:[],active:true,dur:"",sean:""},x||{});kinePhotos=(x.photos||[]).slice();
+  return `<h2>${x.id?"Modifier l’exercice":apa?"🏃‍♀️ Nouvel exercice APA":"🧘 Nouvel exercice kiné"}</h2>
   <label for="kiN">Nom de l’exercice</label><input id="kiN" value="${esc(x.name)}" placeholder="Ex. : le chat et la vache">
-  ${selField("kiG","Pour quoi ?","kineGrp",x.grp)}
+  ${selField("kiG","Nature (pour quoi ?)","kineGrp",x.grp)}${apa?selField("kiSe","Dans quelle séance ?","apaSeance",x.sean):""}
   <label>Quels jours ?</label><div class="chips wrap" id="kiD" role="group" aria-label="Jours">${KDAYS.map(([d,l])=>`<label class="chip check"><input type="checkbox" value="${d}" ${(x.days||[]).includes(d)?"checked":""}>${l}</label>`).join("")}<button type="button" class="chip" data-act="kineAllDays">Tous les jours</button></div>
   ${selField("kiM","Moment","kineMoment",x.moment)}
-  <div class="inline"><div><label for="kiR">Répétitions</label><input id="kiR" type="number" min="0" inputmode="numeric" value="${esc(x.reps)}"></div><div><label for="kiS">Séries</label><input id="kiS" type="number" min="0" inputmode="numeric" value="${esc(x.sets)}"></div><div><label for="kiP">Pause (s)</label><input id="kiP" type="number" min="0" inputmode="numeric" value="${esc(x.rest||"")}"></div><div><label for="kiH">Tenir (s)</label><input id="kiH" type="number" min="0" inputmode="numeric" value="${esc(x.hold)}"></div></div>
+  <div class="inline"><div><label for="kiR">Répétitions</label><input id="kiR" type="number" min="0" inputmode="numeric" value="${esc(x.reps)}"></div><div><label for="kiS">Séries</label><input id="kiS" type="number" min="0" inputmode="numeric" value="${esc(x.sets)}"></div><div><label for="kiP">Pause (s)</label><input id="kiP" type="number" min="0" inputmode="numeric" value="${esc(x.rest||"")}"></div><div><label for="kiT">Durée (s)</label><input id="kiT" type="number" min="0" inputmode="numeric" value="${esc(x.dur||"")}"></div><div><label for="kiH">Tenir (s)</label><input id="kiH" type="number" min="0" inputmode="numeric" value="${esc(x.hold)}"></div></div>
   <label for="kiC">Consignes</label><textarea id="kiC" class="grow-ta" rows="3" placeholder="Ex. : à quatre pattes, dos rond en soufflant, puis creuser doucement">${esc(x.steps)}</textarea>
   <label for="kiU">Lien vidéo <span class="hint">(YouTube, ou vidéo rangée sur ton Drive)</span></label><input id="kiU" type="url" value="${esc(x.url)}" placeholder="https://…">
   <label for="kiPh">Photos du téléphone <span class="hint">(jusqu’à 3, réduites pour ne pas remplir le carnet)</span></label><input id="kiPh" type="file" accept="image/*" multiple>
   <div class="wprev" id="kiPrev">${kinePrevHtml()}</div>
   <p class="hint">Une vidéo filmée avec ton téléphone est trop lourde pour le carnet : range-la sur ton Drive et colle son lien ci-dessus.</p>
   <label class="chip check" style="margin-top:10px"><input type="checkbox" id="kiA" ${x.active!==false?"checked":""}>Exercice en cours (décoche pour le mettre en pause)</label>
-  <div class="actions"><button class="btn ghost" data-act="closeModal">Annuler</button><button class="btn" data-act="kineSave" data-id="${x.id}">Enregistrer</button></div>`;}
-function fmtSec(s){const m=Math.floor(s/60),r=s%60;return m?m+" min "+String(r).padStart(2,"0")+" s":r+" s";}
+  <div class="actions"><button class="btn ghost" data-act="closeModal">Annuler</button><button class="btn" data-act="${apa?"apaExSave":"kineSave"}" data-id="${x.id}">Enregistrer</button></div>`;}
+function fmtSec(s){if(s>=3600)return Math.floor(s/3600)+" h "+String(Math.floor(s%3600/60)).padStart(2,"0")+" min";const m=Math.floor(s/60),r=s%60;return m?m+" min "+String(r).padStart(2,"0")+" s":r+" s";}
 const apaList=()=>state.settings.apaEx||(state.settings.apaEx=[]);
 const kEx=()=>KIN().ex.find(e=>e.id===kS.id)||apaList().find(e=>e.id===kS.id)||{};
 function kineTimerHtml(){const x=kEx();
   return `<h2>⏱ ${esc(x.name||"Exercice")}</h2>${x.steps?`<p class="meta">${esc(x.steps).replace(/\n/g,"<br>")}</p>`:""}
   <p class="center" id="kPh"></p><div class="ktime" id="kTime" aria-live="polite">0 s</div><p class="center" id="kCnt"></p>
   <div class="bar" style="justify-content:center"><button class="btn" data-act="kTGo" id="kGo">▶ Démarrer</button><button class="btn ghost" data-act="kTSkip">⏭ Passer</button><button class="btn ghost" data-act="kTReset">↺ Recommencer</button></div>
+  ${(kS.q||[]).length?`<div class="bar" style="justify-content:center"><button class="btn" data-act="apaNext">Exercice suivant ➜</button></div>`:""}
   <div class="actions"><button class="btn ghost" data-act="closeModal">Fermer</button>${KIN().ex.some(e=>e.id===kS.id)?`<button class="btn" data-act="kTEnd">✓ Fini, c’est fait</button>`:""}</div>`;}
-function kStart(id){kS={id};const x=kEx();if(!x.id)return;Object.assign(kS,{rep:1,set:1,ph:"hold",hold:+x.hold||0,left:+x.hold||0,up:0,run:false,fin:false});openModal(kineTimerHtml(),"kine");kRefresh();clearInterval(kT);kT=setInterval(kTick,1000);}
+function kStart(id){kS={id};const x=kEx();if(!x.id)return;Object.assign(kS,{rep:1,set:1,ph:"hold",hold:+x.hold||+x.dur||0,left:+x.hold||+x.dur||0,up:0,run:false,fin:false});openModal(kineTimerHtml(),"kine");kRefresh();clearInterval(kT);kT=setInterval(kTick,1000);}
 function kRefresh(){if(!kS)return;const x=kEx(),t=$("#kTime");if(!t)return;
   t.textContent=kS.ph==="rest"||kS.hold?kS.left+" s":fmtSec(kS.up);
   $("#kPh").innerHTML=kS.fin?"💪 <b>Exercice terminé, bravo !</b>":kS.ph==="rest"?"😮‍💨 <b>Pause</b>":kS.hold?"💪 <b>Tiens</b>":"💪 <b>Fais le mouvement, puis « Passer »</b>";
@@ -2858,14 +2871,13 @@ function kRefresh(){if(!kS)return;const x=kEx(),t=$("#kTime");if(!t)return;
 function kNext(){const x=kEx(),R=+x.reps||1,S=+x.sets||1,P=+x.rest||0;if(kS.fin)return;
   const work=()=>{kS.ph="hold";kS.left=kS.hold;kS.up=0;},move=()=>{if(kS.rep<R)kS.rep++;else{kS.rep=1;kS.set++;}work();};
   if(kS.ph==="hold"){if(kS.rep>=R&&kS.set>=S){kS.fin=true;kS.run=false;}else if(P){kS.ph="rest";kS.left=P;}else move();}else move();
-  beep();kRefresh();}
+  beep(kS.fin?"end":kS.ph==="rest"?"rest":"go");kRefresh();}
 function kTick(){if(!kS||modalKind!=="kine"){clearInterval(kT);kT=null;return;}if(!kS.run)return;chronoAct=Date.now();
   if(kS.ph==="rest"||kS.hold){kS.left--;if(kS.left<=0){kNext();return;}}else kS.up++;kRefresh();}
-function apaExForm(x){x=x||{};const f=(i,l,v,t)=>`<label for="${i}">${l}</label><input id="${i}" type="${t||"number"}" ${t?"":'min="0" inputmode="numeric"'} value="${esc(v||"")}">`;
-  return `<h2>🏃‍♀️ Exercice</h2>${f("axN","Nom",x.name,"text")}${f("axR","Répétitions",x.reps)}${f("axS","Séries",x.sets)}${f("axH","Tenir (s)",x.hold)}${f("axP","Pause (s)",x.rest)}
-  <div class="actions"><button class="btn ghost" data-act="closeModal">Annuler</button>${x.id?`<button class="btn ghost" data-act="apaExDel" data-id="${x.id}">Supprimer</button>`:""}<button class="btn" data-act="apaExSave" data-id="${x.id||""}">Enregistrer</button></div>`;}
-function apaExSec(){const L=apaList();return `<section class="block" id="apaEx"><h3>⏱ Mes exercices guidés</h3><div class="bar"><button class="btn" data-act="apaExEdit">Ajouter un exercice</button></div>
-  ${L.map(x=>`<div class="row"><div class="grow"><b>${esc(x.name)}</b><div class="meta">${kineDose(x)}${x.rest?", pause "+esc(x.rest)+" s":""}</div></div><button class="btn" data-act="kineTimer" data-id="${x.id}">▶</button><button class="btn ghost" data-act="apaExEdit" data-id="${x.id}">Modifier</button></div>`).join("")||`<p class="meta">👀 Exemple fictif : « Montée sur pointes », 10 répétitions, 2 séries, tenir 3 s, pause 5 s.</p>`}</section>`;}
+function apaExForm(x){return kineForm(x,true);}
+function apaExSec(){const L=apaList(),g={};L.forEach(x=>{(g[x.sean||"Sans séance"]=g[x.sean||"Sans séance"]||[]).push(x);});
+  return `<section class="block" id="apaEx"><h3>⏱ Mes exercices guidés</h3><div class="bar"><button class="btn" data-act="apaExEdit">➕ Ajouter un exercice</button></div>
+  ${Object.entries(g).map(([n,l])=>`<div class="phead"><h3>${esc(n)} <span class="badge">${l.length}</span></h3><button class="btn" data-act="apaRun" data-id="${esc(n)}">▶ Enchaîner</button></div>${l.map(x=>kineRow(x,true)).join("")}`).join("")||`<p class="meta">👀 Exemple fictif : « Montée sur pointes » (Dos), 10 répétitions, 2 séries, tenir 3 s, pause 5 s, séance « Réveil », lundi et jeudi, le matin.</p>`}</section>`;}
 function kineIcsTxt(x){const days=(x.days||[]).length?x.days.slice():[1,2,3,4,5,6,0];const tm=(KTIME[x.moment]||"09:00").split(":");
   let d=new Date();for(let i=0;i<7;i++){const t=new Date();t.setDate(t.getDate()+i);if(days.includes(t.getDay())){d=t;break;}}
   d.setHours(+tm[0],+tm[1],0,0);const e=new Date(d.getTime()+900000),stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
@@ -4163,7 +4175,7 @@ function draftOffer(){const d=draftGet();if(!d)return false;
   ask(`📝 Une fiche n’était pas terminée : « ${esc(d.title)} ». La reprendre ?`,[["Reprendre",()=>draftRestore(),true],["Non, l’effacer",()=>draftClear()]],30000);return true;}
 function openModal(html,kind){$("#sheet").innerHTML=html;modalKind=kind||"";const m=$("#modal");m.classList.add("open");m.setAttribute("aria-hidden","false");
   m.classList.toggle("mid",["chrono","pomo","start","pause","news"].includes(modalKind));
-  modalDirty=false;$("#sheet").scrollTop=0;hsArrows($("#sheet"));recenter();testBackSync();document.body.classList.add("modal-open");}
+  modalDirty=false;unitPick();$("#sheet").scrollTop=0;hsArrows($("#sheet"));recenter();testBackSync();document.body.classList.add("modal-open");}
 let modalDirty=false;
 function tryClose(){
   if(modalDirty&&modalKind==="form"&&$("#modal").classList.contains("open")){
@@ -4252,10 +4264,24 @@ function syncChronoField(id){
 
 /* ---------- minuteur de pauses ---------- */
 function ensureAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();}catch(e){}}
-function beep(){
-  try{ensureAudio();if(!actx)return;[0,0.35,0.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=660;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(0.0001,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(0.25,actx.currentTime+t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+t+0.28);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+0.3);});}catch(e){}
-  try{navigator.vibrate&&navigator.vibrate([300,150,300]);}catch(e){}
-}
+const SNDS={bips:["3 bips",[660,660,660]],monte:["Montée",[440,660,880]],descente:["Descente",[880,660,440]],carillon:["Carillon",[523,659,784,1047]],gong:["Gong grave",[220]],aigu:["1 bip aigu",[1200]],aucun:["Silence (vibration seule)",[]]};
+const SNDK={go:["▶ Début (exercice, travail, séance)","monte"],rest:["⏸ Début de la pause","descente"],end:["🏁 Fin","carillon"]};
+const sndCfg=()=>state.settings.snd||(state.settings.snd={});
+function beep(k){k=k||"end";const c=sndCfg(),v=c[k]||SNDK[k][1];
+  try{if(v==="__autre"&&c[k+"F"])new Audio(c[k+"F"]).play().catch(()=>{});
+  else{ensureAudio();if(actx)(SNDS[v]||SNDS.bips)[1].forEach((f,n,a)=>{const s=actx.currentTime+n*0.3,d=a.length===1?0.9:0.28,o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(0.25,s+0.03);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.start(s);o.stop(s+d+0.02);});}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(k==="go"?200:k==="rest"?[300,150,300]:[400,150,400,150,400]);}catch(e){}}
+function sndSec(){const c=sndCfg();return `<section class="block" id="sndbox"><div class="phead"><h3>🔔 Sons : début, pause, fin</h3></div><p class="meta">Pour les exercices et le Pomodoro.</p>${Object.entries(SNDK).map(([k,[l,d]])=>`<label for="snd-${k}">${l}</label><select id="snd-${k}" data-snd="${k}">${Object.entries(SNDS).map(([v,[t]])=>`<option value="${v}" ${(c[k]||d)===v?"selected":""}>${t}</option>`).join("")}<option value="__autre" ${c[k]==="__autre"?"selected":""}>➕ Autre… (un son de mon téléphone)</option></select>
+  <input type="file" accept="audio/*" data-sndf="${k}" aria-label="Choisir un fichier son" ${c[k]==="__autre"?"":"hidden"}><div class="bar"><button class="btn ghost" data-act="sndTest" data-id="${k}">🔊 Écouter</button></div>`).join("")}</section>`;}
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{};
+  if(d.snd){sndCfg()[d.snd]=t.value;const f=document.querySelector(`[data-sndf="${d.snd}"]`);f.hidden=t.value!=="__autre";save();if(t.value!=="__autre")beep(d.snd);}
+  if(d.sndf&&t.files[0]){if(t.files[0].size>300000){toast("Son trop lourd : choisis un son court (moins de 300 Ko)",4000);return;}const r=new FileReader();r.onload=()=>{sndCfg()[d.sndf+"F"]=r.result;save();beep(d.sndf);};r.readAsDataURL(t.files[0]);}});
+/* V46 : choix de l'unité (s, min, h) pour les durées des fiches */
+const UNIT={s:1,min:60,h:3600};
+function unitPick(){document.querySelectorAll("#sheet input[type=number]").forEach(i=>{const l=i.id&&document.querySelector(`#sheet label[for="${i.id}"]`),m=l&&l.textContent.match(/\((s|min|minutes)\)/);if(!m||i.dataset.base)return;
+  const b=m[1]==="s"?"s":"min";i.dataset.base=b;i.step="any";i.inputMode="decimal";l.textContent=l.textContent.replace(m[0],"").trim();
+  const s=document.createElement("select");s.className="unit";s.setAttribute("aria-label","Unité");s.innerHTML=[["s","secondes"],["min","minutes"],["h","heures"]].map(([v,t])=>`<option value="${v}" ${v===b?"selected":""}>${t}</option>`).join("");i.after(s);});}
+document.addEventListener("click",e=>{if(!e.target.closest("#sheet [data-act]"))return;document.querySelectorAll("#sheet input[data-base]").forEach(i=>{const s=i.nextElementSibling,b=i.dataset.base;if(!s||s.value===b)return;if(i.value!=="")i.value=Math.round(i.value*UNIT[s.value]/UNIT[b]*100)/100;s.value=b;});},true);
 const nCycles=()=>Math.max(2,state.settings.cycles||4);
 function dots(c){const n=nCycles();return `<p class="center dots" aria-label="Cycle ${c} sur ${n}">${Array.from({length:n},(_,i)=>i<c?"●":"○").join("")}</p>`;}
 function nextCycle(){const p=state.pomo;return p.cycle>=nCycles()?1:(p.cycle||0)+1;}
@@ -4279,7 +4305,7 @@ function pomoModal(){
 function startWork(cycle){
   ensureAudio();const n=nCycles();cycle=cycle>n||cycle<1?1:cycle;
   const m=pick(WORK_MSG);const mu=Math.random()<0.35&&state.music.length?pick(state.music):null;const em=mu?pick(["🎵","🎶"]):m.e;
-  Object.assign(state.pomo,{phase:"work",end:Date.now()+state.settings.pomo*60000,emoji:em,cycle,long:false});save();updateFabs();
+  Object.assign(state.pomo,{phase:"work",end:Date.now()+state.settings.pomo*60000,emoji:em,cycle,long:false});beep("go");save();updateFabs();
   openModal(`<span class="em" aria-hidden="true">${em}</span><h2 class="center">Cycle ${cycle} sur ${n} : ${state.settings.pomo} min de concentration</h2>${dots(cycle)}
   <p class="center">${m.t}</p>${mu?`<p class="center">🎵 Envie de musique ? <b>${esc(mu.title)}</b></p><div class="bar" style="justify-content:center">${musicPlayBtn(mu,true)}</div>`:""}
   <div class="bar" style="justify-content:center">${musicoBtn(false)}</div>
@@ -4290,7 +4316,7 @@ function startPause(alert){
   const p=state.pomo,long=p.cycle>=nCycles(),m=pick(PAUSE_MSG);
   Object.assign(p,{phase:"pause",end:Date.now()+(long?state.settings.longPause:state.settings.pause)*60000,emoji:m.e,long});save();
   if(alert){
-    beep();const left=2-(p.skips||0);
+    beep("rest");const left=2-(p.skips||0);
     openOver(`<span class="em" aria-hidden="true">${m.e}</span><h2 class="center">${long?"C’est l’heure de la grande pause":"C’est l’heure de la pause"}</h2>${dots(p.cycle)}
     <p class="center">${m.t}</p><p class="center meta">Et pense à boire un verre d’eau 💧</p>
     ${(()=>{const mu=state.music.length&&Math.random()<0.5?pick(state.music):null;return mu?`<p class="center">🎵 Une musique pour la pause ? <b>${esc(mu.title)}</b></p><div class="bar" style="justify-content:center">${musicPlayBtn(mu)}<button class="btn ghost spk" data-act="musicOpen">🎵 Autre musique</button>${isMusico(mu)?"":musicoBtn(false)}</div>`:`<div class="bar" style="justify-content:center">${musicoBtn(true)}<button class="btn ghost spk" data-act="musicOpen">🎵 Choisir une musique</button></div>`;})()}
@@ -4935,15 +4961,20 @@ const ACT={
   kineGrpInfo:g=>{const i=KIN().groups[g]||{};openModal(`<h2>${KGEMO(g)} ${esc(g)}</h2><label for="kgW">Nom de la kiné</label><input id="kgW" value="${esc(i.who||"")}"><label for="kgS">Début des séances</label><input id="kgS" type="date" value="${esc(i.start||"")}"><div class="actions"><button class="btn ghost" data-act="closeModal">Annuler</button><button class="btn" data-act="kineGrpSave" data-id="${esc(g)}">Enregistrer</button></div>`,"form");},
   kineGrpSave:g=>{KIN().groups[g]={who:val("kgW"),start:val("kgS")};modalDirty=false;save();closeModal();render();toast("Enregistré");},
   kineTimer:id=>kStart(id),
+  sndTest:k=>beep(k),
   kTSkip:()=>{if(kS)kNext();},
   apaExEdit:id=>openModal(apaExForm(apaList().find(x=>x.id===id)),"form"),
-  apaExSave:id=>{const name=val("axN");if(!name){toast("Écris le nom de l’exercice");return;}let x=apaList().find(e=>e.id===id);if(!x){x={id:uid()};apaList().push(x);}Object.assign(x,{name,reps:val("axR"),sets:val("axS"),hold:val("axH"),rest:val("axP")});save();closeModal();render();},
+  apaExSave:id=>{const name=val("kiN");if(!name){toast("Écris le nom de l’exercice");return;}let x=apaList().find(e=>e.id===id);if(!x){x={id:uid()};apaList().push(x);}
+    let u=val("kiU");if(u&&!/^https?:\/\//i.test(u))u="https://"+u;
+    Object.assign(x,{name,grp:selVal("kiG",true)||"Autre",sean:selVal("kiSe",true),days:[...document.querySelectorAll("#kiD input:checked")].map(c=>+c.value),moment:selVal("kiM",true),reps:val("kiR"),sets:val("kiS"),rest:val("kiP"),dur:val("kiT"),hold:val("kiH"),steps:val("kiC"),url:u,photos:kinePhotos.slice(0,3),active:!!($("#kiA")||{}).checked});modalDirty=false;save();closeModal();render();toast("Enregistré");},
+  apaRun:n=>{const q=apaList().filter(x=>(x.sean||"Sans séance")===n&&x.active!==false).map(x=>x.id);if(q.length){kStart(q[0]);kS.q=q.slice(1);$("#sheet").innerHTML=kineTimerHtml();kRefresh();}},
+  apaNext:()=>{const q=kS.q.slice();kStart(q.shift());kS.q=q;$("#sheet").innerHTML=kineTimerHtml();kRefresh();},
   apaExDel:id=>{if(!confirm("Supprimer cet exercice ?"))return;state.settings.apaEx=apaList().filter(x=>x.id!==id);save();closeModal();render();},
-  kTGo:()=>{if(!kS)return;if(kS.fin){kStart(kS.id);}kS.run=!kS.run;kRefresh();},
+  kTGo:()=>{if(!kS)return;if(kS.fin){kStart(kS.id);}kS.run=!kS.run;if(kS.run&&!kS.begun){kS.begun=true;beep("go");}kRefresh();},
   kTRep:()=>{if(!kS)return;kAddRep();kRefresh();},
   kTReset:()=>{if(kS)kStart(kS.id);},
   kTEnd:()=>{if(!kS)return;const id=kS.id,K=KIN(),d=today();const l=K.done[d]||(K.done[d]=[]);if(!l.includes(id))l.push(id);kS=null;save();closeModal();render();setTimeout(()=>flash("k-"+id),60);toast("Bravo, c’est fait ✓");},
-  kineIcs:id=>{const x=KIN().ex.find(e=>e.id===id);if(!x)return;downloadFile("kine-"+(x.name||"exercice").replace(/[^\wÀ-ÿ-]+/g,"_").slice(0,30)+".ics",kineIcsTxt(x),"text/calendar");toast("Fichier agenda téléchargé : il revient chaque semaine, les jours choisis. Ouvre-le pour l’ajouter.",4500);},
+  kineIcs:id=>{const x=KIN().ex.concat(apaList()).find(e=>e.id===id);if(!x)return;downloadFile("kine-"+(x.name||"exercice").replace(/[^\wÀ-ÿ-]+/g,"_").slice(0,30)+".ics",kineIcsTxt(x),"text/calendar");toast("Fichier agenda téléchargé : il revient chaque semaine, les jours choisis. Ouvre-le pour l’ajouter.",4500);},
   goKine:()=>{cur="sante";santeView="kine";render();window.scrollTo(0,0);},
   /* V25 : bilan du couple */
   coupleDone:()=>{state.ui.coupleDone=today();save();if(cur==="accueil")keepPos("main",render);toast("Bravo à vous deux 💞");},
@@ -5122,8 +5153,10 @@ function v44Params(){const m=state.settings.idleMin??30,std=[0,1,5,10,15,30,60],
 Object.assign(ACT,{v44exp:k=>v44Export(k),v44bilan:()=>{bOff=0;bilanModal();},v44mode:m=>{bMode=m;bOff=0;bilanModal();},v44move:n=>{bOff=Math.min(0,bOff+Number(n));bilanModal();}});
 document.addEventListener("change",e=>{const t=e.target;if(t.id!=="v44idle"&&t.id!=="v44idleO")return;const o=$("#v44idleO");
   if(t.value==="autre"){o.hidden=false;o.focus();return;}const n=Number(t.value);if(t.value===""||n<0)return;if(t.id==="v44idle")o.hidden=true;state.settings.idleMin=n;chronoAct=Date.now();save();toast("Réglage enregistré ✓");});
-{const j=VIEWS.journal,a=VIEWS.q_apa;VIEWS.q_apa=()=>a()+apaExSec();VIEWS.journal=()=>`<div class="bar"><button class="btn" id="v44btn" data-act="v44bilan">📊 Bilan de mon rythme</button></div>`+j();}
+{const j=VIEWS.journal;VIEWS.journal=()=>`<div class="bar"><button class="btn" id="v44btn" data-act="v44bilan">📊 Bilan de mon rythme</button></div>`+j();}
 
+
+{const p=VIEWS.params;VIEWS.params=()=>p()+sndSec();}
 
 /* ---------- écouteurs ---------- */
 /* ---------- V34 : repas, grille 3 par 3 (stockage et export à part) ---------- */
@@ -5457,6 +5490,7 @@ const SET_DEST=[
  {id:"pBar",t:"☰ Barre des onglets",kw:"barre onglets tabs"},
  {id:"pOrder",t:"Ordre et nom des onglets",kw:"onglet onglets ordre renommer cacher déplacer deplacer nom"},
  {id:"pLists",t:"Mes listes",kw:"listes catégories categories outils domaines"},
+ {id:"sndbox",t:"Sons : début, pause, fin",kw:"son sonnerie notification bip alarme pomodoro pause exercice"},
  {id:"v44box",t:"Chrono, bilan et export",kw:"bilan vélocité velocite statistiques stats rythme durée de travail temps export csv json chrono pause"},
   {id:"pVer",t:"Version",kw:"version numéro numero mise à jour"},
  {id:"pWipe",t:"Tout effacer",kw:"effacer supprimer vider réinitialiser reinitialiser zéro zero"}];
