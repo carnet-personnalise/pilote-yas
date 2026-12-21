@@ -554,7 +554,7 @@ button[hidden]{display:none!important}
 
 <script>
 "use strict";
-const VERSION="V44",VERSION_DATE="21/12/2026",FILE_NAME="carnet_pilote_v44.html";
+const VERSION="V45",VERSION_DATE="21/12/2026",FILE_NAME="carnet_pilote_v45.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -745,7 +745,14 @@ const TIPS=[
   {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."},
   {e:"📍",t:"L’Accueil est long ? « 📍 Aller à… », en haut, t’emmène directement à la bonne partie. ▾ à droite d’un titre la replie."}
 ];
-const TESTS={V44:[
+const TESTS={V45:[
+  {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"L’historique de la V45 s’affiche une fois. Lis-le, puis ferme-le."},
+  {k:"Pause corrigée",go:{tab:"params",sel:"#v44idle"},t:"Choisis 1 minute. Note le chrono, ne touche à rien 1 min 30, puis touche l’écran : les 30 dernières secondes ne sont pas comptées."},
+  {k:"Export du bilan",go:{tab:"params",sel:"#v44box"},t:"Touche « Bilan en CSV » : un fichier arrive dans tes téléchargements."},
+  {k:"Recherche",go:{tab:"params",sel:"#tocNav"},t:"Dans « Aller à », tape « vélocité » : « Chrono, bilan et export » est proposé."},
+  {k:"Exercice APA",go:{tab:"q_apa",sel:"#apaEx"},t:"Ajoute un exercice : 2 répétitions, 2 séries, tenir 5 s, pause 3 s. Démarre, essaie Pause et Passer."},
+  {k:"Exercice kiné",go:{tab:"sante",sel:"[data-act=\"kineNew\"]"},t:"Ouvre un exercice kiné, remplis « Pause (s) », puis lance son minuteur."},
+],V44:[
   {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"L’historique de la V44 s’affiche une fois à l’ouverture. Lis-le, puis ferme-le."},
   {k:"Exporter",go:{tab:"params",sel:"#v44box"},t:"Touche « Journal en CSV » puis « Versions en JSON ». Deux fichiers doivent arriver dans tes téléchargements."},
   {k:"Nature automatique",go:{tab:"sante",sel:"#fabChrono"},t:"Fais deux ou trois actions dans Santé, puis touche le chronomètre : « Santé » doit être cochée (si tu n’avais pas choisi toi-même)."},
@@ -997,6 +1004,13 @@ const TESTS={V44:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V45",d:"21/12/2026",n:[
+    "⏸️ <b>Pause automatique corrigée</b> : une absence plus longue que la durée choisie n’est plus comptée au retour.",
+    "📊 <b>Export du bilan</b> en CSV ou JSON.",
+    "🔎 « Chrono, bilan et export » est dans « Aller à » et la recherche (vélocité, statistiques, durée de travail).",
+    "⚙️ Paramètres : les parties les plus utilisées passent en premier.",
+    "🧘 <b>Exercices guidés</b> (kiné et APA) : tenue, pause, répétitions et séries s’enchaînent, avec Pause et Passer.",
+    "🧠 Règles pour tout nouveau carnet : 2 règles ajoutées (exercices guidés ; Paramètres faciles à trouver et classés)."]},
   {v:"V44",d:"21/12/2026",n:[
     "📤 <b>Export CSV ou JSON</b> du Journal de bord et de l’Historique des versions (Paramètres).",
     "🏷️ <b>Nature du travail automatique</b> selon la partie utilisée, toujours modifiable, avec « Autre… ».",
@@ -1351,6 +1365,7 @@ function fixState(s){
   ["carCat","carType","carStep","carYN","carBrowser"].forEach(k=>{if(!Array.isArray(s.lists[k]))s.lists[k]=CAR_LISTS[k].slice();});
   if(!s.lists.carnetEmo.includes("🧭"))s.lists.carnetEmo.push("🧭");if(!s.lists.carnetEmo.includes("🧪"))s.lists.carnetEmo.push("🧪");
   if(typeof s.settings.carRules!=="string")s.settings.carRules=CAR_RULES_DEF;
+  if(!s.settings.rules45){s.settings.carRules+="\n• Exercices guidés : tenue, pause, répétitions et séries enchaînées, avec Pause et Passer.\n• Paramètres : chaque partie trouvable par la recherche et « Aller à », les plus utilisées en premier.";s.settings.rules45=true;}
   if(!s.settings.rules44){s.settings.carRules+="\n• Export des données (suivi, historique des versions) en CSV ou JSON depuis les Paramètres.\n• Chronomètre : pause automatique en cas d’inactivité, durée réglable.";s.settings.rules44=true;}
   if(!s.seed30){CAR_SEED.forEach(d=>{let c=s.carnets.find(d.m);if(!c){c={id:uid(),name:d.name,emoji:d.emoji,url:"",note:"",kw:[],sec:[]};s.carnets.push(c);}
     Object.keys(d.f).forEach(k=>{const v=d.f[k];if(k==="extra"){if(!Array.isArray(c.extra)||!c.extra.length)c.extra=v.map(x=>Object.assign({},x));}else if(c[k]===undefined||c[k]===""||c[k]===null)c[k]=v;});});s.seed30=true;}
@@ -2818,7 +2833,7 @@ function kineForm(x){x=Object.assign({id:"",name:"",grp:kineGrp!=="Tous"?kineGrp
   ${selField("kiG","Pour quoi ?","kineGrp",x.grp)}
   <label>Quels jours ?</label><div class="chips wrap" id="kiD" role="group" aria-label="Jours">${KDAYS.map(([d,l])=>`<label class="chip check"><input type="checkbox" value="${d}" ${(x.days||[]).includes(d)?"checked":""}>${l}</label>`).join("")}<button type="button" class="chip" data-act="kineAllDays">Tous les jours</button></div>
   ${selField("kiM","Moment","kineMoment",x.moment)}
-  <div class="inline"><div><label for="kiR">Répétitions</label><input id="kiR" type="number" min="0" inputmode="numeric" value="${esc(x.reps)}"></div><div><label for="kiS">Séries</label><input id="kiS" type="number" min="0" inputmode="numeric" value="${esc(x.sets)}"></div><div><label for="kiH">Tenir (s)</label><input id="kiH" type="number" min="0" inputmode="numeric" value="${esc(x.hold)}"></div></div>
+  <div class="inline"><div><label for="kiR">Répétitions</label><input id="kiR" type="number" min="0" inputmode="numeric" value="${esc(x.reps)}"></div><div><label for="kiS">Séries</label><input id="kiS" type="number" min="0" inputmode="numeric" value="${esc(x.sets)}"></div><div><label for="kiP">Pause (s)</label><input id="kiP" type="number" min="0" inputmode="numeric" value="${esc(x.rest||"")}"></div><div><label for="kiH">Tenir (s)</label><input id="kiH" type="number" min="0" inputmode="numeric" value="${esc(x.hold)}"></div></div>
   <label for="kiC">Consignes</label><textarea id="kiC" class="grow-ta" rows="3" placeholder="Ex. : à quatre pattes, dos rond en soufflant, puis creuser doucement">${esc(x.steps)}</textarea>
   <label for="kiU">Lien vidéo <span class="hint">(YouTube, ou vidéo rangée sur ton Drive)</span></label><input id="kiU" type="url" value="${esc(x.url)}" placeholder="https://…">
   <label for="kiPh">Photos du téléphone <span class="hint">(jusqu’à 3, réduites pour ne pas remplir le carnet)</span></label><input id="kiPh" type="file" accept="image/*" multiple>
@@ -2826,20 +2841,31 @@ function kineForm(x){x=Object.assign({id:"",name:"",grp:kineGrp!=="Tous"?kineGrp
   <p class="hint">Une vidéo filmée avec ton téléphone est trop lourde pour le carnet : range-la sur ton Drive et colle son lien ci-dessus.</p>
   <label class="chip check" style="margin-top:10px"><input type="checkbox" id="kiA" ${x.active!==false?"checked":""}>Exercice en cours (décoche pour le mettre en pause)</label>
   <div class="actions"><button class="btn ghost" data-act="closeModal">Annuler</button><button class="btn" data-act="kineSave" data-id="${x.id}">Enregistrer</button></div>`;}
-function kineTimerHtml(){const x=KIN().ex.find(e=>e.id===kS.id)||{};
-  return `<h2>⏱ ${esc(x.name||"Exercice")}</h2>${x.steps?`<p class="meta">${esc(x.steps).replace(/\n/g,"<br>")}</p>`:""}
-  <div class="ktime" id="kTime" aria-live="polite">0 s</div><p class="center" id="kCnt"></p>
-  <div class="bar" style="justify-content:center"><button class="btn" data-act="kTGo" id="kGo">▶ Démarrer</button><button class="btn ghost" data-act="kTRep">+1 répétition</button><button class="btn ghost" data-act="kTReset">↺ Remettre à zéro</button></div>
-  <div class="actions"><button class="btn ghost" data-act="closeModal">Fermer</button><button class="btn" data-act="kTEnd">✓ Fini, c’est fait</button></div>`;}
-function kRefresh(){if(!kS)return;const x=KIN().ex.find(e=>e.id===kS.id)||{},t=$("#kTime"),c=$("#kCnt"),g=$("#kGo");if(!t)return;
-  t.textContent=kS.hold?kS.left+" s":fmtSec(kS.up);
-  const R=+x.reps||0,S=+x.sets||0;c.innerHTML=(kS.fin?"💪 <b>Toutes les séries sont faites, bravo !</b><br>":"")+[R?`Répétition <b>${Math.min(kS.rep,R)} / ${R}</b>`:`Répétitions : <b>${kS.rep}</b>`,S?`Série <b>${Math.min(kS.set,S)} / ${S}</b>`:""].filter(Boolean).join(" · ");
-  if(g)g.textContent=kS.run?"⏸ Pause":"▶ Démarrer";}
 function fmtSec(s){const m=Math.floor(s/60),r=s%60;return m?m+" min "+String(r).padStart(2,"0")+" s":r+" s";}
-function kAddRep(){const x=KIN().ex.find(e=>e.id===kS.id)||{};kS.rep++;const R=+x.reps||0,S=+x.sets||0;
-  if(R&&kS.rep>=R){if(S&&kS.set>=S){kS.fin=true;kS.run=false;beep();}else if(S){kS.set++;kS.rep=0;kS.run=false;toast("Série terminée : petite pause, puis ▶ pour la suivante",3500);beep();}}}
-function kTick(){if(!kS||modalKind!=="kine"){clearInterval(kT);kT=null;return;}if(!kS.run)return;
-  if(kS.hold){kS.left--;if(kS.left<=0){beep();kS.left=kS.hold;kS.run=false;kAddRep();}}else kS.up++;kRefresh();}
+const apaList=()=>state.settings.apaEx||(state.settings.apaEx=[]);
+const kEx=()=>KIN().ex.find(e=>e.id===kS.id)||apaList().find(e=>e.id===kS.id)||{};
+function kineTimerHtml(){const x=kEx();
+  return `<h2>⏱ ${esc(x.name||"Exercice")}</h2>${x.steps?`<p class="meta">${esc(x.steps).replace(/\n/g,"<br>")}</p>`:""}
+  <p class="center" id="kPh"></p><div class="ktime" id="kTime" aria-live="polite">0 s</div><p class="center" id="kCnt"></p>
+  <div class="bar" style="justify-content:center"><button class="btn" data-act="kTGo" id="kGo">▶ Démarrer</button><button class="btn ghost" data-act="kTSkip">⏭ Passer</button><button class="btn ghost" data-act="kTReset">↺ Recommencer</button></div>
+  <div class="actions"><button class="btn ghost" data-act="closeModal">Fermer</button>${KIN().ex.some(e=>e.id===kS.id)?`<button class="btn" data-act="kTEnd">✓ Fini, c’est fait</button>`:""}</div>`;}
+function kStart(id){kS={id};const x=kEx();if(!x.id)return;Object.assign(kS,{rep:1,set:1,ph:"hold",hold:+x.hold||0,left:+x.hold||0,up:0,run:false,fin:false});openModal(kineTimerHtml(),"kine");kRefresh();clearInterval(kT);kT=setInterval(kTick,1000);}
+function kRefresh(){if(!kS)return;const x=kEx(),t=$("#kTime");if(!t)return;
+  t.textContent=kS.ph==="rest"||kS.hold?kS.left+" s":fmtSec(kS.up);
+  $("#kPh").innerHTML=kS.fin?"💪 <b>Exercice terminé, bravo !</b>":kS.ph==="rest"?"😮‍💨 <b>Pause</b>":kS.hold?"💪 <b>Tiens</b>":"💪 <b>Fais le mouvement, puis « Passer »</b>";
+  $("#kCnt").innerHTML=`Répétition <b>${kS.rep} / ${+x.reps||1}</b> · Série <b>${kS.set} / ${+x.sets||1}</b>`;
+  $("#kGo").textContent=kS.run?"⏸ Pause":"▶ Démarrer";}
+function kNext(){const x=kEx(),R=+x.reps||1,S=+x.sets||1,P=+x.rest||0;if(kS.fin)return;
+  const work=()=>{kS.ph="hold";kS.left=kS.hold;kS.up=0;},move=()=>{if(kS.rep<R)kS.rep++;else{kS.rep=1;kS.set++;}work();};
+  if(kS.ph==="hold"){if(kS.rep>=R&&kS.set>=S){kS.fin=true;kS.run=false;}else if(P){kS.ph="rest";kS.left=P;}else move();}else move();
+  beep();kRefresh();}
+function kTick(){if(!kS||modalKind!=="kine"){clearInterval(kT);kT=null;return;}if(!kS.run)return;chronoAct=Date.now();
+  if(kS.ph==="rest"||kS.hold){kS.left--;if(kS.left<=0){kNext();return;}}else kS.up++;kRefresh();}
+function apaExForm(x){x=x||{};const f=(i,l,v,t)=>`<label for="${i}">${l}</label><input id="${i}" type="${t||"number"}" ${t?"":'min="0" inputmode="numeric"'} value="${esc(v||"")}">`;
+  return `<h2>🏃‍♀️ Exercice</h2>${f("axN","Nom",x.name,"text")}${f("axR","Répétitions",x.reps)}${f("axS","Séries",x.sets)}${f("axH","Tenir (s)",x.hold)}${f("axP","Pause (s)",x.rest)}
+  <div class="actions"><button class="btn ghost" data-act="closeModal">Annuler</button>${x.id?`<button class="btn ghost" data-act="apaExDel" data-id="${x.id}">Supprimer</button>`:""}<button class="btn" data-act="apaExSave" data-id="${x.id||""}">Enregistrer</button></div>`;}
+function apaExSec(){const L=apaList();return `<section class="block" id="apaEx"><h3>⏱ Mes exercices guidés</h3><div class="bar"><button class="btn" data-act="apaExEdit">Ajouter un exercice</button></div>
+  ${L.map(x=>`<div class="row"><div class="grow"><b>${esc(x.name)}</b><div class="meta">${kineDose(x)}${x.rest?", pause "+esc(x.rest)+" s":""}</div></div><button class="btn" data-act="kineTimer" data-id="${x.id}">▶</button><button class="btn ghost" data-act="apaExEdit" data-id="${x.id}">Modifier</button></div>`).join("")||`<p class="meta">👀 Exemple fictif : « Montée sur pointes », 10 répétitions, 2 séries, tenir 3 s, pause 5 s.</p>`}</section>`;}
 function kineIcsTxt(x){const days=(x.days||[]).length?x.days.slice():[1,2,3,4,5,6,0];const tm=(KTIME[x.moment]||"09:00").split(":");
   let d=new Date();for(let i=0;i<7;i++){const t=new Date();t.setDate(t.getDate()+i);if(days.includes(t.getDay())){d=t;break;}}
   d.setHours(+tm[0],+tm[1],0,0);const e=new Date(d.getTime()+900000),stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
@@ -3986,7 +4012,13 @@ function stampText(x){if(!x)return "Aucune pour l’instant.";return fmt(x.date)
 const LC={cats:["Nouvelle catégorie","Ajouter une catégorie"],tools:["Nouvel outil","Ajouter un outil"],domains:["Nouveau domaine","Ajouter un domaine"]};
 function listChips(kind){const lab=LC[kind]||["Nouveau","Ajouter"];return `<div class="chips wrap">${state.lists[kind].map((x,i)=>`<span class="chip tag">${i?`<button data-act="listMove" data-id="${kind}|${i}" aria-label="Avancer ${esc(x)} d’une place">‹</button>`:""}${esc(x)}<button data-act="delListItem" data-id="${kind}|${i}" aria-label="Retirer ${esc(x)}">✕</button></span>`).join("")}</div>
   <div class="inline"><input id="add_${kind}" placeholder="${lab[0]}" aria-label="${lab[1]}"><button class="btn ghost" data-act="addListItem" data-id="${kind}">Ajouter</button></div>`;}
-function vParams(){return withToc(vParams0(),"params");}
+let pOrder=null;
+function vParams(){const t=document.createElement("template");t.innerHTML=vParams0()+v44Params();
+  const S=[...t.content.children].filter(e=>e.matches("section.block")),key=e=>e.id||((e.querySelector("h3")||{}).textContent||"").trim();
+  const U=state.ui.pUse||{};if(!pOrder)pOrder=S.map(key).sort((a,b)=>(U[b]||0)-(U[a]||0));
+  const box=document.createDocumentFragment();S.slice().sort((a,b)=>pOrder.indexOf(key(a))-pOrder.indexOf(key(b))).forEach(e=>box.appendChild(e));t.content.appendChild(box);
+  return withToc(t.innerHTML,"params");}
+document.addEventListener("click",e=>{if(cur!=="params"){pOrder=null;return;}const b=e.target.closest("#main section.block");if(!b||!e.target.closest("button,input,select,summary"))return;const k=b.id||((b.querySelector("h3")||{}).textContent||"").trim();state.ui.pUse=state.ui.pUse||{};state.ui.pUse[k]=(state.ui.pUse[k]||0)+1;save();},true);
 function vParams0(){
   const s=state.settings;
   return `<h2>⚙️ Paramètres</h2><p class="lead">Les réglages et la sauvegarde du carnet.</p>
@@ -4188,7 +4220,7 @@ let merged=false;
 let chronoAct=Date.now();
 function idleMs(){const m=state.settings.idleMin??30;return m>0?m*60000:Infinity;}
 function onAct(){const now=Date.now(),was=chronoAct;chronoAct=now;const c=state.chrono,I=idleMs();
-  if(c&&c.running&&c.start&&now-was>I&&c.lastSeen&&now-c.lastSeen>I){
+  if(c&&c.running&&c.start&&now-was>I&&c.lastSeen){
     if(isoOf(new Date(c.lastSeen))===isoOf(new Date(now))){const p=now-c.lastSeen;c.gap=(c.gap||0)+p;c.lastSeen=now;save();toast("⏸️ Chrono mis en pause pendant ton absence ("+fmtSec(Math.round(p/1000))+" non comptées). Il repart.",4500);}
     else{recordWork(c,c.start,c.lastSeen);startVisit();render();backLater("Bon retour ! La séance précédente est enregistrée. Nouvelle visite lancée.");}}}
 ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>window.addEventListener(ev,onAct,{passive:true,capture:true}));
@@ -4891,7 +4923,7 @@ const ACT={
   kineDel:id=>{const K=KIN(),x=K.ex.find(e=>e.id===id);if(!x||!confirm("Supprimer l’exercice « "+x.name+" » ?"))return;K.ex=K.ex.filter(e=>e.id!==id);save();render();toast("Exercice supprimé");},
   kineSave:id=>{const name=val("kiN");if(!name){toast("Écris le nom de l’exercice");const n=$("#kiN");if(n)n.focus();return;}
     const days=[...document.querySelectorAll("#kiD input:checked")].map(c=>+c.value);
-    const data={name,grp:selVal("kiG",true)||"Autre",days,moment:selVal("kiM",true),reps:val("kiR"),sets:val("kiS"),hold:val("kiH"),steps:val("kiC"),url:(()=>{let u=val("kiU");if(u&&!/^https?:\/\//i.test(u))u="https://"+u;return u;})(),photos:kinePhotos.slice(0,3),active:!!($("#kiA")||{}).checked};
+    const data={name,grp:selVal("kiG",true)||"Autre",days,moment:selVal("kiM",true),reps:val("kiR"),sets:val("kiS"),rest:val("kiP"),hold:val("kiH"),steps:val("kiC"),url:(()=>{let u=val("kiU");if(u&&!/^https?:\/\//i.test(u))u="https://"+u;return u;})(),photos:kinePhotos.slice(0,3),active:!!($("#kiA")||{}).checked};
     const K=KIN();let x=K.ex.find(e=>e.id===id);if(x)Object.assign(x,data);else{x=Object.assign({id:uid(),created:today()},data);K.ex.push(x);}
     kineGrp="Tous";santeView="kine";cur="sante";modalDirty=false;save();closeModal();render();flash("k-"+x.id);toast(days.length?"Enregistré. Les jours choisis, un rappel s’affichera à l’ouverture.":"Enregistré");},
   kinePhDel:i=>{kinePhotos.splice(+i,1);modalDirty=true;const p=$("#kiPrev");if(p)p.innerHTML=kinePrevHtml();},
@@ -4902,10 +4934,14 @@ const ACT={
     save();keepPos("k-"+id,render);toast(i>=0?"Retiré pour aujourd’hui":"Bravo, c’est fait ✓");},
   kineGrpInfo:g=>{const i=KIN().groups[g]||{};openModal(`<h2>${KGEMO(g)} ${esc(g)}</h2><label for="kgW">Nom de la kiné</label><input id="kgW" value="${esc(i.who||"")}"><label for="kgS">Début des séances</label><input id="kgS" type="date" value="${esc(i.start||"")}"><div class="actions"><button class="btn ghost" data-act="closeModal">Annuler</button><button class="btn" data-act="kineGrpSave" data-id="${esc(g)}">Enregistrer</button></div>`,"form");},
   kineGrpSave:g=>{KIN().groups[g]={who:val("kgW"),start:val("kgS")};modalDirty=false;save();closeModal();render();toast("Enregistré");},
-  kineTimer:id=>{const x=KIN().ex.find(e=>e.id===id);if(!x)return;kS={id,rep:0,set:1,hold:+x.hold||0,left:+x.hold||0,up:0,run:false,fin:false};openModal(kineTimerHtml(),"kine");kRefresh();clearInterval(kT);kT=setInterval(kTick,1000);},
-  kTGo:()=>{if(!kS)return;if(kS.fin){kS.fin=false;kS.rep=0;kS.set=1;}kS.run=!kS.run;kRefresh();},
+  kineTimer:id=>kStart(id),
+  kTSkip:()=>{if(kS)kNext();},
+  apaExEdit:id=>openModal(apaExForm(apaList().find(x=>x.id===id)),"form"),
+  apaExSave:id=>{const name=val("axN");if(!name){toast("Écris le nom de l’exercice");return;}let x=apaList().find(e=>e.id===id);if(!x){x={id:uid()};apaList().push(x);}Object.assign(x,{name,reps:val("axR"),sets:val("axS"),hold:val("axH"),rest:val("axP")});save();closeModal();render();},
+  apaExDel:id=>{if(!confirm("Supprimer cet exercice ?"))return;state.settings.apaEx=apaList().filter(x=>x.id!==id);save();closeModal();render();},
+  kTGo:()=>{if(!kS)return;if(kS.fin){kStart(kS.id);}kS.run=!kS.run;kRefresh();},
   kTRep:()=>{if(!kS)return;kAddRep();kRefresh();},
-  kTReset:()=>{if(!kS)return;Object.assign(kS,{rep:0,set:1,left:kS.hold,up:0,run:false,fin:false});kRefresh();},
+  kTReset:()=>{if(kS)kStart(kS.id);},
   kTEnd:()=>{if(!kS)return;const id=kS.id,K=KIN(),d=today();const l=K.done[d]||(K.done[d]=[]);if(!l.includes(id))l.push(id);kS=null;save();closeModal();render();setTimeout(()=>flash("k-"+id),60);toast("Bravo, c’est fait ✓");},
   kineIcs:id=>{const x=KIN().ex.find(e=>e.id===id);if(!x)return;downloadFile("kine-"+(x.name||"exercice").replace(/[^\wÀ-ÿ-]+/g,"_").slice(0,30)+".ics",kineIcsTxt(x),"text/calendar");toast("Fichier agenda téléchargé : il revient chaque semaine, les jours choisis. Ouvre-le pour l’ajouter.",4500);},
   goKine:()=>{cur="sante";santeView="kine";render();window.scrollTo(0,0);},
@@ -5045,6 +5081,10 @@ function v44Export(k){
   if(what==="journal"){
     data={dureeTotaleSecondes:total,totauxParNature:byNature(state.work).map(([nature,secondes])=>({nature,secondes})),seances:state.work.map(w=>({date:w.date,debut:w.start,fin:w.end,secondes:v44Sec(w),nature:w.cat,outil:w.tool,details:w.details}))};
     rows=[["Durée totale",fmtSec(total)],[],["Nature","Durée","Secondes"],...data.totauxParNature.map(x=>[x.nature,fmtSec(x.secondes),x.secondes]),[],["Date","Début","Fin","Secondes","Nature","Outil","Détails"],...data.seances.map(x=>Object.values(x))];
+  }else if(what==="bilan"){
+    const g={};state.work.forEach(w=>{const d=new Date(w.date+"T12:00:00");d.setDate(d.getDate()-(d.getDay()+6)%7);[["Semaine du",isoOf(d)],["Mois",w.date.slice(0,7)]].forEach(([t,p])=>(g[t+"|"+p]=g[t+"|"+p]||[]).push(w));});
+    data=Object.keys(g).sort().map(k=>{const [type,periode]=k.split("|"),L=g[k],nat=byNature(L);return {type,periode,totalSecondes:L.reduce((a,w)=>a+v44Sec(w),0),entretienSecondes:nat.filter(x=>/carnet|maintenance/i.test(x[0])).reduce((a,x)=>a+x[1],0),repartition:nat.map(([nature,secondes])=>({nature,secondes})),plusLongues:L.slice().sort((a,b)=>v44Sec(b)-v44Sec(a)).slice(0,5).map(w=>({tache:w.details||w.cat||w.tool,secondes:v44Sec(w)}))};});
+    rows=[["Type","Période","Rubrique","Nom","Secondes"],...data.flatMap(p=>[[p.type,p.periode,"Total","",p.totalSecondes],[p.type,p.periode,"Entretien","",p.entretienSecondes],...p.repartition.map(x=>[p.type,p.periode,"Nature",x.nature,x.secondes]),...p.plusLongues.map(x=>[p.type,p.periode,"Séance longue",x.tache,x.secondes])])];
   }else{
     const txt=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent;};
     data=HISTORY.map(v=>({version:v.v,date:v.d,nouveautes:v.n.map(txt)}));
@@ -5077,12 +5117,12 @@ function v44Params(){const m=state.settings.idleMin??30,std=[0,1,5,10,15,30,60],
   <label for="v44idle">Pause automatique après</label><select id="v44idle">${std.map(x=>`<option value="${x}" ${x===m?"selected":""}>${x?x+" min":"Jamais"}</option>`).join("")}<option value="autre" ${other?"selected":""}>Autre…</option></select>
   <input id="v44idleO" type="number" min="1" inputmode="numeric" placeholder="Nombre de minutes" value="${other?m:""}" ${other?"":"hidden"}>
   <div class="actions"><button class="btn" data-act="v44bilan">📊 Bilan de mon rythme</button></div>
-  <div class="actions">${["journal-csv","journal-json","versions-csv","versions-json"].map(k=>{const [w,f]=k.split("-");return `<button class="btn ghost" data-act="v44exp" data-id="${k}">${w==="journal"?"Journal":"Versions"} en ${f.toUpperCase()}</button>`;}).join("")}</div>
-  <h4>📖 Mode d’emploi</h4>${help("v44h1","Nature automatique","Le carnet coche la nature selon la partie où tu agis le plus. Si tu la changes, ton choix est gardé pour la séance.")}${help("v44h2","Pause automatique","Sans geste pendant la durée choisie, le temps ne compte plus. Il repart dès que tu touches le carnet.")}${help("v44h3","Export","CSV s’ouvre dans un tableur. JSON sert à un autre outil. Ce n’est pas une sauvegarde complète du carnet.")}</section>`;}
+  <div class="actions">${["journal-csv","journal-json","bilan-csv","bilan-json","versions-csv","versions-json"].map(k=>{const [w,f]=k.split("-");return `<button class="btn ghost" data-act="v44exp" data-id="${k}">${w[0].toUpperCase()+w.slice(1)} en ${f.toUpperCase()}</button>`;}).join("")}</div>
+  <span hidden>bilan vélocité statistiques stats rythme durée de travail temps export csv json chrono</span><h4>📖 Mode d’emploi</h4>${help("v44h1","Nature automatique","Le carnet coche la nature selon la partie où tu agis le plus. Si tu la changes, ton choix est gardé pour la séance.")}${help("v44h2","Pause automatique","Sans geste pendant la durée choisie, le temps ne compte plus. Il repart dès que tu touches le carnet.")}${help("v44h3","Export","CSV s’ouvre dans un tableur. JSON sert à un autre outil. Ce n’est pas une sauvegarde complète du carnet.")}</section>`;}
 Object.assign(ACT,{v44exp:k=>v44Export(k),v44bilan:()=>{bOff=0;bilanModal();},v44mode:m=>{bMode=m;bOff=0;bilanModal();},v44move:n=>{bOff=Math.min(0,bOff+Number(n));bilanModal();}});
 document.addEventListener("change",e=>{const t=e.target;if(t.id!=="v44idle"&&t.id!=="v44idleO")return;const o=$("#v44idleO");
   if(t.value==="autre"){o.hidden=false;o.focus();return;}const n=Number(t.value);if(t.value===""||n<0)return;if(t.id==="v44idle")o.hidden=true;state.settings.idleMin=n;chronoAct=Date.now();save();toast("Réglage enregistré ✓");});
-{const p=VIEWS.params,j=VIEWS.journal;VIEWS.params=()=>p()+v44Params();VIEWS.journal=()=>`<div class="bar"><button class="btn" id="v44btn" data-act="v44bilan">📊 Bilan de mon rythme</button></div>`+j();}
+{const j=VIEWS.journal,a=VIEWS.q_apa;VIEWS.q_apa=()=>a()+apaExSec();VIEWS.journal=()=>`<div class="bar"><button class="btn" id="v44btn" data-act="v44bilan">📊 Bilan de mon rythme</button></div>`+j();}
 
 
 /* ---------- écouteurs ---------- */
@@ -5417,7 +5457,8 @@ const SET_DEST=[
  {id:"pBar",t:"☰ Barre des onglets",kw:"barre onglets tabs"},
  {id:"pOrder",t:"Ordre et nom des onglets",kw:"onglet onglets ordre renommer cacher déplacer deplacer nom"},
  {id:"pLists",t:"Mes listes",kw:"listes catégories categories outils domaines"},
- {id:"pVer",t:"Version",kw:"version numéro numero mise à jour"},
+ {id:"v44box",t:"Chrono, bilan et export",kw:"bilan vélocité velocite statistiques stats rythme durée de travail temps export csv json chrono pause"},
+  {id:"pVer",t:"Version",kw:"version numéro numero mise à jour"},
  {id:"pWipe",t:"Tout effacer",kw:"effacer supprimer vider réinitialiser reinitialiser zéro zero"}];
 
 /* enseigne, prix, logo */
