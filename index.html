@@ -480,13 +480,25 @@ button[hidden]{display:none!important}
 .cp-more>*{margin-top:6px}
 .cp-acts{display:flex;flex-direction:column;gap:8px}
 .cp-acts .btn{text-align:left;width:100%}
+/* ---------- V42 ---------- */
+#goBar{padding:6px 16px}
+#goBar .bar{display:flex;gap:8px;flex-wrap:wrap}
+.acc-sec>h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acc-sec .accT{margin-left:auto}
+.acc-sec.folded>*:not(h3){display:none!important}
+.sugbox{margin:8px 0}
+.sugcard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.sugcard .grow{flex:1 1 8em;min-width:8em}
+.sugpic{font-size:1.6rem;line-height:1}
+.sugpic .qpic{display:block;width:40px;height:40px;object-fit:cover;border-radius:8px}
+.sugpic .qpic-e{font-size:1.8rem}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
     <div class="logo"><img src="data:image/png;base64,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" alt="Logo du Carnet Pilote"></div>
-    <div><h1>Carnet Pilote <button type="button" class="vpill noread" id="verPill" data-act="verPill" title="Voir l’historique des versions">V41</button></h1><span class="today" id="today"></span></div>
+    <div><h1>Carnet Pilote <button type="button" class="vpill noread" id="verPill" data-act="verPill" title="Voir l’historique des versions">V42</button></h1><span class="today" id="today"></span></div>
     <button class="asstBtn" id="asstBtn" data-act="asstOpen" aria-label="Mon assistant" title="Mon assistant"></button>
     <button class="btn ghost" id="syncBtn" data-act="syncGo" aria-label="Synchroniser" hidden>☁️</button>
     <button class="btn ghost" id="lockNowBtn" data-act="lockNow" aria-label="Verrouiller" hidden>🔒<span class="lbl"> Verrouiller</span></button>
@@ -542,7 +554,7 @@ button[hidden]{display:none!important}
 
 <script>
 "use strict";
-const VERSION="V41",VERSION_DATE="20/12/2026",FILE_NAME="carnet_pilote_v41.html";
+const VERSION="V42",VERSION_DATE="21/12/2026",FILE_NAME="carnet_pilote_v42.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -730,9 +742,19 @@ const TIPS=[
   {e:"⏰",t:"Un RDV daté ? Touche ⏰ : Claude programme l’alarme sur ton téléphone, avec une étiquette courte."},
   {e:"📖",t:"Un texte long t’attend ? Déplie l’accordéon seulement quand tu en as besoin, ou touche 🔊 pour l’écouter au lieu de le lire."},
   {e:"📂",t:"Une fiche affiche seulement l’essentiel ? Touche 📂 ou son nom : la fiche détaillée montre tout, avec tous les boutons."},
-  {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."}
+  {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."},
+  {e:"📍",t:"L’Accueil est long ? « 📍 Aller à… », en haut, t’emmène directement à la bonne partie. ▾ à droite d’un titre la replie."}
 ];
-const TESTS={V41:[
+const TESTS={V42:[
+  {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"À la première ouverture, l’historique de la V42 s’affiche une fois. Lis-le, puis ferme-le."},
+  {k:"Bouton Aller à…",go:{tab:"accueil",sel:"#goBar"},t:"En haut de l’Accueil, touche « 📍 Aller à… ». Une liste de parties s’ouvre. Touche « 💡 Boîte à idées » : la page s’y rend toute seule, le titre bien visible. Le bouton reste en haut quand tu descends."},
+  {k:"Parties repliables",go:{tab:"accueil",sel:"#ideasBlock"},t:"Touche ▾ à droite du titre d’une partie : elle se replie. Touche ▸ : elle se déplie. Ferme le carnet puis rouvre-le : la partie est restée comme tu l’as laissée. Dans « 📍 Aller à… », « Tout replier » et « Tout déplier » marchent aussi."},
+  {k:"Ordre des parties",go:{tab:"params",sel:"#pGoOrder"},t:"Dans Paramètres, « 📍 Ordre des parties de l’Accueil » : choisis « Mon ordre », change l’ordre avec ↑ ↓, puis ouvre « 📍 Aller à… » : la liste suit ton ordre. Avec « Les plus utilisées d’abord », la liste s’adapte à tes choix."},
+  {k:"Aliment proche (fiche)",go:{part:"alim",fn:"newAlim"},t:"Dans « Ajouter un aliment », tape un nom approché d’un aliment qui existe, avec une faute : « oeuff », « ouef »… Le carnet te propose la fiche avec son image. Touche « 📂 Fiche » pour l’ouvrir au lieu de créer un doublon."},
+  {k:"Aliment proche (grille)",go:{fn:"ghDej"},t:"Dans la grille des repas, touche une case, puis « ➕ Autre… » et tape un nom approché (« oeuff »). Les aliments qui ressemblent s’affichent avec leur image. Touche « ✔ Choisir » : il se met dans la case, sans doublon."},
+  {k:"Y aller au bon endroit",go:{part:"alim",sel:"[data-act=\"mange\"]"},t:"Touche « ➜ Y aller » : tu dois arriver en haut de la partie Alimentation, sur le bouton « Qu’est-ce que je mange ? ». Si ce n’est pas le bon endroit, mets ✗ et dis-moi où tu as atterri."},
+  {k:"Fiche de test",go:{tab:"accueil",fn:"testSum"},t:"Pour finir : touche « Résumé », vérifie tes remarques, puis « 📋 Copier mes remarques »."},
+],V41:[
   {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"À la première ouverture, l’historique de la V41 s’affiche une fois. Lis-le, puis ferme-le."},
   {k:"Fiche aliment lisible",go:{fn:"alimOpen"},t:"Dans Alimentation, chaque aliment montre son nom sur toute la largeur, avec seulement 🔊 et 📂. Touche 📂 (ou le nom) : la fiche détaillée montre tout, avec tous les boutons."},
   {k:"Boîte à idées lisible",go:{tab:"accueil"},t:"Dans la Boîte à idées, le nom de l’idée s’écrit à l’horizontale, sur toute la largeur. Touche 📂 : la fiche détaillée."},
@@ -966,6 +988,14 @@ const TESTS={V41:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V42",d:"21/12/2026",n:[
+    "📍 <b>Aller à…</b> : un bouton en haut de l’Accueil ouvre la liste des parties (Boîte à idées, Reprendre ici, priorités…). Tu touches : la page descend toute seule au bon endroit, titre visible. Le bouton reste en haut quand tu descends.",
+    "▾ <b>Parties repliables</b> : touche ▾ à droite d’un titre pour replier une partie de l’Accueil, ▸ pour la déplier. Le carnet retient ce que tu as laissé ouvert ou fermé. « Tout replier » et « Tout déplier » dans la liste.",
+    "⚙️ <b>Ordre des parties</b> : dans Paramètres, tu choisis « Les plus utilisées d’abord » (le carnet compte tes choix) ou « Mon ordre » avec ↑ ↓.",
+    "🔎 <b>Aliment déjà connu, même approximatif</b> : en ajoutant un aliment (fiche, grille des repas, liste, vêtement), le carnet te propose ceux qui ressemblent (« oeuff », « ouef » trouvent « Oeufs »), avec leur image et leur fiche. Plus de doublon.",
+    "➜ <b>« Y aller » plus précis</b> : chaque étape du test t’emmène en haut de la bonne partie (ou ouvre la bonne fenêtre), pour toutes les versions.",
+    "🛠️ Correction : dans la grille des repas, un aliment nouveau rouvre bien sa fiche à compléter.",
+  ]},
   {v:"V41",d:"20/12/2026",n:[
     "📂 <b>Fiches plus lisibles</b> : sur la fiche visible, le nom de l’aliment (ou de l’idée) prend toute la largeur, avec seulement 2 boutons. Touche 📂 ou le nom : la <b>fiche détaillée</b> montre tous les détails et tous les boutons (modifier, supprimer, lien, note, image). Fini le texte écrit à la verticale.",
     "🖼️ <b>Une image, une seule fois</b> : un emoji ou une image mis depuis la grille, la fiche ou la liste Alimentation est le même partout, et il apparaît aussi devant le résultat de la recherche (« œuf » trouve « Oeufs »). Toutes les fiches détaillées peuvent avoir un emoji à la place d’une photo.",
@@ -3651,6 +3681,12 @@ FICHE VISIBLE MINIMALE : sur la fiche visible, seulement le nom sur toute la lar
 
 EMOJI À LA PLACE D’UNE PHOTO : éviter les photos lourdes. Dans toute fiche détaillée de tous les carnets : pouvoir coller un emoji (clavier du téléphone) à la place d’une photo, et si possible insérer une image réduite. Une seule saisie, valable partout (grille, fiche, liste, recherche).
 
+BOUTON « Y ALLER » PRÉCIS : chaque étape de la fiche de test amène exactement à l’endroit du test : bonne page, haut de la bonne partie visible sous l’en-tête (ou bonne fenêtre ouverte). Ne jamais laisser en haut de page.
+
+SUGGESTIONS APPROXIMATIVES : quand on ajoute un élément (aliment, vêtement…) et qu’un élément proche existe déjà, même avec une faute ou un pluriel, le proposer avec son image et sa fiche pour éviter les doublons.
+
+ACCUEIL ET LONGUES PAGES : un bouton « 📍 Aller à… » ouvre la liste des parties, ordre réglable dans Paramètres, et les parties sont repliables.
+
 EN LIGNE ET APPLICATION MOBILE : prévoir dès le départ que le carnet sera mis en ligne sur GitHub Pages et installé comme une application. Donc : un fichier index.html (en plus du fichier avec la version d’abord, à garder sur le Drive), les lignes du manifest.json et du Service Worker (sw.js) dans le fichier, et des icônes à partir du logo. Rien de personnel ni de médical écrit dans le fichier, car il est public : mes données restent dans le téléphone et dans le .json.`;
 const MAIL_PROMPT=`Ajoute à ce carnet la réception du courrier envoyé par mon Carnet Pilote. Les deux carnets sont en ligne sur le même site (carnet-personnalise.github.io).
 - Adresse de réception de ce carnet : « [ADRESSE] » (je la trouve dans le Carnet Pilote, onglet 🔗 Mes carnets).
@@ -5881,19 +5917,7 @@ searchHits=function(q){const H=_searchHits41(q),n=norm(q||"");
   if(n.split(/\s+/).some(w=>w.length>2&&words.indexOf(w)>=0)&&!H.some(h=>h.fn==="gridHub"))H.unshift({fn:"gridHub",title:"🧩 Mes grilles magiques",sub:gridName("vet")+", "+gridName("repas")+", repas rapides"});
   return H;};
 
-/* un aliment qui existe déjà est proposé */
-function rpSuggest(){const inp=document.getElementById("rpO");if(!inp||!rpCase)return;
-  let box=document.getElementById("rpSug");if(!box){box=document.createElement("div");box.id="rpSug";box.className="chips wrap";box.style.marginTop="8px";inp.closest(".inline").after(box);}
-  const f=normFood(inp.value);if(f.length<2){box.innerHTML="";return;}
-  const L=rpGet().lists[rpCase.k].filter(x=>normFood(x.n).indexOf(f)>=0).slice(0,6);
-  box.innerHTML=L.length?`<span class="hint" style="flex:1 0 100%;margin:0">Déjà dans ta liste, touche pour le choisir :</span>`+L.map(x=>`<button class="chip" data-act="repasSet" data-id="${x.id}">${esc(x.n)}</button>`).join(""):"";}
-function alimSuggest(){const inp=document.getElementById("lName2");if(!inp)return;
-  const sv=document.querySelector("#sheet [data-act=\"saveAlim\"]"),selfId=sv?sv.dataset.id:"";
-  let box=document.getElementById("alExist");if(!box){box=document.createElement("div");box.id="alExist";box.className="hint";inp.after(box);}
-  const f=normFood(inp.value);if(f.length<2){box.innerHTML="";return;}
-  const L=state.q.alim.filter(x=>x.id!==selfId&&normFood(x.name)===f);
-  box.innerHTML=L.length?`⚠️ Cet aliment existe déjà : `+L.map(x=>`<button type="button" class="btn ghost" data-act="editAlim" data-id="${x.id}">✏️ Ouvrir « ${esc(x.name)} »</button>`).join(" "):"";}
-document.addEventListener("input",e=>{const t=e.target;if(!t)return;if(t.id==="rpO")rpSuggest();else if(t.id==="lName2")alimSuggest();});
+
 
 Object.assign(ACT,{
   cpOpen:id=>{const r=document.getElementById(id);if(!r)return;const g=r.querySelector(".grow"),t=g&&g.querySelector(".cpt"),m=g&&g.querySelector(".cpm");if(!t)return;
@@ -5907,9 +5931,129 @@ Object.assign(ACT,{
   ghFood:()=>gridHub("food"),
   ghVet:()=>{closeModal();ACT.vgOpen();},
   ghDej:()=>{rpMeal="dej";repasGrille("dej");},
-  ghDin:()=>{rpMeal="din";repasGrille("din");},
-  repasAdd:()=>{const v=val("rpO");if(!v||!rpCase)return;const R=rpGet(),L=R.lists[rpCase.k];let it=L.find(x=>normFood(x.n)===normFood(v));
-    if(!it){it={id:rpId(),n:v,rare:false};L.push(it);}R.meals[rpMeal].cases[rpCase.k][rpCase.n]=it.id;rpSave();repasGrille();}
+  ghDin:()=>{rpMeal="din";repasGrille("din");}
+});
+
+
+/* ---------- V42 : suggestions même approximatives, « Y aller » précis, « Aller à… » et parties repliables ---------- */
+function dl(a,b){const al=a.length,bl=b.length;if(!al)return bl;if(!bl)return al;const d=[];for(let i=0;i<=al;i++)d[i]=[i];for(let j=1;j<=bl;j++)d[0][j]=j;
+  for(let i=1;i<=al;i++)for(let j=1;j<=bl;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}
+  return d[al][bl];}
+function near(a,b){if(a===b)return true;const m=Math.min(a.length,b.length);if(m<3)return false;
+  const x=a.replace(/(.)\1+/g,"$1"),y=b.replace(/(.)\1+/g,"$1");if(x===y)return true;
+  if(m>=4&&(a.indexOf(b)===0||b.indexOf(a)===0))return true;
+  return dl(x,y)<=(Math.max(a.length,b.length)>=7?2:1);}
+function foodScore(q,name){const f=normFood(q),n=normFood(name);if(f.length<2||!n)return 0;
+  if(f===n)return 4;
+  if(f.length>=3&&(n.indexOf(f)>=0||(n.length>=3&&f.indexOf(n)>=0)))return 3;
+  if(f.length===2&&n.indexOf(f)===0)return 2;
+  const qt=f.split(" "),nt=n.split(" ");
+  if(qt.every(t=>t.length>=3?nt.some(w=>near(t,w)):nt.some(w=>w.indexOf(t)===0)))return 2;
+  return 0;}
+function foodCands(q,exclAlimId){
+  const R=rpGet(),out=[],seenAl=new Set(),seenNm=new Set();
+  state.q.alim.forEach(a=>{if(a.id===exclAlimId)return;const s=foodScore(q,a.name);if(!s)return;
+    let rp=null;Object.keys(R.lists).forEach(k=>R.lists[k].forEach(it=>{if(!rp&&it.aid===a.id)rp={k,it};}));
+    out.push({s,name:a.name,alimId:a.id,rp,key:alimPicKey(a),info:[a.use,a.where?"📍 "+a.where:""].filter(Boolean).join(" · ")});seenAl.add(a.id);seenNm.add(normFood(a.name));});
+  Object.keys(R.lists).forEach(k=>R.lists[k].forEach(it=>{if(it.aid&&seenAl.has(it.aid))return;if(seenNm.has(normFood(it.n)))return;
+    const s=foodScore(q,it.n);if(!s)return;seenNm.add(normFood(it.n));out.push({s,name:it.n,alimId:"",rp:{k,it},key:"rp:"+it.id,info:it.w?"📍 "+it.w:""});}));
+  out.sort((a,b)=>b.s-a.s||a.name.localeCompare(b.name));return out.slice(0,5);}
+function vetCands(q,selfId){return state.q.vet.filter(x=>x.id!==selfId).map(x=>({s:foodScore(q,x.name),name:x.name,vetId:x.id,key:"vet:"+x.id,info:[x.kind,x.use].filter(Boolean).join(" · ")})).filter(c=>c.s).sort((a,b)=>b.s-a.s).slice(0,5);}
+let sugList=[],sugMode="",rpOkAsk="";
+function sugShow(inp,boxId,list,mode,dflt){
+  let box=document.getElementById(boxId);if(!box){box=document.createElement("div");box.id=boxId;box.className="sugbox noread";const w=inp.closest(".inline")||inp;w.after(box);}
+  sugList=list;sugMode=mode;
+  box.innerHTML=list.length?`<p class="hint" style="margin:0 0 6px">${mode==="grid"?"Ça existe déjà : touche pour le choisir.":"Ça ressemble à ce qui existe déjà :"}</p>`+list.map((c,i)=>`<div class="sugcard"><span class="sugpic">${qPicHtml(c.key)||dflt}</span><div class="grow"><b>${esc(c.name)}</b>${c.info?`<div class="meta">${esc(c.info)}</div>`:""}</div><button type="button" class="btn ghost" data-act="sugOpen" data-id="${i}">📂 Fiche</button>${mode==="grid"?`<button type="button" class="btn" data-act="sugPick" data-id="${i}">✔ Choisir</button>`:""}</div>`).join(""):"";}
+function rpSuggest(){const inp=document.getElementById("rpO");if(!inp||!rpCase)return;const v=inp.value;sugShow(inp,"rpSug",v.trim().length>=2?foodCands(v):[],"grid","🍽️");}
+function alimSuggest(){const inp=document.getElementById("lName2");if(!inp)return;const sv=document.querySelector("#sheet [data-act=\"saveAlim\"]"),self=sv?sv.dataset.id:"";const v=inp.value;sugShow(inp,"alExist",v.trim().length>=2?foodCands(v,self):[],"form","🍽️");}
+function rpNewSuggest(){const inp=document.getElementById("rpNew");if(!inp)return;const v=inp.value;sugShow(inp,"rpSug2",v.trim().length>=2?foodCands(v):[],"form","🍽️");}
+function vetSuggest(){const inp=document.getElementById("vName");if(!inp)return;const sv=document.querySelector("#sheet [data-act^=\"saveVet\"]"),self=sv?sv.dataset.id:"";const v=inp.value;sugShow(inp,"vtExist",v.trim().length>=2?vetCands(v,self):[],"form","👗");}
+document.addEventListener("input",e=>{const t=e.target;if(!t||!t.id)return;if(t.id==="rpO"){rpOkAsk="";rpSuggest();}else if(t.id==="lName2")alimSuggest();else if(t.id==="rpNew"){rpOkAsk="";rpNewSuggest();}else if(t.id==="vName")vetSuggest();});
+
+/* précision du bouton « Y aller » : bonne page, bonne partie, haut de la partie visible */
+(function(){const _s=scrollToEl;scrollToEl=function(el){if(!el)return;const go=()=>{if(!el.isConnected)return;const h=document.querySelector("header"),gb=document.getElementById("goBar"),off=(h?Math.max(0,h.getBoundingClientRect().bottom):0)+(gb?gb.offsetHeight:0)+10;
+  const y=window.scrollY+el.getBoundingClientRect().top-off;window.scrollTo({top:Math.max(0,Math.round(y)),behavior:"auto"});};
+  go();requestAnimationFrame(go);setTimeout(go,200);setTimeout(go,550);};})();
+function landOn(el){if(!el)return false;let dd=el.closest("details");while(dd){dd.open=true;dd=dd.parentElement?dd.parentElement.closest("details"):null;}
+  const f=el.closest(".acc-sec.folded");if(f)f.classList.remove("folded");scrollToEl(el);el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");return true;}
+
+/* « Aller à… » : parties de l'Accueil */
+const GO_SECS=[["ideas","💡 Boîte à idées"],["rep","🔖 Reprendre ici"],["day","📌 Rappels du jour"],["mode","🌤️ Comment ça va"],["prio","⭐ Mes 3 priorités"],["dates","📅 Prochaines dates"]];
+const GO_FOLD=["day","ideas","rep","prio","dates"];
+function goCfg(){const S=state.settings;if(S.goMode!=="mine")S.goMode="use";if(!S.goUse)S.goUse={};
+  const keys=GO_SECS.map(x=>x[0]);let o=(S.goOrder||[]).filter(k=>keys.includes(k));keys.forEach(k=>{if(!o.includes(k))o.push(k);});S.goOrder=o;if(!state.ui)state.ui={};if(!state.ui.accFold)state.ui.accFold={};return S;}
+function goOrdered(){const S=goCfg();if(S.goMode==="mine")return S.goOrder.slice();const base=GO_SECS.map(x=>x[0]);return base.slice().sort((a,b)=>((S.goUse[b]||0)-(S.goUse[a]||0))||(base.indexOf(a)-base.indexOf(b)));}
+const goLabel=k=>(GO_SECS.find(x=>x[0]===k)||[k,k])[1];
+function accEls(){const m=document.getElementById("main"),E={};if(!m)return E;const h3s=Array.from(m.querySelectorAll("h3")),by=t=>h3s.find(x=>x.textContent.trim().indexOf(t)===0);
+  E.day=document.getElementById("dayCard");
+  const hm=by("Comment ça va");if(hm){hm.id=hm.id||"accMode";E.mode=hm;}
+  E.ideas=document.getElementById("ideasBlock");
+  const ri=document.getElementById("repIn"),rs=ri&&ri.closest("section");if(rs){rs.id=rs.id||"accRep";E.rep=rs;}
+  const hp=by("⭐ Mes 3 priorités"),ps=hp&&hp.closest("section");if(ps){ps.id=ps.id||"accPrio";E.prio=ps;}
+  const hd=by("Prochaines dates"),ds=hd&&hd.closest("section");if(ds){ds.id=ds.id||"accDates";E.dates=ds;}
+  return E;}
+function accDecorate(){
+  if(cur!=="accueil")return;const m=document.getElementById("main");if(!m)return;goCfg();const E=accEls(),F=state.ui.accFold;
+  GO_FOLD.forEach(k=>{const sec=E[k];if(!sec||sec.dataset.acc)return;sec.dataset.acc=k;sec.classList.add("acc-sec");const h=sec.querySelector("h3");if(!h)return;
+    const b=document.createElement("button");b.type="button";b.className="icon noread accT";b.dataset.act="accToggle";b.dataset.id=k;b.setAttribute("aria-label","Plier ou déplier cette partie");b.textContent=F[k]?"▸":"▾";h.appendChild(b);
+    if(F[k])sec.classList.add("folded");});
+  if(!document.getElementById("goBar")){const d=document.createElement("div");d.className="stick noread";d.id="goBar";
+    d.innerHTML=`<div class="bar" style="margin:0"><button type="button" class="btn" data-act="goMenu">📍 Aller à…</button></div>`;
+    const gh=document.getElementById("ghBtn");if(gh){const hb=gh.closest(".bar");d.firstChild.appendChild(gh);if(hb&&hb!==d.firstChild&&!hb.children.length)hb.remove();}
+    m.insertBefore(d,m.firstChild);}}
+function goParams(){if(cur!=="params")return;const o=document.getElementById("pOrder");if(!o)return;const old=document.getElementById("pGoOrder");if(old)old.remove();
+  const S=goCfg(),ord=S.goMode==="mine"?S.goOrder:goOrdered();
+  const sec=document.createElement("section");sec.className="block";sec.id="pGoOrder";
+  sec.innerHTML=`<h3>📍 Ordre des parties de l’Accueil</h3><p class="meta">C’est l’ordre de la liste « 📍 Aller à… », en haut de l’Accueil.</p>
+  <div class="seg" role="group" aria-label="Ordre des parties">${[["use","Les plus utilisées d’abord"],["mine","Mon ordre"]].map(([k,l])=>`<button class="${S.goMode===k?"on":""}" data-act="goMode" data-id="${k}" aria-pressed="${S.goMode===k}">${l}</button>`).join("")}</div>
+  ${ord.map((k,i)=>`<div class="row"><div class="grow">${esc(goLabel(k))}${(S.goUse[k]||0)?`<div class="meta">${S.goUse[k]} fois</div>`:""}</div>${S.goMode==="mine"?`<button class="icon" data-act="goUp" data-id="${i}" aria-label="Monter" ${i===0?"disabled":""}>↑</button><button class="icon" data-act="goDown" data-id="${i}" aria-label="Descendre" ${i===ord.length-1?"disabled":""}>↓</button>`:""}</div>`).join("")}
+  ${S.goMode==="use"?`<p class="hint">Le carnet compte tes choix : la partie que tu choisis le plus monte en haut toute seule. Choisis « Mon ordre » pour les ranger avec ↑ ↓.</p>`:""}
+  <div class="bar" style="margin:10px 0 0"><button class="btn ghost" data-act="goUseReset">Remettre à zéro les comptes</button></div>`;
+  o.after(sec);}
+const _dd42=driveDecorate;
+driveDecorate=function(){_dd42();try{accDecorate();}catch(e){}try{goParams();}catch(e){}};
+
+Object.assign(ACT,{
+  goMenu:()=>{const E=accEls(),ord=goOrdered().filter(k=>E[k]);
+    openModal(`<h2>📍 Aller à…</h2><p class="meta">Touche une partie : la page s’y rend toute seule.</p><div class="rp-col">${ord.map(k=>`<button class="btn rp-big" data-act="goTo" data-id="${k}">${esc(goLabel(k))}</button>`).join("")}</div>
+    <div class="bar" style="margin-top:14px"><button class="btn ghost" data-act="accAll" data-id="1">▸ Tout replier</button><button class="btn ghost" data-act="accAll" data-id="0">▾ Tout déplier</button></div>
+    <div class="actions"><button class="btn ghost" data-act="goSet">⚙️ Régler l’ordre</button><button class="btn" data-act="closeModal">Fermer</button></div>`,"sors");},
+  goTo:k=>{const S=goCfg();S.goUse[k]=(S.goUse[k]||0)+1;state.ui.accFold[k]=false;save();closeModal();const el=accEls()[k];if(el){const sec=el.classList&&el.classList.contains("acc-sec")?el:null;if(sec){sec.classList.remove("folded");const t=sec.querySelector(".accT");if(t)t.textContent="▾";}landOn(el);}},
+  goSet:()=>{closeModal();cur="params";useTab(cur);render();window.scrollTo(0,0);setTimeout(()=>landOn(document.getElementById("pGoOrder")),150);},
+  accToggle:k=>{goCfg();const F=state.ui.accFold;F[k]=!F[k];save();const el=accEls()[k];if(el){el.classList.toggle("folded",!!F[k]);const t=el.querySelector(".accT");if(t)t.textContent=F[k]?"▸":"▾";}},
+  accAll:v=>{goCfg();const F=state.ui.accFold,E=accEls();GO_FOLD.forEach(k=>{F[k]=v==="1";const el=E[k];if(el){el.classList.toggle("folded",v==="1");const t=el.querySelector(".accT");if(t)t.textContent=v==="1"?"▸":"▾";}});save();closeModal();window.scrollTo(0,0);},
+  goMode:k=>{const S=goCfg();S.goMode=k==="mine"?"mine":"use";if(S.goMode==="mine"&&!S.goOrdFrozen){S.goOrder=goOrdered();S.goOrdFrozen=true;}save();render();},
+  goUp:i=>{i=+i;const S=goCfg(),o=S.goOrder;if(i>0){[o[i-1],o[i]]=[o[i],o[i-1]];save();render();}},
+  goDown:i=>{i=+i;const S=goCfg(),o=S.goOrder;if(i<o.length-1){[o[i+1],o[i]]=[o[i],o[i+1]];save();render();}},
+  goUseReset:()=>{const S=goCfg();S.goUse={};save();render();toast("Comptes remis à zéro");},
+  sugOpen:i=>{const c=sugList[+i];if(!c)return;
+    if(c.vetId){ACT.editVet(c.vetId);return;}
+    if(sugMode==="grid"&&rpCase&&c.rp){const cs=rpCase;rpFicheOpen(c.rp.k,c.rp.it.id,()=>repasCase(cs.k+":"+cs.n));return;}
+    let id=c.alimId;if(!id&&c.rp){const a=alimEnsure(c.rp.it,c.rp.k);id=a&&a.id;}
+    if(id)ACT.editAlim(id);},
+  sugPick:i=>{const c=sugList[+i];if(!c||!rpCase)return;const R=rpGet(),L=R.lists[rpCase.k];
+    let it=(c.rp&&c.rp.k===rpCase.k)?c.rp.it:L.find(x=>normFood(x.n)===normFood(c.name));
+    if(!it){it={id:rpId(),n:c.name,rare:false};if(c.alimId)it.aid=c.alimId;L.push(it);}
+    R.meals[rpMeal].cases[rpCase.k][rpCase.n]=it.id;rpSave();repasGrille();},
+  repasAdd:()=>{const v=val("rpO");if(!v||!rpCase)return;const R=rpGet(),L=R.lists[rpCase.k];
+    let it=L.find(x=>normFood(x.n)===normFood(v)),isNew=false;
+    if(!it){const a=state.q.alim.find(x=>normFood(x.name)===normFood(v));if(a){it={id:rpId(),n:a.name,rare:false,aid:a.id};L.push(it);}}
+    if(!it){const nr=foodCands(v).filter(c=>c.s>=2);if(nr.length&&rpOkAsk!==normFood(v)){rpOkAsk=normFood(v);rpSuggest();toast("Un aliment ressemble : touche-le, ou touche OK encore pour créer « "+v+" »",4500);return;}
+      it={id:rpId(),n:v,rare:false};L.push(it);isNew=true;}
+    R.meals[rpMeal].cases[rpCase.k][rpCase.n]=it.id;rpSave();repasGrille();
+    if(isNew){const k=rpCase.k;toast("Complète la fiche de « "+v+" » (ou Annuler)");rpFicheEdit(k,it.id,()=>repasGrille(null,true));}},
+  repasLAdd:()=>{const v=val("rpNew");if(!v)return;const L=rpGet().lists[rpList];
+    if(L.some(x=>normFood(x.n)===normFood(v))){toast("Il est déjà dans la liste");return;}
+    const nr=foodCands(v).filter(c=>c.s>=2);if(nr.length&&rpOkAsk!==normFood(v)){rpOkAsk=normFood(v);rpNewSuggest();toast("Un aliment ressemble : ouvre sa fiche, ou touche Ajouter encore pour créer « "+v+" »",4500);return;}
+    const it={id:rpId(),n:v,rare:false},k=rpList;L.push(it);rpSave();repasListe(k,true);toast("Complète la fiche de « "+v+" » (ou Annuler)");rpFicheEdit(k,it.id,()=>repasListe(k,true));},
+  testYaller:i=>{testFlush();speakStop();const s=(TESTS[VERSION]||[])[+i];if(!s||!s.go)return;const g=s.go;modalDirty=false;closeModal();
+    if(g.filter)taskFilter=g.filter;
+    if(g.part){cur=qTab(g.part);qView=g.part;}else if(g.tab)cur=g.tab;
+    useTab(cur);save();render();window.scrollTo(0,0);
+    const land=()=>{const el=g.sel?document.querySelector(g.sel):(g.el?document.getElementById(g.el):null);if(el)landOn(el);else if(!g.fn)window.scrollTo({top:0,behavior:"auto"});};
+    setTimeout(()=>{if(g.fn&&ACT[g.fn])ACT[g.fn](g.arg);else land();if(g.fn&&g.sel)setTimeout(land,250);},150);
+    toast("🧪 Quand tu as fini, touche « Retour au test », en bas",5000);}
 });
 
 /* ---------- démarrage ---------- */
