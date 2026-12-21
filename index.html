@@ -554,7 +554,7 @@ button[hidden]{display:none!important}
 
 <script>
 "use strict";
-const VERSION="V43",VERSION_DATE="21/12/2026",FILE_NAME="carnet_pilote_v43.html";
+const VERSION="V44",VERSION_DATE="21/12/2026",FILE_NAME="carnet_pilote_v44.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -745,7 +745,13 @@ const TIPS=[
   {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."},
   {e:"📍",t:"L’Accueil est long ? « 📍 Aller à… », en haut, t’emmène directement à la bonne partie. ▾ à droite d’un titre la replie."}
 ];
-const TESTS={V43:[
+const TESTS={V44:[
+  {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"L’historique de la V44 s’affiche une fois à l’ouverture. Lis-le, puis ferme-le."},
+  {k:"Exporter",go:{tab:"params",sel:"#v44box"},t:"Touche « Journal en CSV » puis « Versions en JSON ». Deux fichiers doivent arriver dans tes téléchargements."},
+  {k:"Nature automatique",go:{tab:"sante",sel:"#fabChrono"},t:"Fais deux ou trois actions dans Santé, puis touche le chronomètre : « Santé » doit être cochée (si tu n’avais pas choisi toi-même)."},
+  {k:"Pause automatique",go:{tab:"params",sel:"#v44idle"},t:"Choisis 1 minute, ne touche à rien pendant 2 minutes, puis touche l’écran : un message annonce la pause. Remets ensuite ta durée."},
+  {k:"Bilan du rythme",go:{tab:"journal",sel:"#v44btn"},t:"Touche « Bilan de mon rythme », puis essaie Semaine, Mois et les flèches."},
+],V43:[
   {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"À la première ouverture, l’historique de la V43 s’affiche une fois. Lis-le, puis ferme-le."},
   {k:"Y aller › Qu’est-ce que je mange",go:{part:"alim",sel:"[data-act=\"mange\"]"},t:"Touche « ➜ Y aller » : le bouton « Qu’est-ce que je mange ? » doit être visible tout de suite, sans faire défiler avec le doigt."},
 ],V42:[
@@ -991,6 +997,12 @@ const TESTS={V43:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V44",d:"21/12/2026",n:[
+    "📤 <b>Export CSV ou JSON</b> du Journal de bord et de l’Historique des versions (Paramètres).",
+    "🏷️ <b>Nature du travail automatique</b> selon la partie utilisée, toujours modifiable, avec « Autre… ».",
+    "⏸️ <b>Pause automatique</b> du chronomètre quand tu ne fais plus rien (durée réglable).",
+    "📊 <b>Bilan de mon rythme</b> par semaine ou par mois (Journal de bord et Paramètres).",
+    "🧠 Règles pour tout nouveau carnet : 2 règles ajoutées (export des données, pause automatique réglable)."]},
   {v:"V43",d:"21/12/2026",n:[
     "🎯 <b>Y aller corrigé</b> : le bouton visé reste visible, il n’est plus caché en haut de l’écran."]},
   {v:"V42",d:"21/12/2026",n:[
@@ -1339,6 +1351,7 @@ function fixState(s){
   ["carCat","carType","carStep","carYN","carBrowser"].forEach(k=>{if(!Array.isArray(s.lists[k]))s.lists[k]=CAR_LISTS[k].slice();});
   if(!s.lists.carnetEmo.includes("🧭"))s.lists.carnetEmo.push("🧭");if(!s.lists.carnetEmo.includes("🧪"))s.lists.carnetEmo.push("🧪");
   if(typeof s.settings.carRules!=="string")s.settings.carRules=CAR_RULES_DEF;
+  if(!s.settings.rules44){s.settings.carRules+="\n• Export des données (suivi, historique des versions) en CSV ou JSON depuis les Paramètres.\n• Chronomètre : pause automatique en cas d’inactivité, durée réglable.";s.settings.rules44=true;}
   if(!s.seed30){CAR_SEED.forEach(d=>{let c=s.carnets.find(d.m);if(!c){c={id:uid(),name:d.name,emoji:d.emoji,url:"",note:"",kw:[],sec:[]};s.carnets.push(c);}
     Object.keys(d.f).forEach(k=>{const v=d.f[k];if(k==="extra"){if(!Array.isArray(c.extra)||!c.extra.length)c.extra=v.map(x=>Object.assign({},x));}else if(c[k]===undefined||c[k]===""||c[k]===null)c[k]=v;});});s.seed30=true;}
   s.carnets.forEach(c=>{if(!Array.isArray(c.extra))c.extra=[];});
@@ -4168,13 +4181,16 @@ function recordWork(c,start,end){
   state.work.push({id:uid(),date:isoOf(s),tool:c.tool||"",cat:c.cat||"",details:c.details||"",start:hm(s),end:hm(e),min,sec});
   sortWork(state);return sec;
 }
-const chronoMs=()=>Date.now()-state.chrono.start-(state.chrono.gap||0);
+const chronoMs=()=>{const c=state.chrono,n=Date.now();return (n-chronoAct>idleMs()&&c.lastSeen?c.lastSeen:n)-c.start-(c.gap||0);};
 function startVisit(){const n=Date.now();state.chrono={running:true,start:n,lastSeen:n,gap:0,tool:"Carnet Pilote",cat:"Visite",details:""};save();}
 let merged=false;
 /* V27 : le chronomètre s’arrête de compter après 30 minutes sans toucher le carnet (ex. ordinateur resté allumé pendant que tu travailles sur le téléphone) */
-const IDLE_MS=30*60000;let chronoAct=Date.now();
-function onAct(){const now=Date.now(),was=chronoAct;chronoAct=now;const c=state.chrono;
-  if(c&&c.running&&c.start&&now-was>IDLE_MS&&c.lastSeen&&now-c.lastSeen>IDLE_MS){recordWork(c,c.start,c.lastSeen);startVisit();render();backLater("Bon retour ! Le chronomètre s’était arrêté pendant ton absence. Nouvelle visite lancée.");}}
+let chronoAct=Date.now();
+function idleMs(){const m=state.settings.idleMin??30;return m>0?m*60000:Infinity;}
+function onAct(){const now=Date.now(),was=chronoAct;chronoAct=now;const c=state.chrono,I=idleMs();
+  if(c&&c.running&&c.start&&now-was>I&&c.lastSeen&&now-c.lastSeen>I){
+    if(isoOf(new Date(c.lastSeen))===isoOf(new Date(now))){const p=now-c.lastSeen;c.gap=(c.gap||0)+p;c.lastSeen=now;save();toast("⏸️ Chrono mis en pause pendant ton absence ("+fmtSec(Math.round(p/1000))+" non comptées). Il repart.",4500);}
+    else{recordWork(c,c.start,c.lastSeen);startVisit();render();backLater("Bon retour ! La séance précédente est enregistrée. Nouvelle visite lancée.");}}}
 ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>window.addEventListener(ev,onAct,{passive:true,capture:true}));
 function bootChrono(){
   const c=state.chrono,now=Date.now(),g=(state.settings.mergeGap||0)*60000;
@@ -4184,6 +4200,7 @@ function bootChrono(){
 }
 function chronoModal(){
   const c=state.chrono;
+  if(!c.running)c.cat=autoCat();
   const fields=`${selField("chTool","Outils","tools",c.tool)}${catChecks("chCat",c.cat)}
     <label for="chDet">Détails</label><textarea id="chDet" rows="2">${esc(c.details)}</textarea>`;
   if(c.running){
@@ -4198,7 +4215,7 @@ function chronoModal(){
 function syncChronoField(id){
   const key={chTool:"tool",chCat:"cat",chToolO:"tool",chCatO:"cat",chDet:"details"}[id];if(!key)return;
   const base=id.replace(/O$/,"");
-  state.chrono[key]=key==="details"?val("chDet"):key==="cat"?catVal("chCat",false):selVal(base,false);save();
+  if(key==="cat")state.chrono.manual=true;state.chrono[key]=key==="details"?val("chDet"):key==="cat"?catVal("chCat",false):selVal(base,false);save();
 }
 
 /* ---------- minuteur de pauses ---------- */
@@ -4290,7 +4307,7 @@ function updateFabs(){
 }
 function tick(){
   const p=state.pomo,now=Date.now();
-  if(state.chrono.running&&now-chronoAct<=IDLE_MS){state.chrono.lastSeen=now;if(++tickCount%10===0){tickSave=true;save();tickSave=false;}}
+  if(state.chrono.running&&now-chronoAct<=idleMs()){state.chrono.lastSeen=now;if(++tickCount%10===0){tickSave=true;save();tickSave=false;}}
   if(p.phase==="work"&&now>=p.end)startPause(true);
   else if(p.phase==="pause"&&now>=p.end)endPause();
   const cd=$("#chronoDisp");if(cd&&state.chrono.running)cd.textContent=hms(chronoMs());
@@ -4663,11 +4680,11 @@ const ACT={
   resetAll:()=>{if(!confirm("Tout effacer ? As-tu bien sauvegardé avant ?"))return;syncCfg.base=null;syncCfg.on=false;syncSave();state=fixState(null);startVisit();save();applyTheme();restoreFabs();cur="accueil";render();toast("Carnet remis à zéro");},
   addUrgent:()=>{const v=val("uIn");if(!v)return;state.urgent.unshift({id:uid(),text:v,date:today()});save();pinModal();updateFabs();},
   delUrgent:id=>{state.urgent=state.urgent.filter(u=>u.id!==id);save();pinModal();updateFabs();toast("Réglé ✓");},
-  chronoStart:()=>{const n=Date.now();state.chrono={running:true,start:n,lastSeen:n,gap:0,tool:selVal("chTool",true),cat:catVal("chCat",true),details:val("chDet")};save();chronoModal();updateFabs();},
+  chronoStart:()=>{const n=Date.now();state.chrono={running:true,start:n,lastSeen:n,gap:0,tool:selVal("chTool",true),cat:catVal("chCat",true),details:val("chDet")};state.chrono.manual=state.chrono.cat!==autoCat();save();chronoModal();updateFabs();},
   chronoStop:()=>{const c=state.chrono;const min=recordWork(c,c.start,Date.now());state.chrono={running:false,start:0,lastSeen:0,tool:"",cat:"",details:""};
     toast(min?fmtSec(min)+" ajoutées à la durée de travail":"Moins d’une minute : non enregistré");save();closeModal();render();},
   chronoNext:()=>{const c=state.chrono;const min=recordWork(c,c.start,Date.now());const n=Date.now();
-    state.chrono={running:true,start:n,lastSeen:n,tool:c.tool,cat:"",details:""};save();render();chronoModal();
+    state.chrono={running:true,start:n,lastSeen:n,tool:c.tool,cat:autoCat(),details:""};save();render();chronoModal();
     toast(min?fmtSec(min)+" enregistrées. Nouvelle séance lancée":"Nouvelle séance lancée");},
   pomoFresh:()=>{Object.assign(state.pomo,{skips:0,next:1});startWork(1);},
   pomoResume:()=>{const p=state.pomo;const c=p.phase==="pause"?(p.long?1:(p.cycle||0)+1):(p.next||1);p.skips=0;startWork(c);},
@@ -5014,6 +5031,59 @@ const ACT={
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(UPDATE_PROMPT).then(done,()=>{t.select();document.execCommand("copy");done();});
     else{t.select();document.execCommand("copy");done();}}
 };
+
+/* ===== V44 : nature automatique, export, bilan ===== */
+const TAB_CAT={sante:"Santé",q_apa:"Santé",quotidien:"Tâches quotidiennes",q_ast:"Tâches quotidiennes",q_alim:"Tâches quotidiennes",q_vet:"Tâches quotidiennes",q_beaute:"Tâches quotidiennes",q_pret:"Tâches quotidiennes",q_abo:"Démarches administratives",taches:"Rendez-vous",projets:"Projet personnel",loisirs:"Loisirs",carnets:"Amélioration du carnet",fichiers:"Alimentation du carnet",competences:"Candidatures",victoires:"Alimentation du carnet",aide:"Alimentation du carnet"};
+function autoCat(){const h=(state.chrono.running&&state.chrono.hits)||{},best=Object.keys(h).sort((a,b)=>h[b]-h[a])[0];return TAB_CAT[best||cur]||"Visite";}
+document.addEventListener("click",e=>{const c=state.chrono;if(!c.running||c.manual||!TAB_CAT[cur]||!e.target.closest("#main [data-act]"))return;c.hits=c.hits||{};c.hits[cur]=(c.hits[cur]||0)+1;c.cat=autoCat();save();});
+
+const v44Sec=w=>w.sec||(w.min||0)*60;
+function byNature(L){const o={};L.forEach(w=>{const k=splitCats(w.cat);(k.length?k:["Sans nature"]).forEach((x,_,a)=>o[x]=(o[x]||0)+v44Sec(w)/a.length);});return Object.entries(o).map(([n,v])=>[n,Math.round(v)]).sort((a,b)=>b[1]-a[1]);}
+const csvLine=r=>r.map(v=>{let t=String(v??"");if(/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}).join(";");
+function v44Export(k){
+  const [what,fmtX]=k.split("-"),total=state.work.reduce((a,w)=>a+v44Sec(w),0);let data,rows;
+  if(what==="journal"){
+    data={dureeTotaleSecondes:total,totauxParNature:byNature(state.work).map(([nature,secondes])=>({nature,secondes})),seances:state.work.map(w=>({date:w.date,debut:w.start,fin:w.end,secondes:v44Sec(w),nature:w.cat,outil:w.tool,details:w.details}))};
+    rows=[["Durée totale",fmtSec(total)],[],["Nature","Durée","Secondes"],...data.totauxParNature.map(x=>[x.nature,fmtSec(x.secondes),x.secondes]),[],["Date","Début","Fin","Secondes","Nature","Outil","Détails"],...data.seances.map(x=>Object.values(x))];
+  }else{
+    const txt=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent;};
+    data=HISTORY.map(v=>({version:v.v,date:v.d,nouveautes:v.n.map(txt)}));
+    rows=[["Version","Date","Nouveauté"],...data.flatMap(v=>v.nouveautes.map(n=>[v.version,v.date,n]))];
+  }
+  downloadFile("carnet_pilote_"+what+"_"+isoOf(new Date())+"."+fmtX,fmtX==="json"?JSON.stringify(data,null,2):"\ufeff"+rows.map(csvLine).join("\r\n"),fmtX==="json"?"application/json":"text/csv;charset=utf-8");
+  toast("Fichier "+fmtX.toUpperCase()+" téléchargé ✓");
+}
+let bMode="week",bOff=0;
+function bilanModal(){
+  const d=new Date();d.setHours(12,0,0,0);let a,b;
+  if(bMode==="week"){d.setDate(d.getDate()-(d.getDay()+6)%7+7*bOff);a=new Date(d);d.setDate(d.getDate()+6);b=d;}
+  else{a=new Date(d.getFullYear(),d.getMonth()+bOff,1,12);b=new Date(d.getFullYear(),d.getMonth()+bOff+1,0,12);}
+  let L=state.work.filter(w=>w.date>=isoOf(a)&&w.date<=isoOf(b));const ex=!state.work.length;
+  if(ex)L=[{cat:"Candidatures",details:"Exemple : lettre de motivation",sec:5400},{cat:"Amélioration du carnet",details:"Exemple : test du carnet",sec:2700},{cat:"Santé",details:"Exemple : exercices",sec:1200}];
+  const tot=L.reduce((t,w)=>t+v44Sec(w),0),maint=byNature(L).filter(([n])=>/carnet|maintenance/i.test(n)).reduce((t,x)=>t+x[1],0),pc=v=>tot?Math.round(v*100/tot):0;
+  const tasks={};L.forEach(w=>{const k=w.details||w.cat||w.tool||"Sans titre";tasks[k]=(tasks[k]||0)+v44Sec(w);});
+  openModal(`<h2>📊 Bilan de mon rythme</h2>
+  <div class="actions"><button class="btn ${bMode==="week"?"":"ghost"}" data-act="v44mode" data-id="week">Semaine</button><button class="btn ${bMode==="month"?"":"ghost"}" data-act="v44mode" data-id="month">Mois</button></div>
+  <div class="actions"><button class="btn ghost" data-act="v44move" data-id="-1">‹ Avant</button><button class="btn ghost" data-act="v44move" data-id="1" ${bOff<0?"":"disabled"}>Après ›</button></div>
+  <div id="v44bil"><p class="meta">Du ${fmt(isoOf(a))} au ${fmt(isoOf(b))}</p>${ex?`<p class="meta">👀 Exemple fictif : tes vraies séances le remplaceront.</p>`:""}
+  <p><b>Total : ${fmtSec(tot)}</b><br>🔧 Entretien des carnets : ${fmtSec(maint)} (${pc(maint)} %)</p>
+  <h3>Répartition de l’effort</h3>${byNature(L).map(([n,v])=>`<div>${esc(n)} : ${fmtSec(v)} (${pc(v)} %)<div style="height:8px;border-radius:4px;background:currentColor;opacity:.45;width:${pc(v)}%"></div></div>`).join("")||"<p>Aucune séance sur cette période.</p>"}
+  <h3>Tâches les plus longues</h3><ol>${Object.entries(tasks).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([n,v])=>`<li>${esc(n)} : ${fmtSec(v)}</li>`).join("")}</ol></div>
+  <div class="actions">${spkBtn("v44bil")}<button class="btn" data-act="closeModal">Fermer</button></div>`,"bilan");
+}
+function v44Params(){const m=state.settings.idleMin??30,std=[0,1,5,10,15,30,60],other=!std.includes(m);
+  const help=(id,t,x)=>`<details class="fold2"><summary>${t}</summary><div id="${id}"><p>${x}</p></div>${spkBtn(id)}</details>`;
+  return `<section class="block" id="v44box"><div class="phead"><h3>⏱ Chrono, bilan et export</h3></div>
+  <label for="v44idle">Pause automatique après</label><select id="v44idle">${std.map(x=>`<option value="${x}" ${x===m?"selected":""}>${x?x+" min":"Jamais"}</option>`).join("")}<option value="autre" ${other?"selected":""}>Autre…</option></select>
+  <input id="v44idleO" type="number" min="1" inputmode="numeric" placeholder="Nombre de minutes" value="${other?m:""}" ${other?"":"hidden"}>
+  <div class="actions"><button class="btn" data-act="v44bilan">📊 Bilan de mon rythme</button></div>
+  <div class="actions">${["journal-csv","journal-json","versions-csv","versions-json"].map(k=>{const [w,f]=k.split("-");return `<button class="btn ghost" data-act="v44exp" data-id="${k}">${w==="journal"?"Journal":"Versions"} en ${f.toUpperCase()}</button>`;}).join("")}</div>
+  <h4>📖 Mode d’emploi</h4>${help("v44h1","Nature automatique","Le carnet coche la nature selon la partie où tu agis le plus. Si tu la changes, ton choix est gardé pour la séance.")}${help("v44h2","Pause automatique","Sans geste pendant la durée choisie, le temps ne compte plus. Il repart dès que tu touches le carnet.")}${help("v44h3","Export","CSV s’ouvre dans un tableur. JSON sert à un autre outil. Ce n’est pas une sauvegarde complète du carnet.")}</section>`;}
+Object.assign(ACT,{v44exp:k=>v44Export(k),v44bilan:()=>{bOff=0;bilanModal();},v44mode:m=>{bMode=m;bOff=0;bilanModal();},v44move:n=>{bOff=Math.min(0,bOff+Number(n));bilanModal();}});
+document.addEventListener("change",e=>{const t=e.target;if(t.id!=="v44idle"&&t.id!=="v44idleO")return;const o=$("#v44idleO");
+  if(t.value==="autre"){o.hidden=false;o.focus();return;}const n=Number(t.value);if(t.value===""||n<0)return;if(t.id==="v44idle")o.hidden=true;state.settings.idleMin=n;chronoAct=Date.now();save();toast("Réglage enregistré ✓");});
+{const p=VIEWS.params,j=VIEWS.journal;VIEWS.params=()=>p()+v44Params();VIEWS.journal=()=>`<div class="bar"><button class="btn" id="v44btn" data-act="v44bilan">📊 Bilan de mon rythme</button></div>`+j();}
+
 
 /* ---------- écouteurs ---------- */
 /* ---------- V34 : repas, grille 3 par 3 (stockage et export à part) ---------- */
