@@ -495,6 +495,8 @@ button[hidden]{display:none!important}
 #kFab{background:#FFE11A!important;color:#111!important;border:2px solid #111!important;font-weight:700}
 :root[data-phase="haute"] #kFab{background:#C2187A!important;color:#fff!important;border-color:#fff!important}
 :root[data-phase="basse"] #kFab{background:#6B2FBF!important;color:#fff!important;border-color:#fff!important}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}body{background:#fff!important}#printArea{display:block!important;visibility:visible!important;position:static!important;padding:0}#printArea *{visibility:visible!important;color:#000!important;background:transparent!important;box-shadow:none!important}}
 </style>
 </head>
 <body>
@@ -557,7 +559,7 @@ button[hidden]{display:none!important}
 
 <script>
 "use strict";
-const VERSION="V49",VERSION_DATE="21/12/2026",FILE_NAME="carnet_pilote_v49.html";
+const VERSION="V51",VERSION_DATE="22/12/2026",FILE_NAME="carnet_pilote_v51.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -748,7 +750,14 @@ const TIPS=[
   {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."},
   {e:"📍",t:"L’Accueil est long ? « 📍 Aller à… », en haut, t’emmène directement à la bonne partie. ▾ à droite d’un titre la replie."}
 ];
-const TESTS={V49:[
+const TESTS={V51:[
+  {k:"Export Word",go:{part:"apa",sel:"#apaEx"},t:"Touche « 📤 Exporter » puis « Word ». Ouvre le fichier avec Google Docs : le texte de la page s’affiche."}
+],V50:[
+  {k:"À tour de rôle",go:{part:"apa",sel:"#apaEx"},t:"Dans 2 exercices de la même séance, coche « À tour de rôle ». Un seul porte « 📌 Aujourd’hui »."},
+  {k:"Report",go:{part:"apa",sel:"#apaEx"},t:"Ne coche pas « ✓ Fait ». Demain, le même exercice doit toujours être là. Après l’avoir fait, l’autre vient à son tour."},
+  {k:"Export PDF",go:{part:"apa",sel:"#apaEx"},t:"En haut, touche « 📤 Exporter » puis « PDF » et choisis « Enregistrer en PDF »."},
+  {k:"Export tableau",go:{part:"apa",sel:"#apaEx"},t:"Touche « 📤 Exporter » puis « Tableau ». Ouvre le fichier avec Google Sheets."}
+],V49:[
   {k:"Unité",go:{tab:"params",sel:"#pUnit"},t:"Choisis « minutes », puis ajoute un exercice guidé : les durées sont proposées en minutes. Mets « tenir 1 », enregistre : la fiche affiche 1 min."},
   {k:"Rappel APA",go:{part:"apa",sel:"#apaEx"},t:"Coche le jour d’aujourd’hui dans un exercice guidé. Ferme puis rouvre le carnet : il apparaît dans les rappels de l’Accueil."}
 ],V48:[
@@ -1024,6 +1033,10 @@ const TESTS={V49:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V51",d:"22/12/2026",n:["📝 <b>Export en Word</b> (.docx), qui s’ouvre aussi avec Google Docs, en plus du PDF et du tableau."]},
+  {v:"V50",d:"22/12/2026",n:[
+    "🔁 <b>Exercices à tour de rôle</b> (kiné et APA) : dans l’ordre ou au hasard, combien à la fois et à quel rythme. Un exercice non fait revient le lendemain.",
+    "📤 <b>Exporter</b> l’onglet ou le sous-onglet affiché : PDF ou tableau (CSV)."]},
   {v:"V49",d:"21/12/2026",n:[
     "⏱ <b>Unité des durées</b> : réglage dans les Paramètres (secondes, minutes, heures ou « Autre… »).",
     "🔔 <b>Exercices guidés (APA)</b> : ceux du jour sont rappelés à l’ouverture et dans l’Accueil. Bouton « ✓ Fini, c’est fait » dans leur minuteur."]},
@@ -1557,7 +1570,26 @@ function barTabs(){
 }
 function useTab(k){const U=state.ui.tabUse=state.ui.tabUse||{};U[k]=(U[k]||0)+1;}
 const VIEWS={carnets:()=>vCarnets(),accueil:vAccueil,projets:vProjets,loisirs:vLoisirs,sante:vSante,quotidien:()=>vQuot(null),q_ast:()=>vQuot("ast"),q_alim:()=>vQuot("alim"),q_vet:()=>vQuot("vet"),q_beaute:()=>vQuot("beaute"),q_apa:()=>vQuot("apa"),q_pret:()=>vQuot("pret"),q_abo:()=>vQuot("abo"),victoires:vVictoires,taches:vTaches,fichiers:vFichiers,journal:vJournal,competences:vCompetences,aide:vAide,params:vParams};
-function render(){try{if(driveSync())save();}catch(e){}applyPhase();renderHeader();renderTabs();$("#main").innerHTML=VIEWS[cur]();try{driveDecorate();}catch(e){}hsArrows($("#main"));setHdr();updateFabs();recenter();testBackSync();}
+function docxBlob(P){const x=v=>v.replace(/[\u0000-\u0008\u000b-\u001f]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const size={t:36,h:28,b:22,"":22},body=P.map(([v,s])=>`<w:p><w:r><w:rPr>${s?"<w:b/>":""}<w:sz w:val="${size[s]}"/></w:rPr><w:t xml:space="preserve">${x(v)}</w:t></w:r></w:p>`).join("");
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zipStore([["[Content_Types].xml",H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ["_rels/.rels",H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ["word/document.xml",H+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'</w:body></w:document>']]);}
+function zipStore(files){const enc=new TextEncoder(),out=[],dir=[];let off=0;
+  const crc=b=>{let c=~0;for(const v of b){c^=v;for(let i=0;i<8;i++)c=c>>>1^(0xEDB88320&-(c&1));}return ~c>>>0;};
+  const rec=(size,fields)=>{const a=new Uint8Array(size),d=new DataView(a.buffer);fields.forEach(([o,n,v])=>n===2?d.setUint16(o,v,true):d.setUint32(o,v,true));return a;};
+  files.forEach(([name,txt])=>{const n=enc.encode(name),b=enc.encode(txt),c=crc(b);
+    out.push(rec(30,[[0,4,0x04034b50],[4,2,20],[12,2,33],[14,4,c],[18,4,b.length],[22,4,b.length],[26,2,n.length]]),n,b);
+    dir.push(rec(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[14,2,33],[16,4,c],[20,4,b.length],[24,4,b.length],[28,2,n.length],[42,4,off]]),n);off+=30+n.length+b.length;});
+  const len=dir.reduce((s,a)=>s+a.length,0);
+  return new Blob([...out,...dir,rec(22,[[0,4,0x06054b50],[8,2,files.length],[10,2,files.length],[12,4,len],[16,4,off]])],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});}
+function expName(){return "carnet_"+(cur.startsWith("q_")||cur==="quotidien"?qView:cur).replace(/^q_/,"")+"_"+today();}
+window.addEventListener("beforeprint",()=>{document.getElementById("printArea")?.remove();if(document.documentElement.classList.contains("locked"))return;const c=document.getElementById("main").cloneNode(true);c.id="printArea";
+  c.querySelectorAll("button,.bar,.chips,input,select,textarea,.noread").forEach(e=>e.remove());c.querySelectorAll("details").forEach(d=>d.open=true);document.body.appendChild(c);
+  window._t=document.title;document.title=expName();});
+window.addEventListener("afterprint",()=>{document.getElementById("printArea")?.remove();if(window._t)document.title=window._t;});
+function render(){try{if(driveSync())save();}catch(e){}applyPhase();renderHeader();renderTabs();$("#main").innerHTML=VIEWS[cur]();if(cur!=="accueil"&&cur!=="params")$("#main").insertAdjacentHTML("afterbegin",'<div class="bar noread" style="justify-content:flex-end"><button class="btn ghost spk" data-act="expOpen">📤 Exporter</button></div>');try{driveDecorate();}catch(e){}hsArrows($("#main"));setHdr();updateFabs();recenter();testBackSync();}
 /* V19 : écran centré, hauteur de l’en-tête, flèches de défilement, position gardée */
 function recenter(){if(window.scrollX)window.scrollTo(0,window.scrollY);}
 function setHdr(){const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hdrH",h.offsetHeight+"px");}
@@ -2836,7 +2868,32 @@ const KTIME={"Matin":"09:00","Midi":"12:30","Après-midi":"15:00","Soir":"18:00"
 function KGEMO(g){g=String(g||"");return /dos|lomb|cervic/i.test(g)?"🦴":/brux|mâch|mach/i.test(g)?"😬":/genou|jambe|cheville/i.test(g)?"🦵":/épaule|epaule|nuque|bras/i.test(g)?"💪":/respir/i.test(g)?"🌬️":"🧘";}
 let kineGrp="Tous",kinePhotos=[],kS=null,kT=null;
 function KIN(){return state.kine;}
-function kineToday(){const d=new Date().getDay();return KIN().ex.filter(x=>x.active!==false&&(x.days||[]).includes(d));}
+const repAll=()=>state.settings.rep||(state.settings.rep={});
+const repKey=(x,apa)=>apa?"a|"+(x.sean||"Sans séance"):"k|"+(x.grp||"");
+const repCfg=k=>repAll()[k]||(repAll()[k]={order:"suite",n:1,every:1,pick:[],seen:[],date:""});
+function repPick(k,members){const r=repCfg(k),ids=members.map(x=>x.id),t=today();if(!ids.length)return [];
+  let pick=(r.pick||[]).filter(i=>ids.includes(i));
+  if(r.date&&pick.length){const done=KIN().done,days=pick.map(i=>Object.keys(done).filter(d=>d>=r.date&&done[d].includes(i)).sort().pop());
+    if(days.some(d=>!d))return pick;
+    const last=days.sort().pop();if(last===t)return pick;
+    const nx=new Date(last+"T12:00:00");nx.setDate(nx.getDate()+(+r.every||1));if(t<isoOf(nx))return [];}
+  const mix=a=>{if(r.order==="hasard")for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const n=Math.min(Math.max(1,+r.n||1),ids.length);let seen=(r.seen||[]).filter(i=>ids.includes(i));
+  pick=mix(ids.filter(i=>!seen.includes(i))).slice(0,n);
+  if(pick.length<n){const more=mix(ids.filter(i=>!pick.includes(i))).slice(0,n-pick.length);pick=pick.concat(more);seen=more.slice();}else seen=seen.concat(pick);
+  r.pick=pick;r.seen=seen;r.date=t;save();return pick;}
+function repDay(L,apa){const d=new Date().getDay(),pool={};const act=L.filter(x=>x.active!==false);
+  act.filter(x=>x.rot).forEach(x=>{const k=repKey(x,apa);(pool[k]=pool[k]||[]).push(x);});
+  const due=Object.entries(pool).flatMap(([k,m])=>repPick(k,m));
+  return act.filter(x=>x.rot?due.includes(x.id):(x.days||[]).includes(d));}
+function repBtn(L,apa,name){const k=(apa?"a|":"k|")+name;return L.some(x=>x.rot&&repKey(x,apa)===k)?`<div class="bar noread"><button class="btn ghost spk" data-act="repCfg" data-id="${esc(k)}">🔁 Réglages du tour de rôle</button></div>`:"";}
+function repForm(k){const r=repCfg(k),std=[1,2,7].includes(+r.every);return `<h2>🔁 Tour de rôle : ${esc(k.slice(2))}</h2>
+  <label>Ordre</label><div class="chips wrap">${[["suite","Dans l’ordre"],["hasard","Au hasard"]].map(([v,t])=>`<label class="chip check"><input type="radio" name="repO" value="${v}" ${r.order===v?"checked":""}>${t}</label>`).join("")}</div>
+  <label for="repN">Combien d’exercices à chaque fois ?</label><input id="repN" type="number" min="1" value="${+r.n||1}">
+  <label for="repE">À quel rythme ?</label><select id="repE">${[[1,"Chaque jour"],[2,"Tous les 2 jours"],[7,"Une fois par semaine"],["autre","➕ Autre…"]].map(([v,t])=>`<option value="${v}" ${(std?+r.every===v:v==="autre")?"selected":""}>${t}</option>`).join("")}</select>
+  <label for="repX">Si « Autre… » : tous les combien de jours ?</label><input id="repX" type="number" min="1" value="${std?"":+r.every}">
+  <div class="actions"><button class="btn ghost" data-act="closeModal">Annuler</button><button class="btn" data-act="repSave" data-id="${esc(k)}">Enregistrer</button></div>`;}
+function kineToday(){return repDay(KIN().ex,false);}
 function kineDone(id,day){return ((KIN().done[day||today()])||[]).includes(id);}
 function kineCount(id,n){let c=0;for(let i=0;i<n;i++){const d=new Date();d.setDate(d.getDate()-i);if(kineDone(id,isoOf(d)))c++;}return c;}
 function kineDaysTxt(days){days=days||[];if(!days.length)return "";if(days.length===7)return "Tous les jours";return KDAYS.filter(([d])=>days.includes(d)).map(([,l])=>l).join(" ");}
@@ -2854,22 +2911,23 @@ function kineBody(){const K=KIN(),L=K.ex,groups=kineGroups(),td=kineToday(),left
   ${show.map(g=>{const l=L.filter(x=>x.grp===g);if(!l.length)return "";const info=K.groups[g]||{},gi="kg"+groups.indexOf(g);
     return `<section class="block" id="${gi}"><div class="phead"><h3>${KGEMO(g)} ${esc(g)} <span class="badge">${l.length}</span></h3>${spkBtn(gi)}</div>
     <div class="meta">${[info.who?"👩‍⚕️ "+esc(info.who):"",info.start?"Séances depuis le "+fmt(info.start):""].filter(Boolean).join(" · ")} <button class="btn ghost spk noread" data-act="kineGrpInfo" data-id="${esc(g)}">✎ Kiné et date</button></div>
-    ${l.map(kineRow).join("")}</section>`;}).join("")}
+    ${repBtn(l,false,g)}${l.map(x=>kineRow(x)).join("")}</section>`;}).join("")}
   ${L.length?"":empty("Aucun exercice pour l’instant. Après ta séance, touche « Ajouter un exercice » : nom, pour quoi, photo ou lien vidéo, consignes et jours.")+exBox("🦴 Dos : « le chat et la vache », à quatre pattes. 10 répétitions, 2 séries. Lun Mer Ven, le matin.<br>😬 Bruxisme (mâchoire) : ouvrir doucement la bouche, langue au palais. Tenir 5 s, 10 fois. Tous les jours, au coucher.")}`;}
-function kineRow(x,apa){const u=safeUrl(x.url),dn=kineDone(x.id),c14=kineCount(x.id,14),ph=x.photos||[];
+function kineRow(x,apa){const now=x.rot&&repDay(apa?apaList():KIN().ex,apa).some(e=>e.id===x.id),u=safeUrl(x.url),dn=kineDone(x.id),c14=kineCount(x.id,14),ph=x.photos||[];
   return `<div class="row kine ${dn?"done":""}" id="k-${x.id}"><div class="grow">
   ${ph.length?`<div class="kph">${ph.map((p,i)=>`<img class="zoom" src="${p}" alt="Photo ${i+1} : ${esc(x.name)} (toucher pour agrandir)" data-act="photoZoom" data-id="${esc(x.name)}">`).join("")}</div>`:""}
-  <b>${esc(x.name)}</b>${x.active===false?' <span class="badge">en pause</span>':""}
-  <div class="meta">${[kineDose(x),kineDaysTxt(x.days),x.moment?esc(x.moment):""].filter(Boolean).join(" · ")}</div>
+  <b>${esc(x.name)}</b>${x.active===false?' <span class="badge">en pause</span>':""}${now?' <span class="badge">📌 Aujourd’hui</span>':""}
+  <div class="meta">${[kineDose(x),x.rot?"🔁 À tour de rôle":kineDaysTxt(x.days),x.moment?esc(x.moment):""].filter(Boolean).join(" · ")}</div>
   ${x.steps?`<div class="meta">${esc(x.steps).replace(/\n/g,"<br>")}</div>`:""}
   <div class="meta noread">${c14?"✓ Fait "+c14+" fois ces 14 derniers jours":"Pas encore fait ces 14 derniers jours"}</div>
-  <div class="bar noread" style="margin-top:6px"><button class="btn ${dn?"ghost":""} spk" data-act="kineDo" data-id="${x.id}" aria-pressed="${dn}">${dn?"✓ Fait aujourd’hui":"✓ Fait"}</button><button class="btn ghost spk" data-act="kineTimer" data-id="${x.id}">⏱ Démarrer</button>${u?`<a class="btn ghost spk" href="${esc(u)}" target="_blank" rel="noopener">▶️ Vidéo</a>`:""}<button class="btn ghost spk" data-act="kineIcs" data-id="${x.id}">🔔 Agenda</button></div></div>
+  <div class="bar noread" style="margin-top:6px"><button class="btn ${dn?"ghost":""} spk" data-act="kineDo" data-id="${x.id}" aria-pressed="${dn}">${dn?"✓ Fait aujourd’hui":"✓ Fait"}</button><button class="btn ghost spk" data-act="kineTimer" data-id="${x.id}">⏱ Démarrer</button>${u?`<a class="btn ghost spk" href="${esc(u)}" target="_blank" rel="noopener">▶️ Vidéo</a>`:""}${x.rot?"":`<button class="btn ghost spk" data-act="kineIcs" data-id="${x.id}">🔔 Agenda</button>`}</div></div>
   ${spkBtn("k-"+x.id,1)}<button class="icon" data-act="${apa?"apaExEdit":"kineEdit"}" data-id="${x.id}" aria-label="Modifier">✎</button><button class="icon" data-act="${apa?"apaExDel":"kineDel"}" data-id="${x.id}" aria-label="Supprimer">🗑</button></div>`;}
 function kinePrevHtml(){return kinePhotos.map((p,i)=>`<span class="kpv"><img class="zoom" src="${p}" alt="Photo ${i+1} (toucher pour agrandir)" data-act="photoZoom" data-id="Photo ${i+1}"><button type="button" class="btn ghost spk" data-act="kinePhDel" data-id="${i}">Retirer</button></span>`).join("");}
 function kineForm(x,apa){x=Object.assign({id:"",name:"",grp:kineGrp!=="Tous"?kineGrp:(state.lists.kineGrp[0]||""),days:[],moment:"",reps:"",sets:"",hold:"",steps:"",url:"",photos:[],active:true,dur:"",sean:""},x||{});kinePhotos=(x.photos||[]).slice();
   return `<h2>${x.id?"Modifier l’exercice":apa?"🏃‍♀️ Nouvel exercice APA":"🧘 Nouvel exercice kiné"}</h2>
   <label for="kiN">Nom de l’exercice</label><input id="kiN" value="${esc(x.name)}" placeholder="Ex. : le chat et la vache">
   ${selField("kiG","Nature (pour quoi ?)","kineGrp",x.grp)}${apa?selField("kiSe","Dans quelle séance ?","apaSeance",x.sean):""}
+  <label class="chip check"><input type="checkbox" id="kiRot" ${x.rot?"checked":""}>🔁 À tour de rôle (les jours ci-dessous sont alors ignorés)</label>
   <label>Quels jours ?</label><div class="chips wrap" id="kiD" role="group" aria-label="Jours">${KDAYS.map(([d,l])=>`<label class="chip check"><input type="checkbox" value="${d}" ${(x.days||[]).includes(d)?"checked":""}>${l}</label>`).join("")}<button type="button" class="chip" data-act="kineAllDays">Tous les jours</button></div>
   ${selField("kiM","Moment","kineMoment",x.moment)}
   <div class="inline"><div><label for="kiR">Répétitions</label><input id="kiR" type="number" min="0" inputmode="numeric" value="${esc(x.reps)}"></div><div><label for="kiS">Séries</label><input id="kiS" type="number" min="0" inputmode="numeric" value="${esc(x.sets)}"></div><div><label for="kiP">Pause (s)</label><input id="kiP" type="number" min="0" inputmode="numeric" value="${esc(x.rest||"")}"></div><div><label for="kiT">Durée (s)</label><input id="kiT" type="number" min="0" inputmode="numeric" value="${esc(x.dur||"")}"></div><div><label for="kiH">Tenir (s)</label><input id="kiH" type="number" min="0" inputmode="numeric" value="${esc(x.hold)}"></div></div>
@@ -2908,7 +2966,7 @@ function kTick(){if(!kS||(!kS.begun&&modalKind!=="kine")){clearInterval(kT);kT=n
 function apaExForm(x){return kineForm(x,true);}
 function apaExSec(){const L=apaList(),g={};L.forEach(x=>{(g[x.sean||"Sans séance"]=g[x.sean||"Sans séance"]||[]).push(x);});
   return `<section class="block" id="apaEx"><h3>⏱ Mes exercices guidés</h3><div class="bar"><button class="btn" data-act="apaExEdit">➕ Ajouter un exercice</button></div>
-  ${Object.entries(g).map(([n,l])=>`<div class="phead"><h3>${esc(n)} <span class="badge">${l.length}</span></h3><button class="btn" data-act="apaRun" data-id="${esc(n)}">▶ Enchaîner</button></div>${l.map(x=>kineRow(x,true)).join("")}`).join("")||`<p class="meta">👀 Exemple fictif : « Montée sur pointes » (Dos), 10 répétitions, 2 séries, tenir 3 s, pause 5 s, séance « Réveil », lundi et jeudi, le matin.</p>`}</section>`;}
+  ${Object.entries(g).map(([n,l])=>`<div class="phead"><h3>${esc(n)} <span class="badge">${l.length}</span></h3><button class="btn" data-act="apaRun" data-id="${esc(n)}">▶ Enchaîner</button></div>${repBtn(l,true,n)}${l.map(x=>kineRow(x,true)).join("")}`).join("")||`<p class="meta">👀 Exemple fictif : « Montée sur pointes » (Dos), 10 répétitions, 2 séries, tenir 3 s, pause 5 s, séance « Réveil », lundi et jeudi, le matin.</p>`}</section>`;}
 function kineIcsTxt(x){const days=(x.days||[]).length?x.days.slice():[1,2,3,4,5,6,0];const tm=(KTIME[x.moment]||"09:00").split(":");
   let d=new Date();for(let i=0;i<7;i++){const t=new Date();t.setDate(t.getDate()+i);if(days.includes(t.getDay())){d=t;break;}}
   d.setHours(+tm[0],+tm[1],0,0);const e=new Date(d.getTime()+900000),stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
@@ -2959,7 +3017,7 @@ function cleanUndo(){const b=cleanBakGet();if(!b){toast("Pas de nettoyage à ann
   try{const o=JSON.parse(b);state=fixState(o.state);save();cleanBak=null;try{localStorage.removeItem(CLEAN_BAK);}catch(e){}render();toast("Nettoyage annulé : tout est revenu ✓",3500);}catch(e){toast("⚠️ Impossible d’annuler");}}
 
 /* ---------- V25 : rappels du jour (Accueil et ouverture) ---------- */
-function apaToday(){const d=new Date().getDay();return apaList().filter(x=>x.active!==false&&(x.days||[]).includes(d)&&!kineDone(x.id));}
+function apaToday(){return repDay(apaList(),true).filter(x=>!kineDone(x.id));}
 function apaDayTxt(l){return "⏱ Exercices guidés aujourd’hui : "+esc(l.map(x=>x.name).join(", "))+".";}
 function dayItems(){const out=[];const ap=apaToday();if(ap.length)out.push({html:apaDayTxt(ap),btn:["Voir","goApa"]});const td=kineToday().filter(x=>!kineDone(x.id));
   if(td.length)out.push({html:"🧘 Kiné aujourd’hui : "+esc(kineSumTxt(td))+".",btn:["Voir","goKine"]});
@@ -4994,7 +5052,7 @@ const ACT={
   kineDel:id=>{const K=KIN(),x=K.ex.find(e=>e.id===id);if(!x||!confirm("Supprimer l’exercice « "+x.name+" » ?"))return;K.ex=K.ex.filter(e=>e.id!==id);save();render();toast("Exercice supprimé");},
   kineSave:id=>{const name=val("kiN");if(!name){toast("Écris le nom de l’exercice");const n=$("#kiN");if(n)n.focus();return;}
     const days=[...document.querySelectorAll("#kiD input:checked")].map(c=>+c.value);
-    const data={name,grp:selVal("kiG",true)||"Autre",days,moment:selVal("kiM",true),reps:val("kiR"),sets:val("kiS"),rest:val("kiP"),hold:val("kiH"),steps:val("kiC"),url:(()=>{let u=val("kiU");if(u&&!/^https?:\/\//i.test(u))u="https://"+u;return u;})(),photos:kinePhotos.slice(0,3),active:!!($("#kiA")||{}).checked};
+    const data={name,grp:selVal("kiG",true)||"Autre",days,moment:selVal("kiM",true),reps:val("kiR"),sets:val("kiS"),rest:val("kiP"),hold:val("kiH"),steps:val("kiC"),url:(()=>{let u=val("kiU");if(u&&!/^https?:\/\//i.test(u))u="https://"+u;return u;})(),photos:kinePhotos.slice(0,3),active:!!($("#kiA")||{}).checked,rot:!!($("#kiRot")||{}).checked};
     const K=KIN();let x=K.ex.find(e=>e.id===id);if(x)Object.assign(x,data);else{x=Object.assign({id:uid(),created:today()},data);K.ex.push(x);}
     kineGrp="Tous";santeView="kine";cur="sante";modalDirty=false;save();closeModal();render();flash("k-"+x.id);toast(days.length?"Enregistré. Les jours choisis, un rappel s’affichera à l’ouverture.":"Enregistré");},
   kinePhDel:i=>{kinePhotos.splice(+i,1);modalDirty=true;const p=$("#kiPrev");if(p)p.innerHTML=kinePrevHtml();},
@@ -5008,11 +5066,25 @@ const ACT={
   kineTimer:id=>kStart(id),
   sndTest:k=>beep(k),
   kTSkip:()=>{if(kS)kNext();},
+  repCfg:k=>openModal(repForm(k),"form"),
+  repSave:k=>{const r=repCfg(k),o=document.querySelector("input[name=repO]:checked"),e=val("repE");r.order=o?o.value:"suite";r.n=Math.max(1,+val("repN")||1);r.every=Math.max(1,+(e==="autre"?val("repX"):e)||1);
+    if(!(r.pick||[]).some(i=>kineDone(i))){r.seen=(r.seen||[]).filter(i=>!r.pick.includes(i));r.pick=[];r.date="";}modalDirty=false;save();closeModal();render();toast("Enregistré");},
+  expOpen:()=>openModal(`<h2>📤 Exporter cette page</h2><p class="meta">Le fichier contient ce qui est affiché. Range-le ensuite dans ton Drive.</p><div class="bar"><button class="btn" data-act="expPdf">📄 PDF (lire, imprimer, archiver)</button><button class="btn ghost" data-act="expDocx">📝 Word / Google Docs</button><button class="btn ghost" data-act="expCsv">📊 Tableau (CSV)</button></div><div class="actions"><button class="btn ghost" data-act="closeModal">Fermer</button></div>`,"info"),
+  expPdf:()=>{closeModal();setTimeout(()=>window.print(),300);},
+  expCsv:()=>{const q=v=>{v=String(v).replace(/\s+/g," ").trim();if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+    const rows=[...document.querySelectorAll("#main .row")].map(r=>{const h=(r.closest("section")||document).querySelector("h3"),b=r.querySelector("b");return [h?h.textContent:"",b?b.textContent:"",[...r.querySelectorAll(".meta:not(.noread)")].map(m=>m.textContent).join(" · ")].map(q).join(";");});
+    if(!rows.length){toast("Rien à mettre en tableau sur cette page : choisis PDF");return;}
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+["Partie;Nom;Détails",...rows].join("\r\n")],{type:"text/csv"}));a.download=expName()+".csv";document.body.appendChild(a);a.click();a.remove();closeModal();toast("Tableau téléchargé ✓");},
+  expDocx:()=>{const c=document.getElementById("main").cloneNode(true);c.querySelectorAll("button,.bar,.chips,input,select,textarea,.noread,script,style").forEach(e=>e.remove());
+    const P=[];let t="",st="";const flush=()=>{const v=t.replace(/\s+/g," ").trim();if(v)P.push([v,st]);t="";st="";};
+    const walk=n=>{if(n.nodeType===3){t+=n.nodeValue;return;}if(n.nodeType!==1)return;const g=n.tagName,blk=/^(DIV|P|H[1-6]|LI|TR|SECTION|BR|SUMMARY|DETAILS|UL|OL|TABLE|B)$/.test(g)&&(g!=="B"||n.parentElement.classList.contains("grow"));
+      if(blk){flush();st=g==="H2"?"t":g==="H3"?"h":g==="B"?"b":"";}n.childNodes.forEach(walk);if(g==="TD"||g==="TH"||g==="SPAN")t+=" ";if(blk)flush();};
+    walk(c);flush();const a=document.createElement("a");a.href=URL.createObjectURL(docxBlob(P));a.download=expName()+".docx";document.body.appendChild(a);a.click();a.remove();closeModal();toast("Document Word téléchargé ✓");},
   apaExEdit:id=>openModal(apaExForm(apaList().find(x=>x.id===id)),"form"),
   apaExSave:id=>{const name=val("kiN");if(!name){toast("Écris le nom de l’exercice");return;}let x=apaList().find(e=>e.id===id);if(!x){x={id:uid()};apaList().push(x);}
     let u=val("kiU");if(u&&!/^https?:\/\//i.test(u))u="https://"+u;
-    Object.assign(x,{name,grp:selVal("kiG",true)||"Autre",sean:selVal("kiSe",true),days:[...document.querySelectorAll("#kiD input:checked")].map(c=>+c.value),moment:selVal("kiM",true),reps:val("kiR"),sets:val("kiS"),rest:val("kiP"),dur:val("kiT"),hold:val("kiH"),steps:val("kiC"),url:u,photos:kinePhotos.slice(0,3),active:!!($("#kiA")||{}).checked});modalDirty=false;save();closeModal();render();toast("Enregistré");},
-  apaRun:n=>{const q=apaList().filter(x=>(x.sean||"Sans séance")===n&&x.active!==false).map(x=>x.id);if(q.length){kStart(q[0]);kS.q=q.slice(1);$("#sheet").innerHTML=kineTimerHtml();kRefresh();}},
+    Object.assign(x,{name,grp:selVal("kiG",true)||"Autre",sean:selVal("kiSe",true),days:[...document.querySelectorAll("#kiD input:checked")].map(c=>+c.value),moment:selVal("kiM",true),reps:val("kiR"),sets:val("kiS"),rest:val("kiP"),dur:val("kiT"),hold:val("kiH"),steps:val("kiC"),url:u,photos:kinePhotos.slice(0,3),active:!!($("#kiA")||{}).checked,rot:!!($("#kiRot")||{}).checked});modalDirty=false;save();closeModal();render();toast("Enregistré");},
+  apaRun:n=>{let L=apaList().filter(x=>(x.sean||"Sans séance")===n&&x.active!==false);if(L.some(x=>x.rot))L=repDay(L,true).filter(x=>!kineDone(x.id));const q=L.map(x=>x.id);if(!q.length)toast("Rien à faire aujourd’hui dans cette séance ✓");if(q.length){kStart(q[0]);kS.q=q.slice(1);$("#sheet").innerHTML=kineTimerHtml();kRefresh();}},
   apaNext:()=>{const q=kS.q.slice();kStart(q.shift());kS.q=q;$("#sheet").innerHTML=kineTimerHtml();kRefresh();},
   apaExDel:id=>{if(!confirm("Supprimer cet exercice ?"))return;state.settings.apaEx=apaList().filter(x=>x.id!==id);save();closeModal();render();},
   kTGo:()=>{if(!kS)return;if(kS.fin){kStart(kS.id);}kS.run=!kS.run;if(kS.run&&!kS.begun){kS.begun=true;beep("go");}kRefresh();},
