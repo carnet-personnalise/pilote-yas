@@ -492,6 +492,9 @@ button[hidden]{display:none!important}
 .sugpic{font-size:1.6rem;line-height:1}
 .sugpic .qpic{display:block;width:40px;height:40px;object-fit:cover;border-radius:8px}
 .sugpic .qpic-e{font-size:1.8rem}
+#kFab{background:#FFE11A!important;color:#111!important;border:2px solid #111!important;font-weight:700}
+:root[data-phase="haute"] #kFab{background:#C2187A!important;color:#fff!important;border-color:#fff!important}
+:root[data-phase="basse"] #kFab{background:#6B2FBF!important;color:#fff!important;border-color:#fff!important}
 </style>
 </head>
 <body>
@@ -554,7 +557,7 @@ button[hidden]{display:none!important}
 
 <script>
 "use strict";
-const VERSION="V47",VERSION_DATE="21/12/2026",FILE_NAME="carnet_pilote_v47.html";
+const VERSION="V48",VERSION_DATE="21/12/2026",FILE_NAME="carnet_pilote_v48.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -745,7 +748,12 @@ const TIPS=[
   {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."},
   {e:"📍",t:"L’Accueil est long ? « 📍 Aller à… », en haut, t’emmène directement à la bonne partie. ▾ à droite d’un titre la replie."}
 ];
-const TESTS={V47:[
+const TESTS={V48:[
+  {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"L’historique de la V48 s’affiche une fois. Lis-le, puis ferme-le."},
+  {k:"Séances",go:{tab:"q_apa",sel:"#apaBlock"},t:"Modifie une séance, puis supprime une séance d’essai."},
+  {k:"Chronomètre",go:{tab:"accueil"},t:"Ouvre le chronomètre : la nature du test est cochée et « Test V48 » est écrit dans Détails. Ajoute une autre nature."},
+  {k:"Couleur",go:{tab:"q_apa",sel:"#apaEx"},t:"Démarre un exercice, touche à l’extérieur et regarde la couleur du bouton flottant."}
+],V47:[
   {k:"Nouveautés",go:{tab:"accueil",fn:"verPill"},t:"L’historique de la V47 s’affiche une fois. Lis-le, puis ferme-le."},
   {k:"Arrière-plan",go:{tab:"q_apa",sel:"#apaEx"},t:"Démarre un exercice, touche en dehors de la fenêtre, va sur le chronomètre. Les sons continuent. Touche le bouton flottant pour revenir."},
   {k:"Arrêter",go:{tab:"q_apa",sel:"#apaEx"},t:"Démarre un exercice puis touche « ⏹ Arrêter » : plus de son, plus de bouton flottant."}
@@ -1013,6 +1021,11 @@ const TESTS={V47:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V48",d:"21/12/2026",n:[
+    "🏃‍♀️ <b>Mes séances APA</b> : boutons « Modifier » et « Supprimer » visibles sur chaque séance.",
+    "⏱ <b>Chronomètre pendant les tests</b> : nature « tester la nouvelle version » cochée et détail « Test V48 » déjà écrit.",
+    "🎨 <b>Bouton flottant des exercices</b> : jaune, rose ou violet selon l’ambiance.",
+    "🧠 Règles pour tout nouveau carnet : 1 règle ajoutée (modifier et supprimer visibles sur téléphone)."]},
   {v:"V47",d:"21/12/2026",n:[
     "⏱ <b>L’exercice continue en arrière-plan</b> : fermer la fenêtre ne l’annule plus, les sons sonnent. Un bouton flottant permet d’y revenir. « ⏹ Arrêter » pour l’annuler.",
     "🧠 Règles pour tout nouveau carnet : 1 règle ajoutée (les minuteurs continuent fenêtre fermée)."]},
@@ -1382,6 +1395,7 @@ function fixState(s){
   ["carCat","carType","carStep","carYN","carBrowser"].forEach(k=>{if(!Array.isArray(s.lists[k]))s.lists[k]=CAR_LISTS[k].slice();});
   if(!s.lists.carnetEmo.includes("🧭"))s.lists.carnetEmo.push("🧭");if(!s.lists.carnetEmo.includes("🧪"))s.lists.carnetEmo.push("🧪");
   if(typeof s.settings.carRules!=="string")s.settings.carRules=CAR_RULES_DEF;
+  if(!s.settings.rules48){s.settings.carRules+="\n• Listes : boutons Modifier et Supprimer visibles sur téléphone, sans faire défiler sur le côté.";s.settings.rules48=true;}
   if(!s.settings.rules47){s.settings.carRules+="\n• Minuteurs : continuent quand la fenêtre est fermée, avec un bouton pour y revenir et un bouton Arrêter.";s.settings.rules47=true;}
   if(!s.settings.rules46){s.settings.carRules+="\n• Durées : unité au choix (secondes, minutes, heures).\n• Sons différents au choix pour le début, la pause et la fin.";s.settings.rules46=true;}
   if(!s.settings.rules45){s.settings.carRules+="\n• Exercices guidés : tenue, pause, répétitions et séries enchaînées, avec Pause et Passer.\n• Paramètres : chaque partie trouvable par la recherche et « Aller à », les plus utilisées en premier.";s.settings.rules45=true;}
@@ -2523,8 +2537,7 @@ function apaBody(){const L=state.q.apa.slice().sort((a,b)=>(b.date||"").localeCo
   return `<p class="lead">Ton activité physique adaptée : date, activité, durée, ressenti.</p><div class="bar"><button class="btn" data-act="qNew" data-id="apa">Ajouter une séance</button></div>
   ${apaExSec()}
   ${L.length?`<div class="modebox neutre"><strong>Ton activité</strong><p>7 derniers jours : ${pl(m7.length,"séance")}, ${fmtDur(sum(m7))}. 30 derniers jours : ${pl(m30.length,"séance")}, ${fmtDur(sum(m30))}.${top?" Activité la plus fréquente : "+esc(top)+".":""}</p></div>
-  <section class="block" id="apaBlock"><div class="phead"><h3>Mes séances <span class="badge">${L.length}</span></h3>${spkBtn("apaBlock")}</div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Activité</th><th>Durée</th><th>Ressenti</th><th>Note</th><th></th></tr></thead><tbody>
-  ${L.map(x=>`<tr id="qap-${x.id}"><td class="nowrap">${fmt(x.date)}</td><td>${esc(x.act)}</td><td class="nowrap">${x.min?fmtDur(+x.min):""}</td><td>${esc(x.feel)}</td><td>${esc(x.note)}</td><td class="nowrap">${qIco("apa",x)}</td></tr>`).join("")}</tbody></table></div></section>`
+  <section class="block" id="apaBlock"><div class="phead"><h3>Mes séances <span class="badge">${L.length}</span></h3>${spkBtn("apaBlock")}</div>${L.map(x=>`<div id="qap-${x.id}" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0"><strong>${esc(x.act)}</strong> · ${fmt(x.date)}<p class="meta">${[x.min?fmtDur(+x.min):"",x.feel,x.note].filter(Boolean).map(v=>esc(v)).join(" · ")}</p><div class="bar"><button class="btn ghost" data-act="qEdit" data-id="apa|${x.id}">✎ Modifier</button><button class="btn ghost" data-act="qDel" data-id="apa|${x.id}">🗑 Supprimer</button></div></div>`).join("")}</section>`
   :empty("Aucune séance pour l’instant.")+exBox("Lundi : marche, 20 min, facile. Mercredi : étirements, 10 min, ça m’a fait du bien.")}`;}
 const isBack=x=>norm(x.st||"")===norm("Rendu");
 function pretRow(x){const gone=isBack(x),late=!gone&&x.ret&&x.ret<today(),k=norm(x.kind||"Prêté");
@@ -4254,9 +4267,15 @@ function bootChrono(){
   if(c.running&&c.start){const end=c.lastSeen&&c.lastSeen>c.start?c.lastSeen:c.start;recordWork(c,c.start,end);}
   startVisit();
 }
+function testChrono(){const c=state.chrono;if(!testLeft()||c.tested===VERSION)return;
+  const name=state.lists.cats.find(x=>/test/i.test(x))||addToList("cats","Tester la nouvelle version");
+  const l=splitCats(c.cat).filter(x=>x!=="Visite");if(!l.includes(name))l.unshift(name);
+  c.cat=l.join(" + ");const d="Test "+VERSION;if(!(c.details||"").includes(d))c.details=c.details?d+" · "+c.details:d;c.manual=true;c.tested=VERSION;save();}
+setTimeout(testChrono,500);
 function chronoModal(){
   const c=state.chrono;
   if(!c.running)c.cat=autoCat();
+  testChrono();
   const fields=`${selField("chTool","Outils","tools",c.tool)}${catChecks("chCat",c.cat)}
     <label for="chDet">Détails</label><textarea id="chDet" rows="2">${esc(c.details)}</textarea>`;
   if(c.running){
