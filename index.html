@@ -559,7 +559,7 @@ button[hidden]{display:none!important}
 
 <script>
 "use strict";
-const VERSION="V52",VERSION_DATE="22/12/2026",FILE_NAME="carnet_pilote_v52.html";
+const VERSION="V53",VERSION_DATE="23/12/2026",FILE_NAME="carnet_pilote_v53.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -573,7 +573,28 @@ const STATUS={actif:"Actif",classer:"À classer",attente:"En attente",pause:"En 
 const STATUS_ORDER=["actif","classer","attente","pause","termine"];
 const URG=["vert","orange","rouge"];
 const URG_LABEL={vert:"Peut attendre",orange:"Bientôt",rouge:"Urgent"};
-const DEF_CATS=["Visite","Création du carnet","Amélioration du carnet","Alimentation du carnet","Tâches quotidiennes","Démarches administratives","Candidatures","Formation","Kay Numérique","Rendez-vous","Loisirs","Projet personnel"];
+const NAT_HELP=[["Visite","tu consultes, sans rien faire de particulier"],["Carnet","tu crées, améliores ou remplis le carnet"],["Test","tu testes une nouvelle version"],["Santé","santé et activité physique adaptée"],["Alimentation","repas et aliments"],["Vie quotidienne","quotidien, vêtements, beauté, prêts, tâches et rendez-vous"],["Démarches et emploi","démarches administratives, candidatures, formation, compétences"],["Projets","tes projets, dont Kay Numérique"],["Loisirs","temps pour le plaisir"]];
+const DEF_CATS=NAT_HELP.map(x=>x[0]);
+let natHelpN=0,natView="new";
+function natHelp(){const id="natH"+(++natHelpN);return `<details class="fold2"><summary>📖 À quoi sert chaque nature ?</summary><div id="${id}">${NAT_HELP.map(([n,t])=>`<p><b>${n}</b> : ${t}.</p>`).join("")}</div>${spkBtn(id)}</details>`;}
+function mapNat(x){if(DEF_CATS.includes(x))return x;const n=norm(x);
+  const R=[[/^visite/,"Visite"],[/test|verification/,"Test"],[/carnet(?!s? d)|tuto|prompt|logo|mise en ligne|claude|sauvegarde|decouverte/,"Carnet"],[/sante|\bapa\b|kine/,"Santé"],[/aliment|repas/,"Alimentation"],[/quotidien|rendez|vetement|beaute/,"Vie quotidienne"],[/demarche|candidat|formation|emploi|competence/,"Démarches et emploi"],[/projet|kay|numerique/,"Projets"],[/loisir/,"Loisirs"]];
+  const r=R.find(r=>r[0].test(n));return r?r[1]:x;}
+function natMigrate(s){if(s.nat53)return;const conv=v=>[...new Set(String(v||"").split(" + ").map(x=>x.trim()).filter(Boolean).map(mapNat))].join(" + ");
+  const old=["Visite","Tâches quotidiennes","Démarches administratives","Candidatures","Formation","Rendez-vous","Loisirs","Projet personnel","Santé"];
+  (s.work||[]).forEach(w=>{if(w.catOld!==undefined)return;w.catOld=w.cat||"";w.cat=conv(w.cat);const lost=w.catOld.split(" + ").filter(x=>x&&!old.includes(x)&&!w.cat.split(" + ").includes(x));if(lost.length)w.details=(w.details?w.details+" · ":"")+"ancienne nature : "+lost.join(", ");});
+  if(s.chrono&&s.chrono.cat)s.chrono.cat=conv(s.chrono.cat);s.lists.cats=DEF_CATS.slice();s.nat53=true;}
+function natTotals(){const tab=(h,rows)=>`<div class="tablewrap"><table style="min-width:0"><thead><tr><th>${h}</th><th>Total</th></tr></thead><tbody>${rows.map(([k,m])=>`<tr><td>${esc(k)}</td><td class="nowrap"><b>${fmtHM(m)}</b></td></tr>`).join("")}</tbody></table></div>`;
+  const o={};state.work.forEach(w=>{const k=(w.catOld!==undefined?w.catOld:w.cat)||"Sans précision";o[k]=(o[k]||0)+wSec(w);});
+  const btn=(v,t)=>`<button class="btn ${natView===v?"":"ghost"}" data-nv="${v}">${t}</button>`;
+  return `<div class="bar">${btn("new","Nouvelles natures")}${btn("old","Anciennes natures")}${btn("find","Mot-clé")}</div>
+  <div data-np="new" ${natView==="new"?"":"hidden"}>${tab("Nature",byNature(state.work))}</div>
+  <div data-np="old" ${natView==="old"?"":"hidden"}>${tab("Nature",Object.entries(o).sort((a,b)=>b[1]-a[1]))}</div>
+  <div data-np="find" ${natView==="find"?"":"hidden"}><input id="natQ" placeholder="Ex. : logo, tutoriel" aria-label="Chercher un sujet"><p id="natR" aria-live="polite"></p></div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nv]");if(!b)return;natView=b.dataset.nv;const box=b.closest("details");box.querySelectorAll("[data-np]").forEach(d=>d.hidden=d.dataset.np!==natView);box.querySelectorAll("[data-nv]").forEach(x=>x.classList.toggle("ghost",x!==b));});
+document.addEventListener("input",e=>{if(e.target.id!=="natQ")return;const q=norm(e.target.value.trim()),r=document.getElementById("natR");if(!q){r.textContent="";return;}const L=state.work.filter(w=>norm([w.details,w.cat,w.catOld,w.tool].join(" ")).includes(q));r.textContent=L.length?L.length+" séance(s) : "+fmtHM(L.reduce((a,w)=>a+wSec(w),0)):"Aucune séance avec ce mot.";});
+function nearKey(v){return dupKey(v).split(" ").filter(w=>!["de","du","des","d","la","le","les","l","un","une","et"].includes(w)).sort().join(" ");}
+function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c;}return p[b.length];}
 const DEF_TOOLS=["Claude IA","ChatGPT","Gemini","Drive","Carnet Pilote"];
 const SPACES={pro:"💼 Professionnel",perso:"🏠 Personnel",loisirs:"🎨 Loisirs"};
 const SPACE_TXT={pro:"Professionnel",perso:"Personnel",loisirs:"Loisir"};
@@ -750,7 +771,11 @@ const TIPS=[
   {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."},
   {e:"📍",t:"L’Accueil est long ? « 📍 Aller à… », en haut, t’emmène directement à la bonne partie. ▾ à droite d’un titre la replie."}
 ];
-const TESTS={V52:[
+const TESTS={V53:[
+  {k:"Natures",go:{tab:"journal",sel:"#workBlock"},t:"Dans Durée de travail, compare « Nouvelles natures » et « Anciennes natures » : le total des séances est conservé."},
+  {k:"Mot-clé",go:{tab:"journal",sel:"#workBlock"},t:"Touche « Mot-clé », tape « logo » : un temps s’affiche. Déplie « À quoi sert chaque nature ? » et écoute-le."},
+  {k:"Doublon",go:{tab:"journal",sel:"#workBlock"},t:"Ajoute une séance, choisis « Autre… », écris « Loisir et » : une alerte doublon doit apparaître."}
+],V52:[
   {k:"Bonhomme",go:{part:"apa",sel:"#apaEx"},t:"Modifie un exercice, touche « Ajouter un bonhomme », fais glisser une main et un pied avec le doigt."},
   {k:"Mouvement",go:{part:"apa",sel:"#apaEx"},t:"Ajoute une 2ᵉ position, change les bras, enregistre : le bonhomme bouge dans la fiche et dans le minuteur."}
 ],V51:[
@@ -1036,6 +1061,7 @@ const TESTS={V52:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V53",d:"23/12/2026",n:["🗂️ <b>9 natures de travail</b> au lieu de la longue liste. Tes anciennes séances sont reclassées, sans perte de temps.", "📊 <b>Trois vues des totaux</b> : nouvelles natures, anciennes natures, recherche par mot-clé.", "📖 Rappel <b>« À quoi sert chaque nature ? »</b>, à lire ou écouter.", "👯 <b>Alerte doublon</b> quand un nouveau choix ressemble à un choix existant."]},
   {v:"V52",d:"22/12/2026",n:["🧍 <b>Bonhomme articulé</b> dans les exercices (kiné et APA) : jusqu’à 4 positions, qui s’enchaînent pour montrer le mouvement."]},
   {v:"V51",d:"22/12/2026",n:["📝 <b>Export en Word</b> (.docx), qui s’ouvre aussi avec Google Docs, en plus du PDF et du tableau."]},
   {v:"V50",d:"22/12/2026",n:[
@@ -1406,6 +1432,7 @@ function fixState(s){
   s.settings.tabCount=Object.assign({haute:8,neutre:8,basse:5},s.settings.tabCount||{});if(s.settings.tabMode!=="all")s.settings.tabMode="adapt";
   if(!Array.isArray(s.aidePins))s.aidePins=["routine","maj"];s.snooze=s.snooze||{};
   s.lists=Object.assign({cats:DEF_CATS.slice(),tools:DEF_TOOLS.slice()},s.lists||{});
+  natMigrate(s);
   Object.keys(DEF_SANTE).forEach(k=>{if(!Array.isArray(s.lists[k]))s.lists[k]=DEF_SANTE[k].slice();});
   Object.keys(DEF_Q).forEach(k=>{if(!Array.isArray(s.lists[k]))s.lists[k]=DEF_Q[k].slice();});
   Object.keys(DEF_T).forEach(k=>{if(!Array.isArray(s.lists[k]))s.lists[k]=DEF_T[k].slice();});
@@ -1498,6 +1525,8 @@ let cur="accueil",taskFilter="Tous",lastHits=[],pendingIdea=null,actx=null,justD
 function addToList(kind,v){v=(v||"").trim();if(!v)return v;const L=state.lists[kind]||(state.lists[kind]=[]);
   const ex=L.find(x=>norm(x)===norm(v))||L.find(x=>dupKey(x)===dupKey(v));
   if(ex){if(ex!==v)toast("« "+ex+" » existe déjà : je l’ai choisi",3500);return ex;}
+  const k=nearKey(v),sim=k&&L.find(x=>{const o=nearKey(x);return o===k||(k.length>5&&!/\d/.test(k+o)&&lev(o,k)<=2);});
+  if(sim&&confirm("Doublon possible : « "+v+" » ressemble à « "+sim+" ».\n\nOK : utiliser « "+sim+" »\nAnnuler : ajouter quand même"))return sim;
   L.push(v);return v;}
 function selField(id,label,kind,value){
   const list=state.lists[kind];const extra=value&&!list.includes(value);
@@ -1519,7 +1548,7 @@ function catChecks(id,value){
     <div class="chips wrap" id="${id}" role="group" aria-label="Nature du travail">${vis.map(chip).join("")}
     <label class="chip check"><input type="checkbox" value="__autre" data-other="${id}O">➕ Autre…</label>
     ${more.length?`<details class="catmore" style="flex:1 1 100%"><summary>Autres natures (${more.length})</summary><div class="catgrid">${more.map(chip).join("")}</div></details>`:""}</div>
-    <input id="${id}O" placeholder="Écris la nouvelle nature" aria-label="Nature du travail : autre" hidden>`;
+    <input id="${id}O" placeholder="Écris la nouvelle nature" aria-label="Nature du travail : autre" hidden>${natHelp()}`;
 }
 function multiChecks(id,label,listKey,arr,ph){
   arr=Array.isArray(arr)?arr:[];const list=state.lists[listKey].slice();arr.forEach(x=>{if(!list.includes(x))list.push(x);});
@@ -3533,8 +3562,7 @@ function vJournal0(){
   <section class="block" id="workBlock"><h3>Durée de travail</h3>
   <div class="resume"><div><b>${fmtHM(totToday)}</b><span>aujourd’hui</span></div><div><b>${fmtHM(tot7)}</b><span>sur 7 jours</span></div><div><b>${fmtHM(totAll)}</b><span>depuis le début${first?" ("+fmt(first)+")":""}</span></div></div>
   <p class="meta">Le chronomètre ⏱ remplit ce tableau tout seul (séances d’au moins 1 minute). Une séance à plusieurs natures compte une seule fois dans ces totaux. Totaux en heures et minutes ; le détail de chaque séance garde les secondes.</p>
-  ${catRows.length?`<details class="fold2" data-fold="jCats" ${foldOpen("jCats",true)?"open":""}><summary>📊 Totaux par nature (${catRows.length})</summary><div class="tablewrap"><table style="min-width:0"><thead><tr><th>Nature</th><th>Total</th></tr></thead><tbody>
-    ${catRows.map(([k,m])=>`<tr><td>${esc(k)}</td><td class="nowrap"><b>${fmtHM(m)}</b></td></tr>`).join("")}<tr class="mark"><td>Total général, depuis le début</td><td class="nowrap">${fmtHM(totAll)}</td></tr></tbody></table></div></details>`:""}
+  ${catRows.length?`<details class="fold2" data-fold="jCats" ${foldOpen("jCats",true)?"open":""}><summary>📊 Totaux par nature</summary>${natTotals()}<p><b>Total général : ${fmtHM(totAll)}</b></p></details>`:""}${natHelp()}
   <div class="bar" style="margin:10px 0"><button class="btn ghost" data-act="newWork">Ajouter une séance</button></div>
   ${state.work.length?`<details class="fold2" data-fold="jSess" ${foldOpen("jSess",false)?"open":""}><summary>🕒 Détails des séances (${state.work.length})</summary><div class="tablewrap"><table><thead><tr><th>Date</th><th>Outils</th><th>Nature</th><th>Détails</th><th>Durée</th><th></th></tr></thead><tbody>
   ${state.work.map(w=>`<tr id="w-${w.id}"><td class="nowrap">${fmt(w.date)}</td><td>${esc(w.tool)}</td><td>${esc(w.cat||"Sans précision")}</td><td>${esc(w.details)}</td>
@@ -4372,7 +4400,7 @@ function bootChrono(){
   startVisit();
 }
 function testChrono(){const c=state.chrono;if(!testLeft()||c.tested===VERSION)return;
-  const name=state.lists.cats.find(x=>/test/i.test(x))||addToList("cats","Tester la nouvelle version");
+  const name=state.lists.cats.find(x=>/test/i.test(x))||addToList("cats","Test");
   const l=splitCats(c.cat).filter(x=>x!=="Visite");if(!l.includes(name))l.unshift(name);
   c.cat=l.join(" + ");const d="Test "+VERSION;if(!(c.details||"").includes(d))c.details=c.details?d+" · "+c.details:d;c.manual=true;c.tested=VERSION;save();}
 setTimeout(testChrono,500);
@@ -5257,7 +5285,7 @@ const ACT={
 };
 
 /* ===== V44 : nature automatique, export, bilan ===== */
-const TAB_CAT={sante:"Santé",q_apa:"Santé",quotidien:"Tâches quotidiennes",q_ast:"Tâches quotidiennes",q_alim:"Tâches quotidiennes",q_vet:"Tâches quotidiennes",q_beaute:"Tâches quotidiennes",q_pret:"Tâches quotidiennes",q_abo:"Démarches administratives",taches:"Rendez-vous",projets:"Projet personnel",loisirs:"Loisirs",carnets:"Amélioration du carnet",fichiers:"Alimentation du carnet",competences:"Candidatures",victoires:"Alimentation du carnet",aide:"Alimentation du carnet"};
+const TAB_CAT={sante:"Santé",q_apa:"Santé",quotidien:"Vie quotidienne",q_ast:"Vie quotidienne",q_alim:"Alimentation",q_vet:"Vie quotidienne",q_beaute:"Vie quotidienne",q_pret:"Vie quotidienne",q_abo:"Démarches et emploi",taches:"Vie quotidienne",projets:"Projets",loisirs:"Loisirs",carnets:"Carnet",fichiers:"Carnet",competences:"Démarches et emploi",victoires:"Carnet",aide:"Carnet"};
 function autoCat(){const h=(state.chrono.running&&state.chrono.hits)||{},best=Object.keys(h).sort((a,b)=>h[b]-h[a])[0];return TAB_CAT[best||cur]||"Visite";}
 document.addEventListener("click",e=>{const c=state.chrono;if(!c.running||c.manual||!TAB_CAT[cur]||!e.target.closest("#main [data-act]"))return;c.hits=c.hits||{};c.hits[cur]=(c.hits[cur]||0)+1;c.cat=autoCat();save();});
 
@@ -5267,17 +5295,18 @@ const csvLine=r=>r.map(v=>{let t=String(v??"");if(/^[=+\-@]/.test(t))t="'"+t;ret
 function v44Export(k){
   const [what,fmtX]=k.split("-"),total=state.work.reduce((a,w)=>a+v44Sec(w),0);let data,rows;
   if(what==="journal"){
-    data={dureeTotaleSecondes:total,totauxParNature:byNature(state.work).map(([nature,secondes])=>({nature,secondes})),seances:state.work.map(w=>({date:w.date,debut:w.start,fin:w.end,secondes:v44Sec(w),nature:w.cat,outil:w.tool,details:w.details}))};
-    rows=[["Durée totale",fmtSec(total)],[],["Nature","Durée","Secondes"],...data.totauxParNature.map(x=>[x.nature,fmtSec(x.secondes),x.secondes]),[],["Date","Début","Fin","Secondes","Nature","Outil","Détails"],...data.seances.map(x=>Object.values(x))];
+    data={dureeTotaleSecondes:total,totauxParNature:byNature(state.work).map(([nature,secondes])=>({nature,secondes})),seances:state.work.map(w=>({date:w.date,debut:w.start,fin:w.end,secondes:v44Sec(w),nature:w.cat,outil:w.tool,details:w.details,ancienneNature:w.catOld??w.cat}))};
+    rows=[["Durée totale",fmtSec(total)],[],["Nature","Durée","Secondes"],...data.totauxParNature.map(x=>[x.nature,fmtSec(x.secondes),x.secondes]),[],["Date","Début","Fin","Secondes","Nature","Outil","Détails","Ancienne nature"],...data.seances.map(x=>Object.values(x))];
   }else if(what==="bilan"){
     const g={};state.work.forEach(w=>{const d=new Date(w.date+"T12:00:00");d.setDate(d.getDate()-(d.getDay()+6)%7);[["Semaine du",isoOf(d)],["Mois",w.date.slice(0,7)]].forEach(([t,p])=>(g[t+"|"+p]=g[t+"|"+p]||[]).push(w));});
-    data=Object.keys(g).sort().map(k=>{const [type,periode]=k.split("|"),L=g[k],nat=byNature(L);return {type,periode,totalSecondes:L.reduce((a,w)=>a+v44Sec(w),0),entretienSecondes:nat.filter(x=>/carnet|maintenance/i.test(x[0])).reduce((a,x)=>a+x[1],0),repartition:nat.map(([nature,secondes])=>({nature,secondes})),plusLongues:L.slice().sort((a,b)=>v44Sec(b)-v44Sec(a)).slice(0,5).map(w=>({tache:w.details||w.cat||w.tool,secondes:v44Sec(w)}))};});
+    data=Object.keys(g).sort().map(k=>{const [type,periode]=k.split("|"),L=g[k],nat=byNature(L);return {type,periode,totalSecondes:L.reduce((a,w)=>a+v44Sec(w),0),entretienSecondes:nat.filter(x=>/carnet|maintenance|^test/i.test(x[0])).reduce((a,x)=>a+x[1],0),repartition:nat.map(([nature,secondes])=>({nature,secondes})),plusLongues:L.slice().sort((a,b)=>v44Sec(b)-v44Sec(a)).slice(0,5).map(w=>({tache:w.details||w.cat||w.tool,secondes:v44Sec(w)}))};});
     rows=[["Type","Période","Rubrique","Nom","Secondes"],...data.flatMap(p=>[[p.type,p.periode,"Total","",p.totalSecondes],[p.type,p.periode,"Entretien","",p.entretienSecondes],...p.repartition.map(x=>[p.type,p.periode,"Nature",x.nature,x.secondes]),...p.plusLongues.map(x=>[p.type,p.periode,"Séance longue",x.tache,x.secondes])])];
   }else{
     const txt=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent;};
     data=HISTORY.map(v=>({version:v.v,date:v.d,nouveautes:v.n.map(txt)}));
     rows=[["Version","Date","Nouveauté"],...data.flatMap(v=>v.nouveautes.map(n=>[v.version,v.date,n]))];
   }
+  if(fmtX==="json"&&what!=="versions"&&what!=="historique"){const h=Object.fromEntries(NAT_HELP);data=Array.isArray(data)?{periodes:data,aQuoiSertChaqueNature:h}:data.seances?Object.assign(data,{aQuoiSertChaqueNature:h}):data;}
   downloadFile("carnet_pilote_"+what+"_"+isoOf(new Date())+"."+fmtX,fmtX==="json"?JSON.stringify(data,null,2):"\ufeff"+rows.map(csvLine).join("\r\n"),fmtX==="json"?"application/json":"text/csv;charset=utf-8");
   toast("Fichier "+fmtX.toUpperCase()+" téléchargé ✓");
 }
@@ -5288,16 +5317,16 @@ function bilanModal(){
   else{a=new Date(d.getFullYear(),d.getMonth()+bOff,1,12);b=new Date(d.getFullYear(),d.getMonth()+bOff+1,0,12);}
   let L=state.work.filter(w=>w.date>=isoOf(a)&&w.date<=isoOf(b));const ex=!state.work.length;
   if(ex)L=[{cat:"Candidatures",details:"Exemple : lettre de motivation",sec:5400},{cat:"Amélioration du carnet",details:"Exemple : test du carnet",sec:2700},{cat:"Santé",details:"Exemple : exercices",sec:1200}];
-  const tot=L.reduce((t,w)=>t+v44Sec(w),0),maint=byNature(L).filter(([n])=>/carnet|maintenance/i.test(n)).reduce((t,x)=>t+x[1],0),pc=v=>tot?Math.round(v*100/tot):0;
+  const tot=L.reduce((t,w)=>t+v44Sec(w),0),maint=byNature(L).filter(([n])=>/carnet|maintenance|^test/i.test(n)).reduce((t,x)=>t+x[1],0),pc=v=>tot?Math.round(v*100/tot):0;
   const tasks={};L.forEach(w=>{const k=w.details||w.cat||w.tool||"Sans titre";tasks[k]=(tasks[k]||0)+v44Sec(w);});
   openModal(`<h2>📊 Bilan de mon rythme</h2>
   <div class="actions"><button class="btn ${bMode==="week"?"":"ghost"}" data-act="v44mode" data-id="week">Semaine</button><button class="btn ${bMode==="month"?"":"ghost"}" data-act="v44mode" data-id="month">Mois</button></div>
   <div class="actions"><button class="btn ghost" data-act="v44move" data-id="-1">‹ Avant</button><button class="btn ghost" data-act="v44move" data-id="1" ${bOff<0?"":"disabled"}>Après ›</button></div>
   <div id="v44bil"><p class="meta">Du ${fmt(isoOf(a))} au ${fmt(isoOf(b))}</p>${ex?`<p class="meta">👀 Exemple fictif : tes vraies séances le remplaceront.</p>`:""}
   <p><b>Total : ${fmtSec(tot)}</b><br>🔧 Entretien des carnets : ${fmtSec(maint)} (${pc(maint)} %)</p>
-  <h3>Répartition de l’effort</h3>${byNature(L).map(([n,v])=>`<div>${esc(n)} : ${fmtSec(v)} (${pc(v)} %)<div style="height:8px;border-radius:4px;background:currentColor;opacity:.45;width:${pc(v)}%"></div></div>`).join("")||"<p>Aucune séance sur cette période.</p>"}
+  <p>${(()=>{const g=f=>fmtSec(byNature(L).filter(([n])=>f(n)).reduce((t,x)=>t+x[1],0));return `Carnet : ${g(n=>n==="Carnet")}<br>Test : ${g(n=>n==="Test")}<br>Visite : ${g(n=>n==="Visite")}<br>Hors carnet : ${g(n=>!["Carnet","Test","Visite"].includes(n))} (détail ci-dessous)`;})()}</p><h3>Répartition de l’effort</h3>${byNature(L).map(([n,v])=>`<div>${esc(n)} : ${fmtSec(v)} (${pc(v)} %)<div style="height:8px;border-radius:4px;background:currentColor;opacity:.45;width:${pc(v)}%"></div></div>`).join("")||"<p>Aucune séance sur cette période.</p>"}
   <h3>Tâches les plus longues</h3><ol>${Object.entries(tasks).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([n,v])=>`<li>${esc(n)} : ${fmtSec(v)}</li>`).join("")}</ol></div>
-  <div class="actions">${spkBtn("v44bil")}<button class="btn" data-act="closeModal">Fermer</button></div>`,"bilan");
+  ${natHelp()}<div class="actions">${spkBtn("v44bil")}<button class="btn" data-act="closeModal">Fermer</button></div>`,"bilan");
 }
 function v44Params(){const m=state.settings.idleMin??30,std=[0,1,5,10,15,30,60],other=!std.includes(m);
   const help=(id,t,x)=>`<details class="fold2"><summary>${t}</summary><div id="${id}"><p>${x}</p></div>${spkBtn(id)}</details>`;
