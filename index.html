@@ -559,7 +559,7 @@ button[hidden]{display:none!important}
 
 <script>
 "use strict";
-const VERSION="V54",VERSION_DATE="23/12/2026",FILE_NAME="carnet_pilote_v54.html";
+const VERSION="V55",VERSION_DATE="24/12/2026",FILE_NAME="carnet_pilote_v55.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -584,10 +584,22 @@ function natMigrate(s){if(s.nat53)return;const conv=v=>[...new Set(String(v||"")
   const old=["Visite","Tâches quotidiennes","Démarches administratives","Candidatures","Formation","Rendez-vous","Loisirs","Projet personnel","Santé"];
   (s.work||[]).forEach(w=>{if(w.catOld!==undefined)return;w.catOld=w.cat||"";w.cat=conv(w.cat);const lost=w.catOld.split(" + ").filter(x=>x&&!old.includes(x)&&!w.cat.split(" + ").includes(x));if(lost.length)w.details=(w.details?w.details+" · ":"")+"ancienne nature : "+lost.join(", ");});
   if(s.chrono&&s.chrono.cat)s.chrono.cat=conv(s.chrono.cat);s.lists.cats=DEF_CATS.slice();s.nat53=true;}
+let repPer="all",repA="",repB="";
+function repData(){let a="",b="";const d=new Date();d.setHours(12,0,0,0);
+  if(repPer==="7"){d.setDate(d.getDate()-6);a=isoOf(d);}else if(repPer==="month")a=today().slice(0,8)+"01";
+  else if(repPer==="last"){d.setDate(0);b=isoOf(d);a=b.slice(0,8)+"01";}else if(repPer==="__autre"){a=repA;b=repB;}
+  const L=state.work.filter(w=>(!a||w.date>=a)&&(!b||w.date<=b)),rows=byNature(L),tot=rows.reduce((t,r)=>t+r[1],0),days=new Set(L.map(w=>w.date)).size,dates=L.map(w=>w.date).sort();
+  const pc=m=>tot?Math.round(m*100/tot):0;
+  const span=L.length?"Du "+fmt(a||dates[0])+" au "+fmt(b||today()):"Aucune séance sur cette période";
+  const read=L.length?[`Tu as enregistré ${fmtHM(tot)} en ${L.length} séance(s), sur ${days} jour(s).`,`En moyenne : ${fmtHM(tot/days)} par jour travaillé.`,`La nature la plus présente est « ${rows[0][0]} » (${pc(rows[0][1])} %).`]:[];
+  return {rows,tot,span,read,pc};}
+function repBody(r){return `<p class="meta">${r.span} · rapport du ${fmt(today())}</p><p><b>Total : ${fmtHM(r.tot)}</b></p>${r.rows.map(([k,m])=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(k)}</span><b class="nowrap">${fmtHM(m)} · ${r.pc(m)} %</b></div><div style="height:10px;width:${Math.max(1,r.pc(m))}%;background:#e8791a;border-radius:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact"></div></div>`).join("")}${r.read.map(t=>`<p>${esc(t)}</p>`).join("")}`;}
+function repOpen(){const r=repData();openModal(`<h2>📄 Rapport de mes statistiques</h2><label for="repP">Période</label><select id="repP">${[["all","Tout"],["7","7 derniers jours"],["month","Ce mois"],["last","Le mois dernier"],["__autre","➕ Autre… (choisir les dates)"]].map(([v,t])=>`<option value="${v}" ${repPer===v?"selected":""}>${t}</option>`).join("")}</select>${repPer==="__autre"?`<label for="repA">Du</label><input type="date" id="repA" value="${repA}"><label for="repB">Au</label><input type="date" id="repB" value="${repB}">`:""}<div id="repV">${repBody(r)}</div><div class="actions"><button class="btn" data-act="repPdf">🖨️ PDF</button><button class="btn" data-act="repWord">📝 Word / Google Docs</button><button class="btn ghost" data-act="closeModal">Fermer</button></div>`,"info");}
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="repP")repPer=t.value;else if(t.id==="repA")repA=t.value;else if(t.id==="repB")repB=t.value;else return;repOpen();});
 function natTotals(){const tab=(h,rows)=>`<div class="tablewrap"><table style="min-width:0"><thead><tr><th>${h}</th><th>Total</th></tr></thead><tbody>${rows.map(([k,m])=>`<tr><td>${esc(k)}</td><td class="nowrap"><b>${fmtHM(m)}</b></td></tr>`).join("")}</tbody></table></div>`;
   const o={};state.work.forEach(w=>{const k=(w.catOld!==undefined?w.catOld:w.cat)||"Sans précision";o[k]=(o[k]||0)+wSec(w);});
   const btn=(v,t)=>`<button class="btn ${natView===v?"":"ghost"}" data-nv="${v}">${t}</button>`;
-  return `<div class="bar">${btn("new","Nouvelles natures")}${btn("old","Anciennes natures")}${btn("find","Mot-clé")}</div>
+  return `<div class="bar"><button class="btn" data-act="repOpen">📄 Rapport de mes statistiques</button></div><div class="bar">${btn("new","Nouvelles natures")}${btn("old","Anciennes natures")}${btn("find","Mot-clé")}</div>
   <div data-np="new" ${natView==="new"?"":"hidden"}>${tab("Nature",byNature(state.work))}</div>
   <div data-np="old" ${natView==="old"?"":"hidden"}>${tab("Nature",Object.entries(o).sort((a,b)=>b[1]-a[1]))}</div>
   <div data-np="find" ${natView==="find"?"":"hidden"}><input id="natQ" value="${esc(natQv)}" placeholder="Ex. : logo canva" aria-label="Chercher dans les séances"><label for="natP">Période</label><select id="natP">${[["all","Tout"],["7","7 derniers jours"],["month","Ce mois"],["__autre","➕ Autre… (nombre de jours)"]].map(([v,t])=>`<option value="${v}" ${natPer===v?"selected":""}>${t}</option>`).join("")}</select><input id="natD" type="number" min="1" inputmode="numeric" value="${esc(natDays)}" placeholder="Nombre de jours" aria-label="Nombre de jours" ${natPer==="__autre"?"":"hidden"}><div id="natR" aria-live="polite">${natResults()}</div></div>`;}
@@ -777,7 +789,10 @@ const TIPS=[
   {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."},
   {e:"📍",t:"L’Accueil est long ? « 📍 Aller à… », en haut, t’emmène directement à la bonne partie. ▾ à droite d’un titre la replie."}
 ];
-const TESTS={V54:[
+const TESTS={V55:[
+  {k:"Rapport",go:{tab:"journal",sel:"#workBlock"},t:"Dans les totaux par nature, touche « 📄 Rapport de mes statistiques ». Change la période, puis essaie « Autre… »."},
+  {k:"Fichiers",go:{tab:"journal",sel:"#workBlock"},t:"Dans le rapport, touche « PDF » (choisis Enregistrer au format PDF), puis « Word » : ouvre les deux fichiers."}
+],V54:[
   {k:"Liste",go:{tab:"journal",sel:"#workBlock"},t:"Touche « Mot-clé », tape « logo » : les séances s’affichent. Ajoute un 2ᵉ mot, puis change la période."},
   {k:"Ouvrir",go:{tab:"journal",sel:"#workBlock"},t:"Dans la liste, touche ✎ : la séance s’ouvre."}
 ],V53:[
@@ -1070,6 +1085,7 @@ const TESTS={V54:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V55",d:"24/12/2026",n:["📄 <b>Rapport de mes statistiques</b> : total, temps par nature, barres et lecture simple, en PDF ou Word.", "📅 Période au choix, avec « Autre… » pour choisir les dates."]},
   {v:"V54",d:"23/12/2026",n:["🔎 <b>Recherche par mot-clé</b> : la liste des séances trouvées s’affiche (date, nature, détail, durée) ; ✎ pour ouvrir.", "📅 Choix de la <b>période</b> ; avec plusieurs mots, la liste se resserre.", "🧠 Règles pour tout nouveau carnet : 2 règles ajoutées (anti-doublon ; liste des résultats)."]},
   {v:"V53",d:"23/12/2026",n:["🗂️ <b>9 natures de travail</b> au lieu de la longue liste. Tes anciennes séances sont reclassées, sans perte de temps.", "📊 <b>Trois vues des totaux</b> : nouvelles natures, anciennes natures, recherche par mot-clé.", "📖 Rappel <b>« À quoi sert chaque nature ? »</b>, à lire ou écouter.", "👯 <b>Alerte doublon</b> quand un nouveau choix ressemble à un choix existant."]},
   {v:"V52",d:"22/12/2026",n:["🧍 <b>Bonhomme articulé</b> dans les exercices (kiné et APA) : jusqu’à 4 positions, qui s’enchaînent pour montrer le mouvement."]},
@@ -4626,6 +4642,9 @@ function copyText(txt,sel,msg){
   if(window.isSecureContext&&navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>toast(msg),fb);else fb();}
 /* ---------- actions ---------- */
 const ACT={
+  repOpen:()=>repOpen(),
+  repPdf:()=>{const r=repData();closeModal();document.getElementById("main").innerHTML=`<h2>Statistiques de durée de travail — Carnet Pilote</h2>${repBody(r)}`;setTimeout(()=>{window.print();setTimeout(render,500);},300);},
+  repWord:()=>{const r=repData();const P=[["Statistiques de durée de travail — Carnet Pilote","t"],[r.span+" · rapport du "+fmt(today()),""],["Total : "+fmtHM(r.tot),"h"],...r.rows.map(([k,m])=>[k+" : "+fmtHM(m)+" · "+r.pc(m)+" %  "+"▮".repeat(Math.max(1,Math.round(r.pc(m)/4))),""]),["Lecture","h"],...r.read.map(t=>[t,""])];const a=document.createElement("a");a.href=URL.createObjectURL(docxBlob(P));a.download="statistiques_carnet_pilote_"+today()+".docx";document.body.appendChild(a);a.click();a.remove();toast("Rapport Word téléchargé");},
   lockNow:()=>lockNow(),
   lockChange:()=>{const v=val("sLockNew");if(!v){toast("Écris d’abord le nouveau mot de passe");return;}
     state.settings.lockPass=v;state.settings.lockOn=true;save();renderHeader();const i=$("#sLockNew");if(i)i.value="";const o=$("#sLockOn");if(o)o.value="1";toast("Mot de passe changé : "+v.replace(/./g,"•")+" ("+v.length+" caractères)",4000);},
@@ -5344,7 +5363,7 @@ function v44Params(){const m=state.settings.idleMin??30,std=[0,1,5,10,15,30,60],
   return `<section class="block" id="v44box"><div class="phead"><h3>⏱ Chrono, bilan et export</h3></div>
   <label for="v44idle">Pause automatique après</label><select id="v44idle">${std.map(x=>`<option value="${x}" ${x===m?"selected":""}>${x?x+" min":"Jamais"}</option>`).join("")}<option value="autre" ${other?"selected":""}>Autre…</option></select>
   <input id="v44idleO" type="number" min="1" inputmode="numeric" placeholder="Nombre de minutes" value="${other?m:""}" ${other?"":"hidden"}>
-  <div class="actions"><button class="btn" data-act="v44bilan">📊 Bilan de mon rythme</button></div>
+  <div class="actions"><button class="btn" data-act="v44bilan">📊 Bilan de mon rythme</button><button class="btn" data-act="repOpen">📄 Rapport de mes statistiques</button></div>
   <div class="actions">${["journal-csv","journal-json","bilan-csv","bilan-json","versions-csv","versions-json"].map(k=>{const [w,f]=k.split("-");return `<button class="btn ghost" data-act="v44exp" data-id="${k}">${w[0].toUpperCase()+w.slice(1)} en ${f.toUpperCase()}</button>`;}).join("")}</div>
   <span hidden>bilan vélocité statistiques stats rythme durée de travail temps export csv json chrono</span><h4>📖 Mode d’emploi</h4>${help("v44h1","Nature automatique","Le carnet coche la nature selon la partie où tu agis le plus. Si tu la changes, ton choix est gardé pour la séance.")}${help("v44h2","Pause automatique","Sans geste pendant la durée choisie, le temps ne compte plus. Il repart dès que tu touches le carnet.")}${help("v44h3","Export","CSV s’ouvre dans un tableur. JSON sert à un autre outil. Ce n’est pas une sauvegarde complète du carnet.")}</section>`;}
 Object.assign(ACT,{v44exp:k=>v44Export(k),v44bilan:()=>{bOff=0;bilanModal();},v44mode:m=>{bMode=m;bOff=0;bilanModal();},v44move:n=>{bOff=Math.min(0,bOff+Number(n));bilanModal();}});
