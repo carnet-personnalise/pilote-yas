@@ -559,7 +559,7 @@ button[hidden]{display:none!important}
 
 <script>
 "use strict";
-const VERSION="V53",VERSION_DATE="23/12/2026",FILE_NAME="carnet_pilote_v53.html";
+const VERSION="V54",VERSION_DATE="23/12/2026",FILE_NAME="carnet_pilote_v54.html";
 /* V32 : adresse du carnet en ligne (application). Vide = carnet pas encore en ligne : pas d’alerte « fichier ». */
 const ONLINE_URL="https://carnet-personnalise.github.io/pilote-yas/";
 /* V32 : mon document de compétences personnelles (importé une fois) */
@@ -575,7 +575,7 @@ const URG=["vert","orange","rouge"];
 const URG_LABEL={vert:"Peut attendre",orange:"Bientôt",rouge:"Urgent"};
 const NAT_HELP=[["Visite","tu consultes, sans rien faire de particulier"],["Carnet","tu crées, améliores ou remplis le carnet"],["Test","tu testes une nouvelle version"],["Santé","santé et activité physique adaptée"],["Alimentation","repas et aliments"],["Vie quotidienne","quotidien, vêtements, beauté, prêts, tâches et rendez-vous"],["Démarches et emploi","démarches administratives, candidatures, formation, compétences"],["Projets","tes projets, dont Kay Numérique"],["Loisirs","temps pour le plaisir"]];
 const DEF_CATS=NAT_HELP.map(x=>x[0]);
-let natHelpN=0,natView="new";
+let natHelpN=0,natView="new",natQv="",natPer="all",natDays="";
 function natHelp(){const id="natH"+(++natHelpN);return `<details class="fold2"><summary>📖 À quoi sert chaque nature ?</summary><div id="${id}">${NAT_HELP.map(([n,t])=>`<p><b>${n}</b> : ${t}.</p>`).join("")}</div>${spkBtn(id)}</details>`;}
 function mapNat(x){if(DEF_CATS.includes(x))return x;const n=norm(x);
   const R=[[/^visite/,"Visite"],[/test|verification/,"Test"],[/carnet(?!s? d)|tuto|prompt|logo|mise en ligne|claude|sauvegarde|decouverte/,"Carnet"],[/sante|\bapa\b|kine/,"Santé"],[/aliment|repas/,"Alimentation"],[/quotidien|rendez|vetement|beaute/,"Vie quotidienne"],[/demarche|candidat|formation|emploi|competence/,"Démarches et emploi"],[/projet|kay|numerique/,"Projets"],[/loisir/,"Loisirs"]];
@@ -590,9 +590,15 @@ function natTotals(){const tab=(h,rows)=>`<div class="tablewrap"><table style="m
   return `<div class="bar">${btn("new","Nouvelles natures")}${btn("old","Anciennes natures")}${btn("find","Mot-clé")}</div>
   <div data-np="new" ${natView==="new"?"":"hidden"}>${tab("Nature",byNature(state.work))}</div>
   <div data-np="old" ${natView==="old"?"":"hidden"}>${tab("Nature",Object.entries(o).sort((a,b)=>b[1]-a[1]))}</div>
-  <div data-np="find" ${natView==="find"?"":"hidden"}><input id="natQ" placeholder="Ex. : logo, tutoriel" aria-label="Chercher un sujet"><p id="natR" aria-live="polite"></p></div>`;}
+  <div data-np="find" ${natView==="find"?"":"hidden"}><input id="natQ" value="${esc(natQv)}" placeholder="Ex. : logo canva" aria-label="Chercher dans les séances"><label for="natP">Période</label><select id="natP">${[["all","Tout"],["7","7 derniers jours"],["month","Ce mois"],["__autre","➕ Autre… (nombre de jours)"]].map(([v,t])=>`<option value="${v}" ${natPer===v?"selected":""}>${t}</option>`).join("")}</select><input id="natD" type="number" min="1" inputmode="numeric" value="${esc(natDays)}" placeholder="Nombre de jours" aria-label="Nombre de jours" ${natPer==="__autre"?"":"hidden"}><div id="natR" aria-live="polite">${natResults()}</div></div>`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nv]");if(!b)return;natView=b.dataset.nv;const box=b.closest("details");box.querySelectorAll("[data-np]").forEach(d=>d.hidden=d.dataset.np!==natView);box.querySelectorAll("[data-nv]").forEach(x=>x.classList.toggle("ghost",x!==b));});
-document.addEventListener("input",e=>{if(e.target.id!=="natQ")return;const q=norm(e.target.value.trim()),r=document.getElementById("natR");if(!q){r.textContent="";return;}const L=state.work.filter(w=>norm([w.details,w.cat,w.catOld,w.tool].join(" ")).includes(q));r.textContent=L.length?L.length+" séance(s) : "+fmtHM(L.reduce((a,w)=>a+wSec(w),0)):"Aucune séance avec ce mot.";});
+function natResults(){const words=norm(natQv).split(/\s+/).filter(Boolean);if(!words.length)return `<p class="meta">Tape un ou plusieurs mots.</p>`;
+  const days=natPer==="7"?7:natPer==="__autre"?parseInt(natDays,10)||0:0;let from="";if(days){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-days+1);from=isoOf(d);}else if(natPer==="month")from=today().slice(0,8)+"01";
+  const L=state.work.filter(w=>{if(from&&w.date<from)return false;const t=norm([w.details,w.cat,w.catOld,w.tool].join(" "));return words.every(x=>t.includes(x));}).sort((a,b)=>(b.date+(b.start||"")).localeCompare(a.date+(a.start||"")));
+  if(!L.length)return `<p>Aucune séance avec ces mots sur cette période.</p>`;
+  return `<p><b>${L.length} séance(s) : ${fmtHM(L.reduce((a,w)=>a+wSec(w),0))}</b></p>`+L.map(w=>`<div class="row"><div class="grow"><div class="meta">${fmt(w.date)} · ${esc(w.cat||"Sans précision")} · ${fmtSec(wSec(w))}</div>${esc(w.details||"(pas de détail)")}</div><button class="icon" data-act="editWork" data-id="${w.id}" aria-label="Ouvrir la séance">✎</button></div>`).join("");}
+function natRefresh(e){const t=e.target;if(t.id==="natQ")natQv=t.value;else if(t.id==="natP"){natPer=t.value;document.getElementById("natD").hidden=natPer!=="__autre";}else if(t.id==="natD")natDays=t.value;else return;document.getElementById("natR").innerHTML=natResults();}
+document.addEventListener("input",natRefresh);document.addEventListener("change",natRefresh);
 function nearKey(v){return dupKey(v).split(" ").filter(w=>!["de","du","des","d","la","le","les","l","un","une","et"].includes(w)).sort().join(" ");}
 function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c;}return p[b.length];}
 const DEF_TOOLS=["Claude IA","ChatGPT","Gemini","Drive","Carnet Pilote"];
@@ -771,7 +777,10 @@ const TIPS=[
   {e:"🧩",t:"Pas d’idée pour une tenue ou un repas ? « 🧩 Mes grilles magiques », sur l’Accueil, dans Vêtements et dans Alimentation."},
   {e:"📍",t:"L’Accueil est long ? « 📍 Aller à… », en haut, t’emmène directement à la bonne partie. ▾ à droite d’un titre la replie."}
 ];
-const TESTS={V53:[
+const TESTS={V54:[
+  {k:"Liste",go:{tab:"journal",sel:"#workBlock"},t:"Touche « Mot-clé », tape « logo » : les séances s’affichent. Ajoute un 2ᵉ mot, puis change la période."},
+  {k:"Ouvrir",go:{tab:"journal",sel:"#workBlock"},t:"Dans la liste, touche ✎ : la séance s’ouvre."}
+],V53:[
   {k:"Natures",go:{tab:"journal",sel:"#workBlock"},t:"Dans Durée de travail, compare « Nouvelles natures » et « Anciennes natures » : le total des séances est conservé."},
   {k:"Mot-clé",go:{tab:"journal",sel:"#workBlock"},t:"Touche « Mot-clé », tape « logo » : un temps s’affiche. Déplie « À quoi sert chaque nature ? » et écoute-le."},
   {k:"Doublon",go:{tab:"journal",sel:"#workBlock"},t:"Ajoute une séance, choisis « Autre… », écris « Loisir et » : une alerte doublon doit apparaître."}
@@ -1061,6 +1070,7 @@ const TESTS={V53:[
   {k:"Fiche de test",t:"Pour finir : touche « Résumé », puis « 📋 Copier mes remarques », et colle-les à Claude pour la V21."}
 ]};
 const HISTORY=[
+  {v:"V54",d:"23/12/2026",n:["🔎 <b>Recherche par mot-clé</b> : la liste des séances trouvées s’affiche (date, nature, détail, durée) ; ✎ pour ouvrir.", "📅 Choix de la <b>période</b> ; avec plusieurs mots, la liste se resserre.", "🧠 Règles pour tout nouveau carnet : 2 règles ajoutées (anti-doublon ; liste des résultats)."]},
   {v:"V53",d:"23/12/2026",n:["🗂️ <b>9 natures de travail</b> au lieu de la longue liste. Tes anciennes séances sont reclassées, sans perte de temps.", "📊 <b>Trois vues des totaux</b> : nouvelles natures, anciennes natures, recherche par mot-clé.", "📖 Rappel <b>« À quoi sert chaque nature ? »</b>, à lire ou écouter.", "👯 <b>Alerte doublon</b> quand un nouveau choix ressemble à un choix existant."]},
   {v:"V52",d:"22/12/2026",n:["🧍 <b>Bonhomme articulé</b> dans les exercices (kiné et APA) : jusqu’à 4 positions, qui s’enchaînent pour montrer le mouvement."]},
   {v:"V51",d:"22/12/2026",n:["📝 <b>Export en Word</b> (.docx), qui s’ouvre aussi avec Google Docs, en plus du PDF et du tableau."]},
@@ -1446,6 +1456,7 @@ function fixState(s){
   if(!s.lists.carnetEmo.includes("🧭"))s.lists.carnetEmo.push("🧭");if(!s.lists.carnetEmo.includes("🧪"))s.lists.carnetEmo.push("🧪");
   if(typeof s.settings.carRules!=="string")s.settings.carRules=CAR_RULES_DEF;
   if(!s.settings.rules48){s.settings.carRules+="\n• Listes : boutons Modifier et Supprimer visibles sur téléphone, sans faire défiler sur le côté.";s.settings.rules48=true;}
+  if(!s.settings.rules54){s.settings.carRules+="\n• Ajout : prévenir quand un nouveau choix ressemble à un choix existant (anti-doublon).\n• Recherche : montrer la liste des résultats (date, détail), pas seulement un total.";s.settings.rules54=true;}
   if(!s.settings.rules47){s.settings.carRules+="\n• Minuteurs : continuent quand la fenêtre est fermée, avec un bouton pour y revenir et un bouton Arrêter.";s.settings.rules47=true;}
   if(!s.settings.rules46){s.settings.carRules+="\n• Durées : unité au choix (secondes, minutes, heures).\n• Sons différents au choix pour le début, la pause et la fin.";s.settings.rules46=true;}
   if(!s.settings.rules45){s.settings.carRules+="\n• Exercices guidés : tenue, pause, répétitions et séries enchaînées, avec Pause et Passer.\n• Paramètres : chaque partie trouvable par la recherche et « Aller à », les plus utilisées en premier.";s.settings.rules45=true;}
